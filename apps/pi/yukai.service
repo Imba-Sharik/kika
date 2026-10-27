@@ -1,0 +1,15 @@
+[Unit]
+Description=Yukai robot
+After=network-online.target sound.target
+Wants=network-online.target
+
+[Service]
+User=igor
+WorkingDirectory=/home/igor/yukai
+EnvironmentFile=/home/igor/yukai/.env
+ExecStart=/home/igor/yukai/bin/python -u /home/igor/yukai/yukai_pi.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
