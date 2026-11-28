@@ -1,27 +1,18 @@
 import { Readable } from 'node:stream'
-import { streamText, tool, stepCountIs, type LanguageModel, type ModelMessage, type ToolSet } from 'ai'
-import { anthropic } from '@ai-sdk/anthropic'
+import { streamText, tool, stepCountIs, type ModelMessage, type ToolSet } from 'ai'
+import { openai } from '@ai-sdk/openai'
 import { z } from 'zod'
 import { YUKAI_SYSTEM_PROMPT } from '../../../shared/yukai/persona'
-import { logUsage, anthropicHaikuCost } from '../../../utils/log-usage'
-
-type Provider = 'anthropic'
+import { logUsage, openaiMiniCost, OPENAI_MINI_MODEL } from '../../../utils/log-usage'
 
 type Body = {
   messages: ModelMessage[]
   system?: string
-  provider?: Provider
-  model?: string
   tools?: boolean
 }
 
-function pickModel(provider: Provider, model?: string): LanguageModel {
-  // OpenAI/DeepSeek можно вернуть позже — сейчас прод гоняет только Anthropic.
-  return anthropic(model ?? 'claude-haiku-4-5-20251001')
-}
-
 // Memory tools — клиент исполняет через Electron IPC. Бэк только декларирует
-// схему, чтобы Claude мог их вызвать. Результат прилетает обратно в messages.
+// схему, чтобы модель могла их вызвать. Результат прилетает обратно в messages.
 const memoryTools = {
   read_memory_file: tool({
     description:
@@ -47,8 +38,6 @@ export default {
     const {
       messages,
       system,
-      provider = 'anthropic',
-      model,
       tools: useTools,
     }: Body = ctx.request.body || {}
 
@@ -56,45 +45,40 @@ export default {
       return ctx.badRequest('messages required')
     }
 
-    const combinedTools: ToolSet = {}
+    const combinedTools: ToolSet = { web_search: openai.tools.webSearch({}) }
     if (useTools) Object.assign(combinedTools, memoryTools)
-    if (provider === 'anthropic') {
-      combinedTools.web_search = anthropic.tools.webSearch_20250305({ maxUses: 2 })
-    }
-    const hasTools = Object.keys(combinedTools).length > 0
 
     const startedAt = Date.now()
     const userId = ctx.state.user?.id
-    const usedModel = model ?? 'claude-haiku-4-5-20251001'
-
     const result = streamText({
-      model: pickModel(provider, model),
+      model: openai.responses(OPENAI_MINI_MODEL),
       system: system ?? YUKAI_SYSTEM_PROMPT,
       messages,
-      tools: hasTools ? combinedTools : undefined,
-      stopWhen: hasTools ? stepCountIs(useTools ? 3 : 4) : undefined,
+      tools: combinedTools,
+      stopWhen: stepCountIs(useTools ? 3 : 4),
+      providerOptions: { openai: { store: false, maxToolCalls: 2, strictJsonSchema: false } },
     })
 
-    // result.usage — Promise который зарезолвится КОГДА Anthropic закончит стрим.
+    // totalUsage включает все шаги ответа.
     // К этому моменту юзер уже получил весь ответ (мы вернули body=stream выше).
     // Логируем в фоне, не блокируем response. .catch чтоб не было unhandled rejection.
-    // result.usage — PromiseLike<void> в типах ai-sdk, поэтому передаём
+    // totalUsage — PromiseLike в типах ai-sdk, поэтому передаём
     // обработчики через 2 аргумента then() вместо .catch()
-    result.usage.then(
+    result.totalUsage.then(
       (usage) => {
         logUsage({
           userId,
           type: 'chat',
-          model: usedModel,
+          model: OPENAI_MINI_MODEL,
           tokensIn: usage.inputTokens ?? 0,
           tokensOut: usage.outputTokens ?? 0,
-          costUsd: anthropicHaikuCost(usage.inputTokens ?? 0, usage.outputTokens ?? 0),
+          costUsd: openaiMiniCost(usage.inputTokens ?? 0, usage.outputTokens ?? 0, usage.inputTokenDetails.cacheReadTokens),
           durationMs: Date.now() - startedAt,
           meta: { useTools: !!useTools },
         })
       },
       () => {
-        // Стрим прерван клиентом или ошибка Anthropic — usage не пришёл, пропускаем
+        // При прерывании стрима данные о расходе могут отсутствовать.
       },
     )
 

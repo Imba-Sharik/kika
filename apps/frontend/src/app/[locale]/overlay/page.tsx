@@ -54,7 +54,6 @@ const ALL_MESSAGES: Record<string, Record<string, unknown>> = {
 // Фиксированные настройки — как в chat-test с дефолтами
 const CHARACTER = BUILTIN_CHARACTERS[0]
 // Sonnet 4.6 — лучше следует instruction'ам в mixed-context (memory ru + ja input → ja ответ).
-const MODEL = { provider: 'anthropic' as const, model: 'claude-sonnet-4-6' }
 
 const EMOTION_STORAGE_KEY = 'yukai:overlay:emotion'
 const MIC_STORAGE_KEY = 'yukai:overlay:micDeviceId'
@@ -280,7 +279,6 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
   const chat = useChat({
     persona: CHARACTER.persona,
     language,
-    model: MODEL,
     voice,
     resolveTts,
     profileMd,
