@@ -1,6 +1,6 @@
 import { generateText } from 'ai'
-import { anthropic } from '@ai-sdk/anthropic'
-import { logUsage, anthropicHaikuCost } from '../../../utils/log-usage'
+import { openai } from '@ai-sdk/openai'
+import { logUsage, openaiMiniCost, OPENAI_MINI_MODEL } from '../../../utils/log-usage'
 
 type Body = {
   image: string // data:image/...;base64,...
@@ -30,7 +30,7 @@ export default {
       return ctx.badRequest('image (data URL) required')
     }
     // Адаптируем язык ответа под UI-локаль (если фронт передал). Без этого
-    // Claude видел английский prompt и отвечал на английском даже когда юзер ru.
+    // модель видит английский prompt и может ответить на английском.
     const langSuffix = language && LANG_NAME[language]
       ? ` Reply in ${LANG_NAME[language]}.`
       : ''
@@ -38,7 +38,6 @@ export default {
 
     const startedAt = Date.now()
     const userId = ctx.state.user?.id
-    const usedModel = 'claude-haiku-4-5-20251001'
 
     try {
       const match = image.match(/^data:(image\/\w+);base64,(.+)$/)
@@ -48,7 +47,8 @@ export default {
       const [, mediaType, base64] = match
 
       const { text, usage } = await generateText({
-        model: anthropic(usedModel),
+        model: openai.responses(OPENAI_MINI_MODEL),
+        providerOptions: { openai: { store: false } },
         messages: [
           {
             role: 'user',
@@ -66,10 +66,10 @@ export default {
         logUsage({
           userId,
           type: 'vision',
-          model: usedModel,
+          model: OPENAI_MINI_MODEL,
           tokensIn,
           tokensOut,
-          costUsd: anthropicHaikuCost(tokensIn, tokensOut),
+          costUsd: openaiMiniCost(tokensIn, tokensOut, usage.inputTokenDetails.cacheReadTokens),
           durationMs: Date.now() - startedAt,
         })
       })

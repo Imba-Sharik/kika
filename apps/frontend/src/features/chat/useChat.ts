@@ -18,15 +18,9 @@ import { aiFetch } from '@/shared/api/aiFetch'
 // лишние tool_calls создают паузы 1-2с между фразами.
 const TOOLS_TRIGGER_RE = /(?:запомни|запиши|добавь|сохрани|создай заметк|открой файл|открой заметк|удали|запоминай)/i
 
-type ChatModel = {
-  provider: 'anthropic' | 'openai' | 'deepseek'
-  model: string
-}
-
 type UseChatOptions = {
   persona: string                    // характер Yukai (для system prompt)
   language: Language                 // язык по умолчанию (ru / en) — меняет EMOTION_PROTOCOL
-  model: ChatModel                   // какая LLM используется
   voice: TtsVoice                    // голос для TTS (дефолт)
   // Опционально: динамический выбор голоса/скорости на каждое предложение.
   // Используется English-plugin: если Yukai говорит на английском в русской сессии,
@@ -216,8 +210,6 @@ export function useChat(opts: UseChatOptions) {
           body: JSON.stringify({
             messages: conversationMessages,
             system: systemPrompt,
-            provider: opts.model.provider,
-            model: opts.model.model,
             tools: needsTools,
           }),
           signal: abortController.signal,
@@ -268,7 +260,7 @@ export function useChat(opts: UseChatOptions) {
             try { evt = JSON.parse(payload) } catch { continue }
             if (evt.type === 'text-delta' && typeof evt.delta === 'string') {
               onText(evt.delta)
-            } else if (evt.type === 'tool-input-available') {
+            } else if (evt.type === 'tool-input-available' && !evt.providerExecuted) {
               stepToolCalls.push({
                 toolCallId: evt.toolCallId,
                 toolName: evt.toolName,
@@ -312,8 +304,7 @@ export function useChat(opts: UseChatOptions) {
         enqueueSentence(clean, streamEmotion)
       }
 
-      // Даже при прерывании сохраняем то что успел сказать Клод — чтобы в истории
-      // осталась частичная реплика и Кика помнила что начинала говорить.
+      // При прерывании сохраняем частичную реплику Yukai в истории.
       if (full) setMessages([...next, { role: 'assistant', content: full }])
       setStreaming('')
 

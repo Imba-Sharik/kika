@@ -25,7 +25,7 @@ export function PrivacyRu() {
         </li>
         <li>
           <strong>Текст диалога:</strong> ваши сообщения и ответы Yukai передаются языковой
-          модели (Anthropic Claude) для генерации ответа. История диалогов на наших
+          модели OpenAI для генерации ответа. История диалогов на наших
           серверах не хранится.
         </li>
         <li>
@@ -55,8 +55,8 @@ export function PrivacyRu() {
       </p>
       <ul>
         <li>
-          <strong>Anthropic Claude</strong> — обработка ваших сообщений ИИ-моделью.{" "}
-          <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener noreferrer" className="text-pink-300 underline">
+          <strong>OpenAI</strong> — обработка текста диалога и отправленных на анализ скриншотов.{" "}
+          <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-pink-300 underline">
             Privacy Policy
           </a>
         </li>

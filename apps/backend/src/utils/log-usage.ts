@@ -79,14 +79,11 @@ async function incrementUserCounters(strapi: any, userId: string | number, costU
 // Цены актуальны на 2026-04-27.
 // ============================================================
 
-/** Anthropic Claude Haiku 4.5: $1/M input, $5/M output */
-export function anthropicHaikuCost(tokensIn: number, tokensOut: number): number {
-  return (tokensIn / 1_000_000) * 1 + (tokensOut / 1_000_000) * 5
-}
+export const OPENAI_MINI_MODEL = 'gpt-5.4-mini'
 
-/** Anthropic Claude Sonnet 4.6: $3/M input, $15/M output */
-export function anthropicSonnetCost(tokensIn: number, tokensOut: number): number {
-  return (tokensIn / 1_000_000) * 3 + (tokensOut / 1_000_000) * 15
+/** GPT-5.4 mini: $0.75/M input, $0.075/M cached input, $4.50/M output */
+export function openaiMiniCost(tokensIn: number, tokensOut: number, cachedTokens = 0): number {
+  return ((tokensIn - cachedTokens) * 0.75 + cachedTokens * 0.075 + tokensOut * 4.5) / 1_000_000
 }
 
 /** Groq Whisper Large V3 Turbo: $0.04 за час аудио */

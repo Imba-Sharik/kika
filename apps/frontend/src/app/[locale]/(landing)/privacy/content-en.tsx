@@ -22,7 +22,7 @@ export function PrivacyEn() {
         </li>
         <li>
           <strong>Conversation text:</strong> your messages and Yukai&apos;s replies are sent
-          to a language model (Anthropic Claude) to generate responses. Conversation
+          to an OpenAI language model to generate responses. Conversation
           history is not stored on our servers.
         </li>
         <li>
@@ -51,8 +51,8 @@ export function PrivacyEn() {
       </p>
       <ul>
         <li>
-          <strong>Anthropic Claude</strong> — processes your messages with the AI model.{" "}
-          <a href="https://www.anthropic.com/privacy" target="_blank" rel="noopener noreferrer" className="text-pink-300 underline">
+          <strong>OpenAI</strong> — processes conversation text and screenshots submitted for analysis.{" "}
+          <a href="https://openai.com/policies/privacy-policy/" target="_blank" rel="noopener noreferrer" className="text-pink-300 underline">
             Privacy Policy
           </a>
         </li>
