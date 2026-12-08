@@ -172,7 +172,9 @@
     "submitting": "Iniciando sesión...",
     "noAccount": "¿No tienes cuenta?",
     "noAccountCta": "Regístrate",
-    "errorInvalid": "Email o contraseña no válidos"
+    "error": {
+      "invalid": "Email o contraseña no válidos"
+    }
   },
   "register": {
     "title": "Encantada de conocerte",
@@ -186,9 +188,11 @@
     "submitting": "Creando...",
     "haveAccount": "¿Ya tienes cuenta?",
     "haveAccountCta": "Inicia sesión",
-    "errorPasswordMismatch": "Las contraseñas no coinciden",
-    "errorFailed": "No se pudo crear la cuenta",
-    "errorLoginAfter": "Cuenta creada pero el inicio de sesión automático falló — prueba en la página de inicio de sesión"
+    "error": {
+      "passwordMismatch": "Las contraseñas no coinciden",
+      "failed": "No se pudo crear la cuenta",
+      "loginAfter": "Cuenta creada pero el inicio de sesión automático falló — prueba en la página de inicio de sesión"
+    }
   },
   "landing": {
     "betaBanner": "La beta está abierta — únete a nuestro Telegram para chatear con el dev →",

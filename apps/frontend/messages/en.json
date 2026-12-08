@@ -172,7 +172,9 @@
     "submitting": "Signing in...",
     "noAccount": "No account?",
     "noAccountCta": "Sign up",
-    "errorInvalid": "Invalid email or password"
+    "error": {
+      "invalid": "Invalid email or password"
+    }
   },
   "register": {
     "title": "Let's meet",
@@ -186,9 +188,11 @@
     "submitting": "Creating...",
     "haveAccount": "Already have an account?",
     "haveAccountCta": "Sign in",
-    "errorPasswordMismatch": "Passwords do not match",
-    "errorFailed": "Failed to create account",
-    "errorLoginAfter": "Account created but auto-login failed — try the sign in page"
+    "error": {
+      "passwordMismatch": "Passwords do not match",
+      "failed": "Failed to create account",
+      "loginAfter": "Account created but auto-login failed — try the sign in page"
+    }
   },
   "landing": {
     "betaBanner": "Beta is open — join our Telegram to chat with the dev →",

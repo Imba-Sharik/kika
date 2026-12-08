@@ -12,10 +12,11 @@ export type TtsVoice = {
 // POST /api/tts → Response с mp3-потоком (может быть streaming, может быть полное тело).
 // speed (опционально, 0.5-2.0) — Fish prosody.speed. Используется English-plugin
 // для замедления английской речи (0.9) — легче воспринимать на слух A2-B1 уровню.
-export async function fetchTts(text: string, voice: TtsVoice, speed?: number): Promise<Response> {
+export async function fetchTts(text: string, voice: TtsVoice, speed?: number, signal?: AbortSignal): Promise<Response> {
   const ttsText = text.replace(/\*\*?|__?|~~|`/g, '').replace(/\s+/g, ' ').trim()
   const res = await aiFetch('/tts', {
     method: 'POST',
+    signal,
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       text: ttsText,

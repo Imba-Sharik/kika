@@ -56,7 +56,7 @@ export function useDictation({ deviceId, onTranscript, language = 'ru' }: Option
     try {
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: {
-          ...(deviceIdRef.current ? { deviceId: { exact: deviceIdRef.current } } : {}),
+          ...(deviceIdRef.current ? { deviceId: { ideal: deviceIdRef.current } } : {}),
           autoGainControl: true,
           noiseSuppression: true,
           echoCancellation: true,

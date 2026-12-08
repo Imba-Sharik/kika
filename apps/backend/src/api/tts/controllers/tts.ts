@@ -34,7 +34,7 @@ async function ttsFishStream(ctx, text: string, voiceId: string, speed?: number)
     text,
     reference_id: voiceId,
     format: 'mp3',
-    latency: 'normal',
+    latency: process.env.NODE_ENV === 'development' && process.env.FISH_TTS_MODEL === 's3-pro' ? 'low' : 'normal',
     temperature: 0.7,
     top_p: 0.7,
     // chunk_length: 300 (дефолт Fish, диапазон 100-300). Раньше стоял 200 для быстрее
@@ -56,7 +56,7 @@ async function ttsFishStream(ctx, text: string, voiceId: string, speed?: number)
       headers: {
         Authorization: `Bearer ${apiKey}`,
         'Content-Type': 'application/json',
-        model: 's2-pro',
+        model: process.env.NODE_ENV === 'development' && process.env.FISH_TTS_MODEL === 's3-pro' ? 's3-pro' : 's2-pro',
       },
       body,
     })
@@ -112,7 +112,9 @@ export default {
         logUsage({
           userId,
           type: 'tts',
-          model: provider === 'fish' ? 'fish-s2-pro' : model,
+          model: provider === 'fish'
+            ? (process.env.NODE_ENV === 'development' && process.env.FISH_TTS_MODEL === 's3-pro' ? 'fish-s3-pro' : 'fish-s2-pro')
+            : model,
           tokensIn: chars,
           tokensOut: 0,
           costUsd: provider === 'fish' ? fishCost(chars) : elevenlabsTurboCost(chars),

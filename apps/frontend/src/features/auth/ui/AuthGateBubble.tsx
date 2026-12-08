@@ -43,6 +43,7 @@ export function AuthGateBubble() {
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
+    if (pending) return
     setError(null)
     const fd = new FormData(e.currentTarget)
     const email = fd.get('email') as string
@@ -63,13 +64,17 @@ export function AuthGateBubble() {
           setError(data?.error?.message ?? tRegister('error.failed'))
           return
         }
-        ok = await doSignIn(email, password)
+        setMode('signin')
+        ok = await doSignIn(email, password).catch(() => false)
+        if (!ok) setError(tRegister('error.loginAfter'))
       } else {
         ok = await doSignIn(email, password)
       }
       if (ok) {
         router.refresh()
       }
+    } catch {
+      setError(mode === 'signup' ? tRegister('error.failed') : tLogin('error.invalid'))
     } finally {
       setPending(false)
     }
@@ -104,6 +109,7 @@ export function AuthGateBubble() {
       <div style={{ display: 'flex', gap: 4, marginBottom: 10 }}>
         <button
           type="button"
+          disabled={pending}
           onClick={() => {
             setMode('signup')
             setError(null)
@@ -114,6 +120,7 @@ export function AuthGateBubble() {
         </button>
         <button
           type="button"
+          disabled={pending}
           onClick={() => {
             setMode('signin')
             setError(null)
@@ -154,7 +161,7 @@ export function AuthGateBubble() {
         />
 
         {error && (
-          <div style={{ fontSize: 11, color: '#fecaca', marginTop: 2 }}>{error}</div>
+          <div role="alert" style={{ fontSize: 11, color: '#fecaca', marginTop: 2 }}>{error}</div>
         )}
 
         <button

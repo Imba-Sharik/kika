@@ -1,6 +1,7 @@
 import { readFile, stat } from 'node:fs/promises'
 import { experimental_transcribe as transcribe, generateText } from 'ai'
 import { groq } from '@ai-sdk/groq'
+import { issueFishRealtimeTicket } from '../../../utils/fish-realtime'
 import {
   logUsage,
   groqWhisperCost,
@@ -24,6 +25,29 @@ const PROMPTS: Record<string, string> = {
   es: 'Yukai, compañera IA, robot, anime, personaje, voz, emoción.',
 }
 const DEFAULT_PROMPT = PROMPTS.ru
+const FISH_MODEL = 'transcribe-2-pro'
+const GROQ_MODEL = 'whisper-large-v3-turbo'
+
+async function transcribeWithFish(audio: Uint8Array, mimeType: string, filename: string, language: string) {
+  const key = process.env.FISH_AUDIO_API_KEY
+  if (!key) throw new Error('FISH_AUDIO_API_KEY is missing')
+
+  const form = new FormData()
+  form.set('audio', new Blob([audio], { type: mimeType }), filename)
+  form.set('language', language)
+  const response = await fetch('https://api.fish.audio/v1/asr', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${key}`, model: FISH_MODEL },
+    body: form,
+    signal: AbortSignal.timeout(30_000),
+  })
+  if (!response.ok) throw new Error(`Fish Audio ASR returned HTTP ${response.status}`)
+
+  const result = await response.json() as { text?: unknown; duration?: unknown }
+  if (typeof result.text !== 'string') throw new Error('Fish Audio ASR response is missing text')
+  const text = result.text.replace(/<\|speaker:\d+\|>/g, '').trim()
+  return { text, duration: typeof result.duration === 'number' ? result.duration : undefined }
+}
 
 // Whisper галлюцинирует знакомые фразы при тишине/шуме (обучен на YouTube-субтитрах).
 const HALLUCINATION_PATTERNS: RegExp[] = [
@@ -75,6 +99,37 @@ async function cleanText(raw: string): Promise<string> {
 }
 
 export default {
+  async fishRealtimeTicket(ctx) {
+    if (process.env.NODE_ENV !== 'development' || !process.env.FISH_AUDIO_API_KEY) return ctx.notFound()
+    ctx.set('Cache-Control', 'no-store')
+    return { ticket: issueFishRealtimeTicket() }
+  },
+
+  async fishSession(ctx) {
+    const agentId = process.env.FISH_VOICE_AGENT_ID
+    const apiKey = process.env.FISH_AUDIO_API_KEY
+    if (process.env.NODE_ENV !== 'development' || !agentId || !apiKey) {
+      return ctx.notFound()
+    }
+
+    const response = await fetch('https://api.fish.audio/v1/agent/sessions', {
+      method: 'POST',
+      headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        agent_id: agentId,
+        end_user_id: String(ctx.state.user.id),
+        record_audio: false,
+      }),
+      signal: AbortSignal.timeout(15_000),
+    })
+    if (!response.ok) {
+      ctx.status = 502
+      return { error: `Fish Voice Agent: HTTP ${response.status}` }
+    }
+    ctx.set('Cache-Control', 'no-store')
+    return response.json()
+  },
+
   async transcribe(ctx) {
     const startedAt = Date.now()
     const userId = ctx.state.user?.id
@@ -82,7 +137,7 @@ export default {
       // Strapi body parser кладёт файлы из multipart в ctx.request.files
       const files = (ctx.request.files || {}) as Record<
         string,
-        { filepath?: string; path?: string; mimetype?: string; size?: number } | undefined
+        { filepath?: string; path?: string; mimetype?: string; originalFilename?: string; size?: number } | undefined
       >
       const audioFile = files.audio
       if (!audioFile) {
@@ -110,9 +165,14 @@ export default {
       const audioBytes = audioFile.size ?? (await stat(filepath)).size
       const durationSec = estimateAudioDurationSec(audioBytes)
 
-      const { text } = await transcribe({
-        model: groq.transcription('whisper-large-v3-turbo'),
-        audio: new Uint8Array(bytes),
+      const audio = new Uint8Array(bytes)
+      const useFish = process.env.NODE_ENV === 'development' && process.env.STT_PROVIDER === 'fish'
+      const fish = useFish
+        ? await transcribeWithFish(audio, audioFile.mimetype || 'application/octet-stream', audioFile.originalFilename || 'audio', language)
+        : undefined
+      const { text } = fish ?? await transcribe({
+        model: groq.transcription(GROQ_MODEL),
+        audio,
         providerOptions: { groq: { language, prompt } },
       })
 
@@ -132,10 +192,11 @@ export default {
         logUsage({
           userId,
           type: 'stt',
-          model: 'whisper-large-v3-turbo',
+          model: useFish ? FISH_MODEL : GROQ_MODEL,
           tokensIn: 0,
           tokensOut: finalText.length,
-          costUsd: groqWhisperCost(durationSec) + (clean ? groqLlamaCost(text.length, finalText.length) : 0),
+          costUsd: (fish ? (fish.duration ?? durationSec) * 0.16 / 3600 : groqWhisperCost(durationSec))
+            + (clean ? groqLlamaCost(text.length, finalText.length) : 0),
           durationMs: Date.now() - startedAt,
           meta: { audioBytes, language, clean, hallucinated },
         })

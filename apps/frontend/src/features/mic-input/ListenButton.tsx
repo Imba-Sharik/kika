@@ -119,7 +119,7 @@ export function ListenButton({ onTranscript, onSpeechChange, paused, language = 
         getStream: () =>
           navigator.mediaDevices.getUserMedia({
             audio: {
-              ...(deviceId ? { deviceId: { exact: deviceId } } : {}),
+              ...(deviceId ? { deviceId: { ideal: deviceId } } : {}),
               autoGainControl: true,
               noiseSuppression: true,
               echoCancellation: true,

@@ -16,7 +16,7 @@ import { aiFetch } from '@/shared/api/aiFetch'
 
 // Триггер-слова, при которых разрешаем tool_use. В обычном разговоре tools выключены —
 // лишние tool_calls создают паузы 1-2с между фразами.
-const TOOLS_TRIGGER_RE = /(?:запомни|запиши|добавь|сохрани|создай заметк|открой файл|открой заметк|удали|запоминай)/i
+export const TOOLS_TRIGGER_RE = /(?:запомни|вспомни|запиши|добавь|сохрани|создай заметк|открой файл|открой заметк|удали|запоминай|remember|save (?:this|a note)|open (?:the )?(?:file|note))/i
 
 type UseChatOptions = {
   persona: string                    // характер Yukai (для system prompt)
@@ -72,7 +72,7 @@ export function useChat(opts: UseChatOptions) {
     console.log('[chat] interrupt()')
   }
 
-  async function send(userText: string, attachments?: ChatAttachment[]) {
+  async function send(userText: string, attachments?: ChatAttachment[], confirmation?: Promise<boolean>) {
     const userMsg = userText.trim()
     if (!userMsg && (!attachments || attachments.length === 0)) return
     // Если уже идёт активный send — прерываем его ПОЛНОСТЬЮ (abort fetch +
@@ -83,6 +83,10 @@ export function useChat(opts: UseChatOptions) {
     interrupt()
     const abortController = new AbortController()
     abortRef.current = abortController
+    const confirmed = confirmation?.then(valid => {
+      if (!valid) abortController.abort()
+      return valid
+    })
     interruptedRef.current = false
     setLoading(true)
     opts.onEmotion('thinking')
@@ -105,7 +109,7 @@ export function useChat(opts: UseChatOptions) {
       : userMsg
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
     const next: ModelMessage[] = [...messages, { role: 'user', content: userContent as any }]
-    setMessages(next)
+    if (!confirmed) setMessages(next)
 
     const needsTools = TOOLS_TRIGGER_RE.test(userMsg)
     const t0 = performance.now()
@@ -126,8 +130,8 @@ export function useChat(opts: UseChatOptions) {
       const v = resolved?.voice ?? opts.voice
       const spd = resolved?.speed
       audioQueue.push({
-        resPromise: fetchTts(text, v, spd).catch((e) => {
-          console.error('[chat] TTS fetch:', e)
+        resPromise: fetchTts(text, v, spd, abortController.signal).catch((e) => {
+          if (!abortController.signal.aborted) console.error('[chat] TTS fetch:', e)
           return null
         }),
         emotion: em,
@@ -136,11 +140,12 @@ export function useChat(opts: UseChatOptions) {
     }
 
     async function runPlayback() {
+      if (confirmed && (!await confirmed || abortController.signal.aborted)) return
       setSpeaking(true)
       let firstSound = true
       try {
         while (!streamDone || audioQueue.length > 0) {
-          if (interruptedRef.current) break
+          if (interruptedRef.current || abortController.signal.aborted) break
           if (audioQueue.length === 0) {
             await new Promise<void>((r) => setTimeout(r, 30))
             continue
@@ -148,7 +153,7 @@ export function useChat(opts: UseChatOptions) {
           const { resPromise, emotion: seg } = audioQueue.shift()!
           opts.onEmotion(seg)
           const res = await resPromise
-          if (!res || interruptedRef.current) continue
+          if (!res || interruptedRef.current || abortController.signal.aborted) continue
           const audio = opts.audioElRef.current ?? opts.audioEl
           if (!audio) continue
           if (firstSound) {
@@ -164,7 +169,7 @@ export function useChat(opts: UseChatOptions) {
           }
         }
       } finally {
-        setSpeaking(false)
+        if (abortRef.current === abortController) setSpeaking(false)
       }
     }
 
@@ -228,7 +233,7 @@ export function useChat(opts: UseChatOptions) {
           stepText += delta
           full += delta
           streamBuf += delta
-          setStreaming(full)
+          if (!confirmed) setStreaming(full)
           ;({ remainder: streamBuf, emotion: streamEmotion } = extractSentences(
             streamBuf,
             streamEmotion,
@@ -271,6 +276,7 @@ export function useChat(opts: UseChatOptions) {
         }
 
         if (stepToolCalls.length === 0) break
+        if (confirmed && (!await confirmed || abortController.signal.aborted)) return
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const assistantContent: any[] = []
@@ -304,8 +310,11 @@ export function useChat(opts: UseChatOptions) {
         enqueueSentence(clean, streamEmotion)
       }
 
+      if (confirmed && (!await confirmed || abortController.signal.aborted)) return
+
       // При прерывании сохраняем частичную реплику Yukai в истории.
       if (full) setMessages([...next, { role: 'assistant', content: full }])
+      else if (confirmed) setMessages(next)
       setStreaming('')
 
       if (!interruptedRef.current) {
@@ -332,8 +341,11 @@ export function useChat(opts: UseChatOptions) {
         streamDone = true
       }
     } finally {
-      setLoading(false)
-      if (abortRef.current === abortController) abortRef.current = null
+      if (abortRef.current === abortController) {
+        if (confirmed) setStreaming('')
+        setLoading(false)
+        abortRef.current = null
+      }
       if (currentQueueRef.current === audioQueue) currentQueueRef.current = null
     }
 
