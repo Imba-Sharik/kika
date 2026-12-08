@@ -28,7 +28,7 @@ type MicVADInstance = {
   setOptions: (update: { positiveSpeechThreshold?: number; negativeSpeechThreshold?: number }) => void
 }
 
-// Headless VAD-хук: всё поведение ListenButton без UI.
+// VAD-хук для микрофона оверлея, UI подключается отдельно.
 // Возвращает state + управление. Рисовать можно как угодно.
 export function useMicListener({
   onTranscript,

@@ -255,10 +255,3 @@ export function parseEmotionSegments(raw: string): EmotionSegment[] {
     ? segments
     : [{ emotion: 'neutral', text: clean.trim() }]
 }
-
-export function parseEmotionAndText(raw: string): { emotion: Emotion; text: string } {
-  const segments = parseEmotionSegments(raw)
-  const first = segments.find((s) => s.emotion !== 'neutral') ?? segments[0]
-  const text = segments.map((s) => s.text).join(' ').trim()
-  return { emotion: first.emotion, text }
-}

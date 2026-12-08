@@ -57,7 +57,6 @@ const ALL_MESSAGES: Record<string, Record<string, unknown>> = {
 const CHARACTER = BUILTIN_CHARACTERS[0]
 // Sonnet 4.6 — лучше следует instruction'ам в mixed-context (memory ru + ja input → ja ответ).
 
-const EMOTION_STORAGE_KEY = 'yukai:overlay:emotion'
 const MIC_STORAGE_KEY = 'yukai:overlay:micDeviceId'
 const VOICE_STORAGE_KEY = 'yukai:overlay:voiceId'
 const VAD_THRESHOLD_KEY = 'yukai:overlay:vadThreshold'
@@ -470,10 +469,6 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [chat.messages, chatStreaming])
-
-  useEffect(() => {
-    try { localStorage.setItem(EMOTION_STORAGE_KEY, emotion) } catch {}
-  }, [emotion])
 
   // Авто-старт hands-free при запуске приложения — Yukai сразу готова слушать,
   // не нужно Ctrl+Z искать. Бежит один раз через ref-флаг.
