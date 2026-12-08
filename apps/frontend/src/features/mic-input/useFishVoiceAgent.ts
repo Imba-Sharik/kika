@@ -45,7 +45,8 @@ export function useFishVoiceAgent({
       const response = await aiFetch('/fish-voice/session', { method: 'POST' })
       if (!response.ok) {
         const body = await response.json().catch(() => null)
-        throw new Error(typeof body?.error === 'string' ? body.error : `Fish Voice Agent: HTTP ${response.status}`)
+        const message = typeof body?.error === 'string' ? body.error : body?.error?.message
+        throw new Error(typeof message === 'string' ? message : `Fish Voice Agent: HTTP ${response.status}`)
       }
       const sessionToken: SessionToken = await response.json()
       const { AgentSession } = await import('@fishaudio/agent-client')

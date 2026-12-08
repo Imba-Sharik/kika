@@ -310,7 +310,7 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
   // Barge-in: мик слушает во время ответа Кики. Когда VAD ловит речь юзера
   // в момент TTS — прерываем Кику (chat.interrupt), VAD продолжает запись
   // и по концу реплики шлёт транскрипт в send.
-  const useFishAgent = process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_VOICE_AGENT === 'fish'
+  const useFishAgent = process.env.NEXT_PUBLIC_VOICE_AGENT === 'fish'
   const fishRealtimeMic = useFishRealtime({
     enabled: useFishWebSocket && !!session,
     paused: dictating || trial.isBlocked,

@@ -108,16 +108,19 @@ export default {
   async fishSession(ctx) {
     const agentId = process.env.FISH_VOICE_AGENT_ID
     const apiKey = process.env.FISH_AUDIO_API_KEY
-    if (process.env.NODE_ENV !== 'development' || !agentId || !apiKey) {
+    const enabled = process.env.NODE_ENV === 'development' || process.env.FISH_VOICE_AGENT_ENABLED === 'true'
+    if (!enabled || !agentId || !apiKey) {
       return ctx.notFound()
     }
+    const userId = ctx.state.user?.id
+    if (!userId) return ctx.unauthorized()
 
     const response = await fetch('https://api.fish.audio/v1/agent/sessions', {
       method: 'POST',
       headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
       body: JSON.stringify({
         agent_id: agentId,
-        end_user_id: String(ctx.state.user.id),
+        end_user_id: String(userId),
         record_audio: false,
       }),
       signal: AbortSignal.timeout(15_000),
