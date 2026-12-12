@@ -38,8 +38,6 @@
     "micDefault": "기본값",
     "voice": "Yukai 음성",
     "voiceHint": "아바타가 있는 것은 캐릭터 보이스. 언어별로 분류되어 있어요.",
-    "sensitivity": "마이크 감도",
-    "sensitivityHint": "채우기 = VAD 음성 확률. 주황색 임계값을 드래그 — 그 지점부터 '음성'이 시작됩니다. 즉시 적용.",
     "language": "언어",
     "languageHint": "Yukai가 응답하는 언어를 변경합니다. 음성은 자동 조정됩니다.",
     "connection": "연결",
@@ -91,6 +89,28 @@
     }
   },
   "plugin": {
+    "spotify": {
+      "playing": "재생 중",
+      "paused": "일시 정지",
+      "idle": "활성 플레이어 없음",
+      "silent": "음소거",
+      "searching": "곡 검색 중",
+      "working": "처리 중",
+      "no_match": "곡을 찾을 수 없습니다",
+      "stalled": "Spotify를 새로고침하고 ▶ 버튼을 누르세요.",
+      "muted": "Spotify 볼륨이 0입니다.",
+      "name": "Spotify",
+      "desc": "Spotify Premium",
+      "connect": "연결",
+      "disconnect": "연결 해제",
+      "previous": "이전 곡",
+      "play": "재생",
+      "pause": "일시 정지",
+      "next": "다음 곡",
+      "device": "Spotify에서 재생을 시작하세요",
+      "premium": "Premium 및 기기 권한을 확인하세요",
+      "error": "Spotify 오류"
+    },
     "music": {
       "title": "노래 기록",
       "name": "음악 인식",

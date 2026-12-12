@@ -35,6 +35,8 @@
     "files": [
       "main.js",
       "preload.js",
+      "spotify.js",
+      "music-tools.js",
       "selection.html",
       "selection-preload.js",
       "fallback.html",

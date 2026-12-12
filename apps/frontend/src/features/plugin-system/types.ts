@@ -57,11 +57,14 @@ export type YukaiContext = {
 export type YukaiPlugin = {
   id: string                      // уникальный: 'dictation', 'weather'
   name: string                    // "Диктовка"
-  icon: string                    // '⌨️' (emoji или sprite id)
+  icon: ReactNode
+  available?: () => boolean
   description?: string
   version?: string
   author?: string
   permissions: Permission[]
+  playMusic?: (query: string) => Promise<string>
+  recognizeMusic?: () => Promise<string | null>
 
   // React-провайдер, оборачивающий children контекстом плагина (state/refs).
   // Если плагину не нужен state — можно не указывать.

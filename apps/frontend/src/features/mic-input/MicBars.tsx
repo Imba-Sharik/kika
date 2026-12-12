@@ -1,10 +1,10 @@
 'use client'
 
 import { useEffect, useState } from 'react'
-import type { VadState } from './useMicListener'
+import type { MicState } from './useFishVoiceAgent'
 
 type Props = {
-  state: VadState
+  state: MicState
   micLevel: number // 0..1 от аудио-анализатора
   onClick: () => void
   error?: string | null

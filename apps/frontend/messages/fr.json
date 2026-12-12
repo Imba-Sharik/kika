@@ -38,8 +38,6 @@
     "micDefault": "Par défaut",
     "voice": "Voix de Yukai",
     "voiceHint": "Les voix avec avatars sont des voix de personnages. Groupées par langue.",
-    "sensitivity": "Sensibilité du micro",
-    "sensitivityHint": "Remplissage = probabilité de parole VAD. Glisse le seuil orange — c'est là que commence la 'parole'. Application immédiate.",
     "language": "Langue",
     "languageHint": "Change la langue dans laquelle Yukai répond. La voix s'ajuste automatiquement.",
     "connection": "Connexion",
@@ -91,6 +89,28 @@
     }
   },
   "plugin": {
+    "spotify": {
+      "playing": "En lecture",
+      "paused": "En pause",
+      "idle": "Aucun lecteur actif",
+      "silent": "Son coupé",
+      "searching": "Recherche",
+      "working": "En cours",
+      "no_match": "Titre introuvable",
+      "stalled": "Rechargez Spotify et appuyez sur ▶ dans le lecteur.",
+      "muted": "Le volume de Spotify est à zéro.",
+      "name": "Spotify",
+      "desc": "Spotify Premium",
+      "connect": "Connecter",
+      "disconnect": "Déconnecter",
+      "previous": "Précédent",
+      "play": "Lecture",
+      "pause": "Pause",
+      "next": "Suivant",
+      "device": "Lancez la lecture dans Spotify",
+      "premium": "Vérifiez Premium et les autorisations",
+      "error": "Erreur Spotify"
+    },
     "music": {
       "title": "Historique des chansons",
       "name": "Reconnaissance musicale",

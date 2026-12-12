@@ -38,8 +38,6 @@
     "micDefault": "デフォルト",
     "voice": "Yukaiの声",
     "voiceHint": "アバター付きはキャラクターボイス。言語ごとに分かれてるよ。",
-    "sensitivity": "マイク感度",
-    "sensitivityHint": "塗りつぶし=VADの音声検出度。オレンジのしきい値をドラッグして調整 — そこから「音声」と判定。すぐ反映されるよ。",
     "language": "言語",
     "languageHint": "Yukaiが応答する言語を変更。声は自動で切り替わるよ。",
     "connection": "接続",
@@ -91,6 +89,28 @@
     }
   },
   "plugin": {
+    "spotify": {
+      "playing": "再生中",
+      "paused": "一時停止中",
+      "idle": "再生デバイスなし",
+      "silent": "ミュート",
+      "searching": "曲を検索中",
+      "working": "処理中",
+      "no_match": "曲が見つかりません",
+      "stalled": "再生が止まっています。Spotify を再読み込みして ▶ を押してください。",
+      "muted": "Spotify の音量がゼロです。",
+      "name": "Spotify",
+      "desc": "Spotify Premium",
+      "connect": "接続",
+      "disconnect": "接続解除",
+      "previous": "前の曲",
+      "play": "再生",
+      "pause": "一時停止",
+      "next": "次の曲",
+      "device": "Spotify で再生を開始してください",
+      "premium": "Premium と端末の権限を確認してください",
+      "error": "Spotify エラー"
+    },
     "music": {
       "title": "曲の履歴",
       "name": "音楽認識",

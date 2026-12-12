@@ -51,8 +51,8 @@ export function useMusicRecognition({ onResult, onEmotion }: Options) {
     })
   }
 
-  async function start() {
-    if (activeRef.current || recognizing) return
+  async function start(reply?: (result: string | null) => void) {
+    if (activeRef.current || recognizing) return reply?.(null)
     activeRef.current = true
     setListening(true)
     onEmotionRef.current?.('listening')
@@ -63,6 +63,7 @@ export function useMusicRecognition({ onResult, onEmotion }: Options) {
       console.error('[music] desktop capture API not available')
       activeRef.current = false
       setListening(false)
+      reply?.(null)
       return
     }
 
@@ -92,6 +93,7 @@ export function useMusicRecognition({ onResult, onEmotion }: Options) {
         streamRef.current = null
         const blob = new Blob(chunksRef.current, { type: mimeType })
         if (blob.size < 5000) {
+          reply?.(null)
           setRecognizing(false)
           return
         }
@@ -103,6 +105,7 @@ export function useMusicRecognition({ onResult, onEmotion }: Options) {
           if (!res.ok) throw new Error(await res.text())
           const result = await res.json()
           if (!result.found) {
+            if (reply) return reply(null)
             onResultRef.current('Скажи пользователю что ты не смогла распознать эту песню.')
           } else {
             addToHistory({
@@ -113,10 +116,12 @@ export function useMusicRecognition({ onResult, onEmotion }: Options) {
               spotify: result.spotify,
               apple_music: result.apple_music,
             })
+            if (reply) return reply([result.title, result.artist, result.album].filter(Boolean).join(' — '))
             const msg = `Скажи пользователю что сейчас играет "${result.title}" — ${result.artist}${result.album ? ` из альбома "${result.album}"` : ''}. Коротко, в своём стиле.`
             onResultRef.current(msg)
           }
         } catch (e) {
+          reply?.(null)
           console.error('[music] recognition failed:', e)
         } finally {
           setRecognizing(false)
@@ -124,7 +129,11 @@ export function useMusicRecognition({ onResult, onEmotion }: Options) {
       }
       recorder.start()
       recorderRef.current = recorder
+      if (reply) setTimeout(() => {
+        if (recorderRef.current === recorder) stop()
+      }, 6000)
     } catch (e) {
+      reply?.(null)
       console.error('[music] start failed:', e)
       activeRef.current = false
       setListening(false)

@@ -38,8 +38,6 @@
     "micDefault": "Padrão",
     "voice": "Voz da Yukai",
     "voiceHint": "Vozes com avatares são character voices. Agrupadas por idioma.",
-    "sensitivity": "Sensibilidade do microfone",
-    "sensitivityHint": "Preenchimento = probabilidade de fala VAD. Arraste o limite laranja — é onde a 'fala' começa. Aplica instantaneamente.",
     "language": "Idioma",
     "languageHint": "Muda o idioma em que Yukai responde. Voz se ajusta automaticamente.",
     "connection": "Conexão",
@@ -91,6 +89,28 @@
     }
   },
   "plugin": {
+    "spotify": {
+      "playing": "Tocando",
+      "paused": "Em pausa",
+      "idle": "Nenhum player ativo",
+      "silent": "Sem som",
+      "searching": "Buscando",
+      "working": "Processando",
+      "no_match": "Faixa não encontrada",
+      "stalled": "Recarregue o Spotify e pressione ▶ no player.",
+      "muted": "O volume do Spotify está em zero.",
+      "name": "Spotify",
+      "desc": "Spotify Premium",
+      "connect": "Conectar",
+      "disconnect": "Desconectar",
+      "previous": "Anterior",
+      "play": "Reproduzir",
+      "pause": "Pausar",
+      "next": "Próxima",
+      "device": "Inicie a reprodução no Spotify",
+      "premium": "Verifique o Premium e as permissões",
+      "error": "Erro do Spotify"
+    },
     "music": {
       "title": "Histórico de músicas",
       "name": "Reconhecimento de música",

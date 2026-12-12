@@ -120,7 +120,6 @@ const AUTHENTICATED_ACTIONS = [
   'api::chat.chat.stream',
   'api::stt.stt.transcribe',
   'api::stt.stt.fishSession',
-  'api::stt.stt.fishRealtimeTicket',
   'api::tts.tts.speak',
   'api::vision.vision.describe',
   'api::me.me.quota',
@@ -178,10 +177,6 @@ export default {
    * setInterval а не Strapi cron — проще и без зависимостей.
    */
   async bootstrap({ strapi }: { strapi: Core.Strapi }) {
-    const fishKey = process.env.FISH_AUDIO_API_KEY
-    if (process.env.NODE_ENV === 'development' && fishKey) {
-      listenForFishRealtime(strapi.server.httpServer, fishKey)
-    }
     await ensureManagerRole(strapi)
     await ensureRolePermissions(strapi, 'authenticated', AUTHENTICATED_ACTIONS)
     await ensureRolePermissions(strapi, 'manager', MANAGER_ACTIONS)
@@ -195,4 +190,3 @@ export default {
     setInterval(() => expireTrials(strapi), 6 * 60 * 60 * 1000)
   },
 }
-import { listenForFishRealtime } from './utils/fish-realtime'

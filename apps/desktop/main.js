@@ -103,6 +103,35 @@ try {
 const WINDOW_SIZE = { width: 560, height: 400 }
 
 let mainWindow = null
+
+const localEnv = path.join(__dirname, '.env.local')
+// Публичный идентификатор OAuth PKCE. Секрет клиента для входа не нужен.
+const defaultSpotifyClientId = '1e155419fe1a4b029c82cd478c12feb6'
+const spotifyClientId = process.env.SPOTIFY_CLIENT_ID || (!app.isPackaged && fs.existsSync(localEnv)
+  ? fs.readFileSync(localEnv, 'utf8').match(/^SPOTIFY_CLIENT_ID=([a-f0-9]{32})\s*$/im)?.[1]
+  : undefined) || defaultSpotifyClientId
+if (spotifyClientId) {
+  const spotify = require('./spotify')(spotifyClientId, url => shell.openExternal(url), !app.isPackaged)
+  let exiting = false
+  app.on('before-quit', event => {
+    if (exiting || !spotify.needsRestore()) return
+    event.preventDefault()
+    exiting = true
+    Promise.race([
+      spotify({ type: 'restore' }),
+      new Promise(resolve => setTimeout(resolve, 3500)),
+    ]).finally(() => app.quit())
+  })
+  ipcMain.handle('spotify', (event, action) => {
+    const frame = event.senderFrame
+    if (!frame || event.sender !== mainWindow?.webContents || frame !== event.sender.mainFrame) return
+    const origin = new URL(frame.url).origin
+    if (!['https://yukai.app', 'https://ru.yukai.app'].includes(origin) &&
+        (app.isPackaged || origin !== 'http://localhost:3000')) return
+    if (typeof action === 'object' && (app.isPackaged || origin !== 'http://localhost:3000')) return
+    return spotify(action)
+  })
+}
 let loadedFallback = false
 const triedOrigins = new Set()
 let currentLoadTimer = null
@@ -183,6 +212,7 @@ function createWindow() {
     // focusable: false было проблематично — getUserMedia мог не работать
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
+      additionalArguments: spotifyClientId ? ['--yukai-spotify'] : [],
       contextIsolation: true,
       nodeIntegration: false,
     },

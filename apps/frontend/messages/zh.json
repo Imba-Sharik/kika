@@ -38,8 +38,6 @@
     "micDefault": "默认",
     "voice": "Yukai声音",
     "voiceHint": "带头像的是角色声音。按语言分组。",
-    "sensitivity": "麦克风灵敏度",
-    "sensitivityHint": "填充 = VAD语音概率。拖动橙色阈值 — 那里开始'说话'。立即应用。",
     "language": "语言",
     "languageHint": "更改Yukai回应的语言。声音自动调整。",
     "connection": "连接",
@@ -91,6 +89,28 @@
     }
   },
   "plugin": {
+    "spotify": {
+      "playing": "正在播放",
+      "paused": "已暂停",
+      "idle": "无活动播放器",
+      "silent": "静音",
+      "searching": "正在搜索",
+      "working": "处理中",
+      "no_match": "未找到歌曲",
+      "stalled": "播放停滞。请刷新 Spotify 并按 ▶。",
+      "muted": "Spotify 音量为零。",
+      "name": "Spotify",
+      "desc": "Spotify Premium",
+      "connect": "连接",
+      "disconnect": "断开连接",
+      "previous": "上一首",
+      "play": "播放",
+      "pause": "暂停",
+      "next": "下一首",
+      "device": "请在 Spotify 中开始播放",
+      "premium": "请检查 Premium 和设备权限",
+      "error": "Spotify 请求失败"
+    },
     "music": {
       "title": "歌曲历史",
       "name": "音乐识别",

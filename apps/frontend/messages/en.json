@@ -33,8 +33,6 @@
     "micDefault": "Default",
     "voice": "Yukai voice",
     "voiceHint": "Voices with avatars are character voices. Grouped by language.",
-    "sensitivity": "Mic sensitivity",
-    "sensitivityHint": "Fill = VAD speech probability. Drag the orange threshold — that's where \"speech\" starts. Applies instantly.",
     "language": "Language",
     "languageHint": "Changes the language Yukai responds in. Voice auto-adjusts.",
     "connection": "Connection",
@@ -91,6 +89,28 @@
     }
   },
   "plugin": {
+    "spotify": {
+      "playing": "Now playing",
+      "paused": "Paused",
+      "idle": "No active player",
+      "silent": "Muted",
+      "searching": "Searching",
+      "working": "Working",
+      "no_match": "Track not found",
+      "stalled": "Playback stalled. Reload Spotify and press ▶ in the player.",
+      "muted": "Spotify volume is zero.",
+      "name": "Spotify",
+      "desc": "Spotify Premium",
+      "connect": "Connect",
+      "disconnect": "Disconnect",
+      "previous": "Previous",
+      "play": "Play",
+      "pause": "Pause",
+      "next": "Next",
+      "device": "Start playback in Spotify",
+      "premium": "Check Premium and device access",
+      "error": "Spotify request failed"
+    },
     "music": {
       "title": "Song history",
       "name": "Music recognition",

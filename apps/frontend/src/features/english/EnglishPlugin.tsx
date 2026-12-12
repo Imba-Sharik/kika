@@ -1,6 +1,6 @@
 'use client'
 
-import { createContext, useContext, type ReactNode } from 'react'
+import { createContext, useContext, useLayoutEffect, type ReactNode } from 'react'
 import type { YukaiPlugin, YukaiContext } from '@/features/plugin-system/types'
 import { useEnglishVocabulary } from './useEnglishVocabulary'
 import { EnglishPanel } from './EnglishPanel'
@@ -26,12 +26,14 @@ function useEngPlugin(): EnglishPluginState {
 function EnglishProvider({ ctx, children }: { ctx: YukaiContext; children: ReactNode }) {
   const english = useEnglishVocabulary()
 
-  currentItems = english.items
-  currentCurriculum = english.curriculum
-  currentAddWords = english.addWords
-  currentApplyTags = english.applyTags
-  currentOpenPanel = () => ctx.ui.openPanel('english')
-  currentFlushSession = english.flushSession
+  useLayoutEffect(() => {
+    currentItems = english.items
+    currentCurriculum = english.curriculum
+    currentAddWords = english.addWords
+    currentApplyTags = english.applyTags
+    currentOpenPanel = () => ctx.ui.openPanel('english')
+    currentFlushSession = english.flushSession
+  }, [english, ctx])
 
   return <EngCtx.Provider value={{ items: english.items, progress: english.progress }}>{children}</EngCtx.Provider>
 }
@@ -183,17 +185,4 @@ Tone: friendly, brief, voice-first conversation. No lectures. Praise progress, n
     }
     currentApplyTags(fullText)
   },
-}
-
-// STT hint для Whisper: список изучаемых английских слов. Без него
-// Whisper транскрибирует "decision" в русской речи как "дисижн" / "решение".
-// Берём learning + новые (skip known), ограничиваем 30 словами.
-export function getEnglishSttHint(): string | undefined {
-  if (currentItems.length === 0) return undefined
-  const words = currentItems
-    .filter((it) => statusOf(it) !== 'known')
-    .slice(0, 30)
-    .map((it) => it.word)
-  if (words.length === 0) return undefined
-  return `English words being practiced: ${words.join(', ')}.`
 }

@@ -7,15 +7,15 @@ import { YukaiFace } from '@/widgets/yukai-face/YukaiFace'
 import { AuthGateBubble } from '@/features/auth/ui/AuthGateBubble'
 import { TrialStatusBubble } from '@/features/billing/TrialStatusBubble'
 import { useTrialStatus } from '@/features/billing/useTrialStatus'
-import { useMicListener } from '@/features/mic-input/useMicListener'
+import { useSpotifyVoice } from '@/features/spotify/useSpotifyVoice'
 import { useFishVoiceAgent } from '@/features/mic-input/useFishVoiceAgent'
-import { useFishRealtime } from '@/features/mic-input/useFishRealtime'
 import { MicBars } from '@/features/mic-input/MicBars'
 import { EnglishImages } from '@/features/english-images/EnglishImages'
-import { getEnglishSttHint } from '@/features/english/EnglishPlugin'
 import { TOOLS_TRIGGER_RE, useChat } from '@/features/chat/useChat'
+import { isMusicRequest, spelledArtist } from '@/features/spotify/voiceCommand'
 import { SettingsPanel } from '@/features/settings/SettingsPanel'
 import { RadialMenu } from '@/widgets/radial-menu/RadialMenu'
+import { SettingsPluginsHost } from '@/features/plugin-system/PluginHost'
 import { BUILTIN_PLUGINS } from '@/features/plugin-system/registry'
 import { useEnabledPlugins } from '@/features/plugin-system/useEnabledPlugins'
 import { YukaiContextProvider } from '@/features/plugin-system/YukaiContextProvider'
@@ -59,8 +59,6 @@ const CHARACTER = BUILTIN_CHARACTERS[0]
 
 const MIC_STORAGE_KEY = 'yukai:overlay:micDeviceId'
 const VOICE_STORAGE_KEY = 'yukai:overlay:voiceId'
-const VAD_THRESHOLD_KEY = 'yukai:overlay:vadThreshold'
-const DEFAULT_VAD_THRESHOLD = 0.4
 
 // Устаревшие [APPEND:]/[WRITE:] текстовые теги больше не используются —
 // memory операции идут через настоящие tool_calls. Но стрипать теги из
@@ -73,7 +71,6 @@ function stripMemoryTags(text: string): string {
     .trim()
 }
 
-const dragStyle = { WebkitAppRegion: 'drag' } as React.CSSProperties
 const noDragStyle = { WebkitAppRegion: 'no-drag' } as React.CSSProperties
 const kbdStyle: React.CSSProperties = {
   display: 'inline-block',
@@ -168,22 +165,6 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentLocale])
   /* eslint-enable react-hooks/set-state-in-effect */
-  const [micLevel, setMicLevel] = useState(0)
-  const [vadThreshold, setVadThreshold] = useState<number>(DEFAULT_VAD_THRESHOLD)
-  /* eslint-disable react-hooks/set-state-in-effect -- localStorage init */
-  useEffect(() => {
-    try {
-      const saved = localStorage.getItem(VAD_THRESHOLD_KEY)
-      if (!saved) return
-      const num = parseFloat(saved)
-      if (Number.isFinite(num) && num > 0 && num < 1) setVadThreshold(num)
-    } catch {}
-  }, [])
-  /* eslint-enable react-hooks/set-state-in-effect */
-  function selectVadThreshold(v: number) {
-    setVadThreshold(v)
-    try { localStorage.setItem(VAD_THRESHOLD_KEY, String(v)) } catch {}
-  }
   // Source of truth для языка ответа Yukai — URL-локаль через next-intl.
   // Меняется через LocalePicker (Header / Settings) — он зовёт router.replace.
   // localStorage LANGUAGE_KEY оставлен только для legacy-миграции (старые версии
@@ -218,9 +199,6 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
     setShowOnboarding(true)
   }
 
-  // send() определена ниже — через ref ломаем циклическую зависимость.
-  const sendRef = useRef<(text: string) => void>(() => {})
-
   const [menuOpen, setMenuOpen] = useState(false)
   // Активная панель плагина (music, dict, english и др.) — один ID за раз, null = закрыто.
   const [activePluginPanel, setActivePluginPanel] = useState<string | null>(null)
@@ -254,7 +232,7 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
   // Plugin registry — фильтруем по enabled-state юзера. Объявлено здесь,
   // чтобы передать plugins в useChat (для injectSystemContext/onChatResponse).
   const { isEnabled, setEnabled } = useEnabledPlugins()
-  const activePlugins = BUILTIN_PLUGINS.filter((p) => isEnabled(p.id))
+  const activePlugins = BUILTIN_PLUGINS.filter(p => isEnabled(p.id) && (!p.available || p.available()))
   const englishActive = isEnabled('english')
 
   // English-plugin: динамический voice/speed по детекту языка предложения.
@@ -277,13 +255,11 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
       }
     : undefined
 
-  const useFishWebSocket = process.env.NODE_ENV === 'development' && process.env.NEXT_PUBLIC_VOICE_AGENT === 'fish-websocket'
-  const [fishEager, setFishEager] = useState(true)
   const chat = useChat({
     persona: CHARACTER.persona,
     language,
-    voice: useFishWebSocket ? findVoice(getDefaultVoiceForLocale('ru'), []) : voice,
-    resolveTts: useFishWebSocket ? undefined : resolveTts,
+    voice,
+    resolveTts,
     profileMd,
     plugins: activePlugins,
     audioElRef,
@@ -292,7 +268,7 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
     onProfileUpdate: setProfileMd,
   })
 
-  // Пока юзер диктует (Right Alt hold), VAD-мик паузится — иначе ловит ту же
+  // Пока юзер диктует (Right Alt hold), Fish паузится — иначе ловит ту же
   // речь параллельно и шлёт в чат, и Yukai отвечает на твою диктовку.
   const [dictating, setDictating] = useState(false)
   useEffect(() => {
@@ -305,32 +281,20 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
     return () => { unsubs.forEach((fn) => { if (typeof fn === 'function') fn() }) }
   }, [])
 
-  // Hands-free listener — headless VAD. UI рисует MicBars под персонажем.
-  // Barge-in: мик слушает во время ответа Кики. Когда VAD ловит речь юзера
-  // в момент TTS — прерываем Кику (chat.interrupt), VAD продолжает запись
-  // и по концу реплики шлёт транскрипт в send.
-  const useFishAgent = process.env.NEXT_PUBLIC_VOICE_AGENT === 'fish'
-  const fishRealtimeMic = useFishRealtime({
-    enabled: useFishWebSocket && !!session,
-    paused: dictating || trial.isBlocked,
-    deviceId: micDeviceId || undefined,
-    language: currentLocale,
-    eager: fishEager,
-    onSpeech: () => {
-      chat.interrupt()
-      setEmotion('listening')
+  const mic = useFishVoiceAgent({
+    onInterim: () => {
+      if (chat.speaking || chat.loading) chat.interrupt()
     },
-    onTranscript: (text, confirmation) => { void chat.send(text, undefined, confirmation) },
-  })
-  const fishMic = useFishVoiceAgent({
-    enabled: useFishAgent && !!session,
+    enabled: !!session,
     paused: dictating || trial.isBlocked,
     deviceId: micDeviceId || undefined,
     onEmotion: setEmotion,
     onMessage: (role, content): boolean => {
       if (role === 'user') {
+        if (musicVoice.consume(content, spelledArtist(content, chat.messages), chat.messages)) return true
         if (handlePluginCommand(content)) return true
-        if (TOOLS_TRIGGER_RE.test(content) || (englishActive && activePluginPanel === 'english')) {
+        const musicRequested = activePlugins.some(p => p.playMusic) && isMusicRequest(content, chat.messages)
+        if (musicRequested || TOOLS_TRIGGER_RE.test(content) || (englishActive && activePluginPanel === 'english')) {
           void chat.send(content)
           return true
         }
@@ -348,27 +312,12 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
       return false
     },
   })
-  const standardMic = useMicListener({
-    onTranscript: (text) => sendRef.current(text),
-    onSpeechChange: (active) => {
-      if (!active) return
-      if (chat.speaking || chat.loading) chat.interrupt()
-      setEmotion('listening')
-    },
-    deviceId: micDeviceId || undefined,
-    vadThreshold,
-    // Язык STT = текущая UI-локаль. Без этого Whisper получал 'ru' (default)
-    // и транскрибировал английскую речь как русские фонемы → Claude отвечал на ru.
-    language: currentLocale,
-    // Hint для Whisper — список изучаемых английских слов. Когда Игорь учит "decision"
-    // и говорит его в русской речи, без hint Whisper напишет "дисижн".
-    getSttHint: getEnglishSttHint,
-    // Паузим VAD когда диктуем (Right Alt) ИЛИ когда trial истёк/подписка просрочена.
-    // В обоих случаях STT-запросы всё равно вернут ошибку, нет смысла слушать.
-    paused: useFishAgent || useFishWebSocket || dictating || trial.isBlocked,
-  })
-  const mic = useFishWebSocket ? fishRealtimeMic : useFishAgent ? fishMic : standardMic
-  const chatStreaming = fishMic.streaming || chat.streaming
+  const micReady = mic.state === 'listening' || mic.state === 'transcribing'
+  const speaking = chat.speaking || mic.speaking
+  const thinking = chat.loading || mic.state === 'transcribing'
+  const musicVoice = useSpotifyVoice(isEnabled('spotify'), chat.interrupt,
+    chat.localMessage, currentLocale, activePlugins.find(p => p.recognizeMusic)?.recognizeMusic)
+  const chatStreaming = mic.streaming || chat.streaming
 
   // Dictation и Music — теперь плагины. Их Provider'ы монтируются в
   // PluginProviders ниже, включая IPC-подписки и хоткеи.
@@ -395,7 +344,11 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
       enqueue: () => {}, // TODO: в useChat добавить публичный enqueue для плагинов
     },
     ui: {
-      openPanel: (id) => setActivePluginPanel(id),
+      openPanel: (id) => {
+        setSettingsOpen(false)
+        setCompact(true)
+        setActivePluginPanel(id)
+      },
       closePanel: () => setActivePluginPanel(null),
       setEmotion,
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -405,11 +358,6 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
       closeChat: () => setCompact(true),
     },
     language,
-  }
-
-  function toggleCompact() {
-    // Только CSS-toggle, окно не ресайзится.
-    setCompact((v) => !v)
   }
 
   // Ref на mic — чтобы IPC-эффект не пересоздавался на каждый рендер.
@@ -470,92 +418,23 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [chat.messages, chatStreaming])
 
-  // Авто-старт hands-free при запуске приложения — Yukai сразу готова слушать,
-  // не нужно Ctrl+Z искать. Бежит один раз через ref-флаг.
-  const autoStartedAtBootRef = useRef(false)
-  useEffect(() => {
-    if (useFishAgent || useFishWebSocket || autoStartedAtBootRef.current) return
-    if (mic.state === 'off') {
-      autoStartedAtBootRef.current = true
-      mic.start()
-    }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mic.state])
-
   useEffect(() => {
     // micDeviceId уже загружен через lazy useState initializer
     async function loadMics() {
       try {
-        // Запрашиваем permission, иначе labels будут пустые
-        const tmp = await navigator.mediaDevices.getUserMedia({ audio: true })
-        tmp.getTracks().forEach((t) => t.stop())
         const devs = await navigator.mediaDevices.enumerateDevices()
         setMics(devs.filter((d) => d.kind === 'audioinput'))
       } catch (e) {
         console.error('[overlay] mic enumerate failed:', e)
       }
     }
-    loadMics()
-  }, [])
+    void loadMics()
+  }, [settingsOpen, micReady])
 
   function selectMic(id: string) {
     setMicDeviceId(id)
     try { localStorage.setItem(MIC_STORAGE_KEY, id) } catch {}
   }
-
-  // Live-индикатор уровня выбранного микрофона
-  useEffect(() => {
-    let stopped = false
-    let ctx: AudioContext | null = null
-    let stream: MediaStream | null = null
-    let raf = 0
-
-    async function run() {
-      try {
-        stream = await navigator.mediaDevices.getUserMedia({
-          audio: {
-            ...(micDeviceId ? { deviceId: { ideal: micDeviceId } } : {}),
-            autoGainControl: true,
-            noiseSuppression: true,
-            echoCancellation: true,
-          },
-        })
-        if (stopped) { stream.getTracks().forEach((t) => t.stop()); return }
-        ctx = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)()
-        const src = ctx.createMediaStreamSource(stream)
-        const analyser = ctx.createAnalyser()
-        analyser.fftSize = 512
-        src.connect(analyser)
-        const data = new Uint8Array(analyser.frequencyBinCount)
-        const tick = () => {
-          if (stopped) return
-          analyser.getByteTimeDomainData(data)
-          let sum = 0
-          for (let i = 0; i < data.length; i++) {
-            const v = (data[i] - 128) / 128
-            sum += v * v
-          }
-          const rms = Math.sqrt(sum / data.length)
-          // Вычитаем шумовой пол + умеренный усилитель → динамика слышна,
-          // при тихом голосе бары ниже, при громком — выше, не упирается в потолок.
-          const normalized = Math.max(0, (rms - 0.015) * 3)
-          setMicLevel(Math.min(1, normalized))
-          raf = requestAnimationFrame(tick)
-        }
-        tick()
-      } catch (e) {
-        console.error('[overlay] mic monitor failed:', e)
-      }
-    }
-    run()
-
-    return () => {
-      stopped = true
-      if (raf) cancelAnimationFrame(raf)
-      stream?.getTracks().forEach((t) => t.stop())
-      ctx?.close()
-    }
-  }, [micDeviceId])
 
   // Все пост-обработки финального ответа теперь через plugin.onChatResponse
   // (englishPlugin извлекает слова/теги, open panel и т.д.)
@@ -565,15 +444,6 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
     }
     return false
   }
-
-  async function send(userText: string) {
-    if (handlePluginCommand(userText)) return
-    await chat.send(userText)
-  }
-
-  // Синхронизируем sendRef — чтобы обработчики (VAD, music recognition)
-  // всегда звали актуальную версию send().
-  useEffect(() => { sendRef.current = send })
 
   // Click-through: окно по умолчанию пропускает клики на десктоп под ним
   // (setIgnoreMouseEvents(true, {forward:true}) в main.js). При hover на
@@ -726,9 +596,6 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
               <br />
               {tt('onboarding.text3')}
             </div>
-            {/* Подсказка про микрофон — частая боль на старте: дефолтный девайс
-                может быть не тот, permission в Windows не дан, VAD threshold
-                выкручен. Лёгкий путь к ⚙ Настройкам прямо отсюда. */}
             <div
               style={{
                 marginBottom: 8,
@@ -811,7 +678,7 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
         >
           <MicBars
             state={mic.state}
-            micLevel={micLevel}
+            micLevel={mic.level}
             onClick={mic.toggle}
             error={mic.error}
           />
@@ -827,16 +694,15 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
               // Если в messages есть plugin.<id>.title — используем перевод,
               // иначе fallback на title из манифеста плагина.
               const i18nKey = `plugin.${p.id}.title`
-              let translated: string
-              try {
-                translated = tt(i18nKey as never)
-              } catch {
-                translated = p.slots!.radial!.title
-              }
+              const translated = tt.has(i18nKey) ? tt(i18nKey) : p.slots!.radial!.title
               return {
                 icon: p.icon,
                 title: translated === i18nKey ? p.slots!.radial!.title : translated,
-                action: () => { p.slots!.radial!.onClick(yukaiCtx); setMenuOpen(false) },
+                action: () => {
+                  if (activePluginPanel === p.id) yukaiCtx.ui.closePanel()
+                  else p.slots!.radial!.onClick(yukaiCtx)
+                  setMenuOpen(false)
+                },
               }
             })
           const rawItems = [
@@ -905,68 +771,43 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
               width: 7,
               height: 7,
               borderRadius: '50%',
-              background: chat.error
+              background: (chat.error || mic.error)
                 ? '#ef4444'
-                : chat.speaking
+                : speaking
                   ? '#22c55e'
-                  : chat.loading
+                  : thinking
                     ? '#f59e0b'
                     : '#6b7280',
-              boxShadow: chat.speaking || chat.loading ? `0 0 8px currentColor` : 'none',
+              boxShadow: speaking || thinking ? `0 0 8px currentColor` : 'none',
               transition: 'background 200ms, box-shadow 200ms',
             }}
           />
           <span style={{ color: '#fbbf24', fontWeight: 600 }}>Yukai</span>
           <span style={{ color: '#9ca3af' }}>·</span>
           <span style={{ color: '#d1d5db', flex: 1 }}>
-            {chat.error ? tt('chat.status.error') : chat.speaking ? tt('chat.status.speaking') : chat.loading ? tt('chat.status.thinking') : tt('chat.status.ready')}
+            {(chat.error || mic.error) ? tt('chat.status.error') : speaking ? tt('chat.status.speaking') : thinking ? tt('chat.status.thinking') : tt('chat.status.ready')}
           </span>
-          {useFishWebSocket && (
-            <button type="button" onClick={() => {
-              fishRealtimeMic.stop()
-              chat.interrupt()
-              setFishEager(enabled => !enabled)
-            }} className="text-xs" title="Changing Eager stops the microphone so the next session uses the selected mode">
-              Eager {fishEager ? 'ON' : 'OFF'}
-              {fishRealtimeMic.lastLatency !== null && (
-                <> · {currentLocale === 'ru' ? 'от конца речи' : 'from speech end'} ≈{(fishRealtimeMic.lastLatency / 1000).toFixed(2)}s</>
-              )}
-            </button>
-          )}
-          {useFishAgent && fishMic.sttDiagnostics && (
+          {mic.sttDiagnostics && (
             <span className="text-[10px]" title="RTT — двусторонняя задержка WebRTC до LiveKit. Черновик и финал отсчитываются от последнего сигнала микрофона.">
-              STT {Math.round(fishMic.sttDiagnostics.finalMs)} ms
-              {fishMic.sttDiagnostics.interimMs !== null && (
-                <> · {currentLocale === 'ru' ? 'черновик' : 'interim'} {Math.round(fishMic.sttDiagnostics.interimMs)} ms</>
+              STT {Math.round(mic.sttDiagnostics.finalMs)} ms
+              {mic.sttDiagnostics.interimMs !== null && (
+                <> · {currentLocale === 'ru' ? 'черновик' : 'interim'} {Math.round(mic.sttDiagnostics.interimMs)} ms</>
               )}
-              {fishMic.sttDiagnostics.rttMs !== null && <> · RTT {Math.round(fishMic.sttDiagnostics.rttMs)} ms</>}
+              {mic.sttDiagnostics.rttMs !== null && <> · RTT {Math.round(mic.sttDiagnostics.rttMs)} ms</>}
             </span>
           )}
-          {useFishAgent && fishMic.lastTimings && (
+          {mic.lastTimings && (
             <span
               style={{ color: '#9ca3af', fontSize: 10, fontVariantNumeric: 'tabular-nums', marginRight: 8 }}
               title={currentLocale === 'ru' ? 'Время от готовой расшифровки Fish' : 'Time from finalized Fish transcript'}
             >
-              ⏱ {currentLocale === 'ru' ? 'От STT' : 'From STT'} · {currentLocale === 'ru' ? 'текст' : 'text'} {(fishMic.lastTimings.textMs / 1000).toFixed(2)}s
-              {fishMic.lastTimings.audioMs !== null && (
-                <> · {currentLocale === 'ru' ? 'звук' : 'audio'} {(fishMic.lastTimings.audioMs / 1000).toFixed(2)}s</>
+              ⏱ {currentLocale === 'ru' ? 'От STT' : 'From STT'} · {currentLocale === 'ru' ? 'текст' : 'text'} {(mic.lastTimings.textMs / 1000).toFixed(2)}s
+              {mic.lastTimings.audioMs !== null && (
+                <> · {currentLocale === 'ru' ? 'звук' : 'audio'} {(mic.lastTimings.audioMs / 1000).toFixed(2)}s</>
               )}
-              {fishMic.lastTimings.fromSpeechEndMs !== null && (
-                <> · {currentLocale === 'ru' ? 'от конца речи' : 'from speech end'} ≈{(fishMic.lastTimings.fromSpeechEndMs / 1000).toFixed(2)}s</>
+              {mic.lastTimings.fromSpeechEndMs !== null && (
+                <> · {currentLocale === 'ru' ? 'от конца речи' : 'from speech end'} ≈{(mic.lastTimings.fromSpeechEndMs / 1000).toFixed(2)}s</>
               )}
-            </span>
-          )}
-          {!useFishAgent && chat.lastTimings && (
-            <span
-              style={{
-                color: '#6b7280',
-                fontSize: 10,
-                fontVariantNumeric: 'tabular-nums',
-                marginRight: 8,
-              }}
-              title={`LLM: ${chat.lastTimings.llmMs.toFixed(0)}ms · TTS: ${(chat.lastTimings.ttsMs - chat.lastTimings.llmMs).toFixed(0)}ms · всего: ${chat.lastTimings.ttsMs.toFixed(0)}ms`}
-            >
-              ⏱ {(chat.lastTimings.llmMs / 1000).toFixed(2)}+{((chat.lastTimings.ttsMs - chat.lastTimings.llmMs) / 1000).toFixed(2)}={(chat.lastTimings.ttsMs / 1000).toFixed(2)}s
             </span>
           )}
           <button
@@ -1026,7 +867,7 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
                   .map((p) => p.text)
                   .join(' ')
             const isAssistant = m.role === 'assistant'
-            const displayText = isAssistant
+            const displayText = isAssistant && !m.localOnly
               ? stripMemoryTags(stripMediaTags(raw).replace(/\[(?:correct|wrong|hard):[^\]]*\]/gi, '').replace(/\[\w+\]/g, '')).trim()
               : raw
             return (
@@ -1054,7 +895,7 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
                     ))}
                   </div>
                 )}
-                {isAssistant && <EnglishImages content={raw} />}
+                {isAssistant && !m.localOnly && <EnglishImages content={raw} />}
               </div>
             )
           })}
@@ -1062,11 +903,6 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
             <div style={{ marginBottom: 8 }}>
               <div style={{ color: '#fbbf24', fontSize: 10, display: 'flex', gap: 8, alignItems: 'center' }}>
                 <span>Yukai</span>
-                {!useFishAgent && chat.lastTimings && (
-                  <span style={{ color: '#888', fontVariantNumeric: 'tabular-nums' }}>
-                    ⏱ LLM {(chat.lastTimings.llmMs / 1000).toFixed(2)}s · TTS {((chat.lastTimings.ttsMs - chat.lastTimings.llmMs) / 1000).toFixed(2)}s · всего {(chat.lastTimings.ttsMs / 1000).toFixed(2)}s
-                  </span>
-                )}
               </div>
               <div style={{ whiteSpace: 'pre-wrap' }}>
                 {stripMemoryTags(stripMediaTags(chatStreaming).replace(/\[(?:correct|wrong|hard):[^\]]*\]/gi, '').replace(/\[\w+\]/g, '')).trim()}
@@ -1093,22 +929,20 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
             onSelectMic={selectMic}
             voiceId={voiceId}
             onSelectVoice={selectVoiceManually}
-            vadProbability={mic.vadProbability}
-            vadThreshold={vadThreshold}
-            onSelectVadThreshold={selectVadThreshold}
             onShowOnboardingAgain={showOnboardingAgain}
             language={language}
             onSelectLanguage={selectLanguage}
             isPluginEnabled={isEnabled}
             setPluginEnabled={setEnabled}
             onClose={() => setSettingsOpen(false)}
-          />
+          >
+            <SettingsPluginsHost plugins={activePlugins} ctx={yukaiCtx} />
+          </SettingsPanel>
         </div>
       )}
 
       <audio
         ref={(el) => { setAudioEl(el); audioElRef.current = el }}
-        onPlaying={useFishWebSocket ? fishRealtimeMic.markPlayback : undefined}
         className="hidden"
       />
     </div>

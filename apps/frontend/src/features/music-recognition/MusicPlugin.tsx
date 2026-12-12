@@ -15,6 +15,7 @@ type MusicPluginState = {
 }
 
 const MusicCtx = createContext<MusicPluginState | null>(null)
+let recognize: (() => Promise<string | null>) | undefined
 function useMusicPlugin(): MusicPluginState {
   const v = useContext(MusicCtx)
   if (!v) throw new Error('MusicPlugin not mounted')
@@ -26,6 +27,10 @@ function MusicProvider({ ctx, children }: { ctx: YukaiContext; children: ReactNo
     onResult: (text) => void ctx.chat.send(text),
     onEmotion: (e) => ctx.ui.setEmotion(e),
   })
+  useEffect(() => {
+    recognize = () => new Promise(resolve => { void music.start(resolve) })
+    return () => { recognize = undefined }
+  }, [music])
 
   // Глобальный хоткей Alt+` — приходит через IPC из main.js (uIOhook).
   // Core уже роутит события — здесь мы просто слушаем через electronAPI.
@@ -78,6 +83,7 @@ function MusicStatusBadge() {
 }
 
 export const musicPlugin: YukaiPlugin = {
+  recognizeMusic: () => recognize?.() ?? Promise.resolve(null),
   id: 'music',
   name: 'Распознавание песен',
   icon: '🎵',

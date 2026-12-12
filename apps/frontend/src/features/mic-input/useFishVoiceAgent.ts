@@ -3,26 +3,33 @@
 import { useEffect, useRef, useState } from 'react'
 import type { AgentSession, SessionToken } from '@fishaudio/agent-client'
 import { aiFetch } from '@/shared/api/aiFetch'
-import type { VadState } from './useMicListener'
 import type { Emotion } from '@/shared/yukai/persona'
 import { fishResponseEmotion } from './fishResponseEmotion'
+import { fishPlayback } from './fishPlayback'
+
+export type MicState = 'off' | 'loading' | 'listening' | 'speech' | 'transcribing' | 'error'
 
 export function useFishVoiceAgent({
-  enabled, paused, deviceId, onMessage, onEmotion,
+  enabled, paused, deviceId, onMessage, onEmotion, onInterim,
 }: {
   enabled: boolean
   paused: boolean
   deviceId?: string
+  onInterim?: (text: string) => void
   onMessage: (role: 'user' | 'assistant', text: string) => boolean | void
   onEmotion: (emotion: Emotion) => void
 }) {
   const session = useRef<AgentSession | null>(null)
+  const [wanted, setWanted] = useState(true)
   const attempt = useRef(0)
-  const [state, setState] = useState<VadState>('off')
+  const [state, setState] = useState<MicState>('off')
   const [error, setError] = useState<string | null>(null)
+  const [level, setLevel] = useState(0)
   const [speaking, setSpeaking] = useState(false)
   const [streaming, setStreaming] = useState('')
   const onMessageRef = useRef(onMessage)
+  const onInterimRef = useRef(onInterim)
+  useEffect(() => { onInterimRef.current = onInterim }, [onInterim])
   useEffect(() => { onMessageRef.current = onMessage }, [onMessage])
   const [sttDiagnostics, setSttDiagnostics] = useState<{
     finalMs: number
@@ -36,7 +43,7 @@ export function useFishVoiceAgent({
   } | null>(null)
 
   async function start() {
-    if (!enabled || paused || state === 'loading' || session.current) return
+    if (session.current) return
     const current = ++attempt.current
     setState('loading')
     setError(null)
@@ -62,6 +69,7 @@ export function useFishVoiceAgent({
         return
       }
       session.current = connected
+      const playback = fishPlayback(volume => connected.setOutputVolume(volume))
       setState('listening')
       let transcriptAt: number | null = null
       let lastInputAt: number | null = null
@@ -72,9 +80,17 @@ export function useFishVoiceAgent({
       let interimAt: number | null = null
       let interimSegment: string | null = null
       // Оценка по уровню входа SDK. Не учитываем эхо во время ответа.
+      let sampledAt = 0
       const measureInput = () => {
         if (session.current !== connected) return
-        if (connected.mode !== 'speaking' && connected.getInputVolume() > 0.008) {
+        const volume = connected.getInputVolume()
+        const now = performance.now()
+        playback.sample(now, volume, connected.mode)
+        if (now - sampledAt >= 60) {
+          sampledAt = now
+          setLevel(Math.min(1, volume * 3))
+        }
+        if (connected.mode !== 'speaking' && volume > 0.008) {
           lastInputAt = performance.now()
         }
         requestAnimationFrame(measureInput)
@@ -82,7 +98,10 @@ export function useFishVoiceAgent({
       requestAnimationFrame(measureInput)
 
       connected.on('userTranscript', ({ segmentId, text, final }) => {
-        if (session.current !== connected || final || !text.trim() || interimSegment === segmentId) return
+        if (session.current !== connected || final || !text.trim()) return
+        playback.interim(performance.now())
+        onInterimRef.current?.(text)
+        if (interimSegment === segmentId) return
         interimSegment = segmentId
         interimAt = performance.now()
       })
@@ -117,8 +136,11 @@ export function useFishVoiceAgent({
         if (role === 'user') {
           responseEmotion = 'neutral'
           handledLocally = onMessageRef.current('user', text) === true
+          playback.finish(handledLocally)
           if (handledLocally) {
             connected.interrupt()
+            setState('listening')
+            setSpeaking(false)
             setStreaming('')
           }
           turn++
@@ -153,11 +175,12 @@ export function useFishVoiceAgent({
       })
       connected.on('modeChange', mode => {
         if (session.current !== connected) return
+        if (handledLocally) return
         setSpeaking(mode === 'speaking')
         setState(mode === 'thinking' ? 'transcribing' : 'listening')
-        if (!handledLocally) onEmotion(mode === 'speaking' ? responseEmotion : mode === 'thinking' ? 'thinking' : 'neutral')
+        onEmotion(mode === 'speaking' ? responseEmotion : mode === 'thinking' ? 'thinking' : 'neutral')
       })
-      connected.on('error', err => setError(err.code))
+      connected.on('error', err => { if (session.current === connected) setError(err.code) })
       connected.on('disconnect', () => {
         if (session.current !== connected) return
         session.current = null
@@ -177,24 +200,30 @@ export function useFishVoiceAgent({
     const active = session.current
     session.current = null
     if (active) void active.end()
+    setError(null)
+    setLevel(0)
     setSpeaking(false)
     setStreaming('')
     setState('off')
   }
 
   useEffect(() => {
-    if (!enabled || paused) stop()
-  }, [enabled, paused])
-
-  useEffect(() => () => {
-    attempt.current++
-    const active = session.current
-    session.current = null
-    if (active) void active.end()
-  }, [])
+    if (!enabled || paused || !wanted) return
+    // При смене микрофона и после диктовки подключаемся заново.
+    const timer = setTimeout(() => void start(), 0)
+    return () => {
+      clearTimeout(timer)
+      stop()
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [enabled, paused, wanted, deviceId])
 
   return {
-    state, speaking, streaming, lastTimings, sttDiagnostics, error, start, vadProbability: 0,
-    toggle: () => state === 'off' || state === 'error' ? void start() : stop(),
+    state, level, speaking, streaming, lastTimings, sttDiagnostics, error,
+    toggle: () => {
+      if (!enabled || paused) return
+      if (wanted && (state === 'off' || state === 'error')) void start()
+      else setWanted(!wanted)
+    },
   }
 }

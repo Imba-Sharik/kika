@@ -18,6 +18,8 @@ import { aiFetch } from '@/shared/api/aiFetch'
 // лишние tool_calls создают паузы 1-2с между фразами.
 export const TOOLS_TRIGGER_RE = /(?:запомни|вспомни|запиши|добавь|сохрани|создай заметк|открой файл|открой заметк|удали|запоминай|remember|save (?:this|a note)|open (?:the )?(?:file|note))/i
 
+import { isMusicRequest } from '@/features/spotify/voiceCommand'
+
 type UseChatOptions = {
   persona: string                    // характер Yukai (для system prompt)
   language: Language                 // язык по умолчанию (ru / en) — меняет EMOTION_PROTOCOL
@@ -37,15 +39,14 @@ type UseChatOptions = {
 // Главный чат-пайплайн: Claude streaming + TTS очередь + tool execution.
 // Вызывающий рендерит streaming/loading/speaking — хук держит их в своём state.
 export function useChat(opts: UseChatOptions) {
-  const [messages, setMessages] = useState<ModelMessage[]>([])
+  const [messages, setMessages] = useState<(ModelMessage & { localOnly?: boolean })[]>([])
+  function localMessage(role: 'user' | 'assistant', content: string) {
+    setMessages(prev => [...prev, { role, content, localOnly: true }])
+  }
   const [streaming, setStreaming] = useState<string>('')
   const [loading, setLoading] = useState(false)
   const [speaking, setSpeaking] = useState(false)
   const [error, setError] = useState<string | null>(null)
-  // Тайминги последнего ответа (от момента send()):
-  // llmMs — когда первое предложение ушло в очередь TTS
-  // ttsMs — когда прозвучал первый байт аудио
-  const [lastTimings, setLastTimings] = useState<{ llmMs: number; ttsMs: number } | null>(null)
 
   // Refs для barge-in: interrupt() из любого места обрывает текущий send().
   // abortRef — стопит fetch к /api/chat и /api/tts.
@@ -72,7 +73,7 @@ export function useChat(opts: UseChatOptions) {
     console.log('[chat] interrupt()')
   }
 
-  async function send(userText: string, attachments?: ChatAttachment[], confirmation?: Promise<boolean>) {
+  async function send(userText: string, attachments?: ChatAttachment[]) {
     const userMsg = userText.trim()
     if (!userMsg && (!attachments || attachments.length === 0)) return
     // Если уже идёт активный send — прерываем его ПОЛНОСТЬЮ (abort fetch +
@@ -83,16 +84,11 @@ export function useChat(opts: UseChatOptions) {
     interrupt()
     const abortController = new AbortController()
     abortRef.current = abortController
-    const confirmed = confirmation?.then(valid => {
-      if (!valid) abortController.abort()
-      return valid
-    })
     interruptedRef.current = false
     setLoading(true)
     opts.onEmotion('thinking')
     setError(null)
     setStreaming('')
-    setLastTimings(null)
 
     // Если есть картинки — собираем multimodal content (text + image parts).
     // Claude видит картинку как нативный ImagePart и помнит её на следующих ходах,
@@ -108,11 +104,14 @@ export function useChat(opts: UseChatOptions) {
         ]
       : userMsg
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const next: ModelMessage[] = [...messages, { role: 'user', content: userContent as any }]
-    if (!confirmed) setMessages(next)
+    const next: typeof messages = [...messages, { role: 'user', content: userContent as any }]
+    setMessages(next)
 
     const needsTools = TOOLS_TRIGGER_RE.test(userMsg)
-    const t0 = performance.now()
+    const playMusic = process.env.NODE_ENV === 'development' &&
+      isMusicRequest(userMsg, messages)
+      ? opts.plugins.find(plugin => plugin.playMusic)?.playMusic : undefined
+    let musicAttempted = false
 
     // Очередь воспроизведения TTS — наполняется по мере прихода предложений
     const audioQueue: Array<{ resPromise: Promise<Response | null>; emotion: Emotion }> = []
@@ -120,12 +119,8 @@ export function useChat(opts: UseChatOptions) {
     let streamDone = false
     let playbackPromise: Promise<void> | null = null
 
-    let firstEnqueueMs: number | null = null
     function enqueueSentence(text: string, em: Emotion) {
       if (text.length < 3) return
-      const ms = performance.now() - t0
-      if (firstEnqueueMs === null) firstEnqueueMs = ms
-      console.log(`[timing] enqueue @ ${(ms / 1000).toFixed(2)}s:`, text)
       const resolved = opts.resolveTts?.(text)
       const v = resolved?.voice ?? opts.voice
       const spd = resolved?.speed
@@ -140,7 +135,6 @@ export function useChat(opts: UseChatOptions) {
     }
 
     async function runPlayback() {
-      if (confirmed && (!await confirmed || abortController.signal.aborted)) return
       setSpeaking(true)
       let firstSound = true
       try {
@@ -157,9 +151,6 @@ export function useChat(opts: UseChatOptions) {
           const audio = opts.audioElRef.current ?? opts.audioEl
           if (!audio) continue
           if (firstSound) {
-            const ttsMs = performance.now() - t0
-            console.log(`[timing] first bytes @ ${(ttsMs / 1000).toFixed(2)}s`)
-            setLastTimings({ llmMs: firstEnqueueMs ?? ttsMs, ttsMs })
             // Первая фраза — MSE streaming (мгновенный первый звук).
             await playViaStream(res, audio)
             firstSound = false
@@ -204,11 +195,12 @@ export function useChat(opts: UseChatOptions) {
 
       // Multi-step loop: пока Claude зовёт tools — выполняем локально, продолжаем.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const conversationMessages: any[] = [...next]
+      const conversationMessages: any[] = next.filter(m => !m.localOnly)
       let stepCount = 0
       const MAX_STEPS = 5
 
       while (stepCount++ < MAX_STEPS) {
+        const offerMusic = !!playMusic && stepCount === 1
         const res = await aiFetch('/chat', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -216,6 +208,7 @@ export function useChat(opts: UseChatOptions) {
             messages: conversationMessages,
             system: systemPrompt,
             tools: needsTools,
+            playMusic: offerMusic || undefined,
           }),
           signal: abortController.signal,
         })
@@ -233,7 +226,7 @@ export function useChat(opts: UseChatOptions) {
           stepText += delta
           full += delta
           streamBuf += delta
-          if (!confirmed) setStreaming(full)
+          setStreaming(full)
           ;({ remainder: streamBuf, emotion: streamEmotion } = extractSentences(
             streamBuf,
             streamEmotion,
@@ -247,7 +240,7 @@ export function useChat(opts: UseChatOptions) {
           if (done) break
           const chunk = decoder.decode(value, { stream: true })
 
-          if (!needsTools) {
+          if (!needsTools && !offerMusic) {
             onText(chunk)
             continue
           }
@@ -276,7 +269,7 @@ export function useChat(opts: UseChatOptions) {
         }
 
         if (stepToolCalls.length === 0) break
-        if (confirmed && (!await confirmed || abortController.signal.aborted)) return
+        if (abortController.signal.aborted) return
 
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const assistantContent: any[] = []
@@ -294,7 +287,19 @@ export function useChat(opts: UseChatOptions) {
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const toolResults: any[] = []
         for (const tc of stepToolCalls) {
-          const { output } = await executeMemoryTool(tc, opts.onProfileUpdate)
+          if (abortController.signal.aborted) return
+          let output
+          if (tc.toolName === 'play_music') {
+            const query = tc.args?.query
+            let value = 'Playback unavailable'
+            if (offerMusic && playMusic && !musicAttempted && typeof query === 'string' && query.trim() && query.length <= 200) {
+              musicAttempted = true
+              value = await playMusic(query)
+            }
+            output = { type: 'text', value }
+          } else {
+            output = (await executeMemoryTool(tc, opts.onProfileUpdate)).output
+          }
           toolResults.push({
             type: 'tool-result',
             toolCallId: tc.toolCallId,
@@ -310,11 +315,10 @@ export function useChat(opts: UseChatOptions) {
         enqueueSentence(clean, streamEmotion)
       }
 
-      if (confirmed && (!await confirmed || abortController.signal.aborted)) return
+      if (abortController.signal.aborted) return
 
       // При прерывании сохраняем частичную реплику Yukai в истории.
-      if (full) setMessages([...next, { role: 'assistant', content: full }])
-      else if (confirmed) setMessages(next)
+      if (full) setMessages(prev => [...prev, { role: 'assistant', content: full }])
       setStreaming('')
 
       if (!interruptedRef.current) {
@@ -342,7 +346,6 @@ export function useChat(opts: UseChatOptions) {
       }
     } finally {
       if (abortRef.current === abortController) {
-        if (confirmed) setStreaming('')
         setLoading(false)
         abortRef.current = null
       }
@@ -354,12 +357,12 @@ export function useChat(opts: UseChatOptions) {
 
   return {
     messages,
+    localMessage,
     setMessages,
     streaming,
     loading,
     speaking,
     error,
-    lastTimings,
     send,
     interrupt,
   }

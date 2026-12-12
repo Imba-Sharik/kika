@@ -38,8 +38,6 @@
     "micDefault": "Standard",
     "voice": "Yukai-Stimme",
     "voiceHint": "Stimmen mit Avataren sind Character-Voices. Nach Sprache gruppiert.",
-    "sensitivity": "Mikrofon-Empfindlichkeit",
-    "sensitivityHint": "Füllung = VAD-Sprachwahrscheinlichkeit. Ziehe den orangen Schwellenwert — dort beginnt 'Sprache'. Sofort wirksam.",
     "language": "Sprache",
     "languageHint": "Ändert die Sprache, in der Yukai antwortet. Stimme passt sich automatisch an.",
     "connection": "Verbindung",
@@ -91,6 +89,28 @@
     }
   },
   "plugin": {
+    "spotify": {
+      "playing": "Wiedergabe",
+      "paused": "Pausiert",
+      "idle": "Kein aktiver Player",
+      "silent": "Stumm",
+      "searching": "Suche",
+      "working": "In Bearbeitung",
+      "no_match": "Titel nicht gefunden",
+      "stalled": "Spotify neu laden und im Player ▶ drücken.",
+      "muted": "Spotify-Lautstärke ist null.",
+      "name": "Spotify",
+      "desc": "Spotify Premium",
+      "connect": "Verbinden",
+      "disconnect": "Trennen",
+      "previous": "Zurück",
+      "play": "Wiedergabe",
+      "pause": "Pause",
+      "next": "Weiter",
+      "device": "Starte die Wiedergabe in Spotify",
+      "premium": "Prüfe Premium und Gerätezugriff",
+      "error": "Spotify-Fehler"
+    },
     "music": {
       "title": "Lied-Verlauf",
       "name": "Musikerkennung",

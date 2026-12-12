@@ -129,14 +129,12 @@ function ChatLink({ url, icon, color, borderColor, textColor, title, hint }: Cha
 }
 
 type Props = {
+  children?: React.ReactNode
   micDeviceId: string
   mics: MediaDeviceInfo[]
   onSelectMic: (id: string) => void
   voiceId: string
   onSelectVoice: (id: string) => void
-  vadProbability: number
-  vadThreshold: number
-  onSelectVadThreshold: (v: number) => void
   onShowOnboardingAgain: () => void
   language: Language
   onSelectLanguage: (l: Language) => void
@@ -151,12 +149,10 @@ export function SettingsPanel({
   onSelectMic,
   voiceId,
   onSelectVoice,
-  vadProbability,
-  vadThreshold,
-  onSelectVadThreshold,
   onShowOnboardingAgain,
   language,
   onSelectLanguage,
+  children,
   isPluginEnabled,
   setPluginEnabled,
   onClose,
@@ -337,76 +333,6 @@ export function SettingsPanel({
         </div>
 
         <div>
-          <label style={{ display: 'flex', justifyContent: 'space-between', color: '#9ca3af', marginBottom: 6, fontSize: 11 }}>
-            <span>{t('settings.sensitivity')}</span>
-            <span style={{ color: '#f59e0b', fontVariantNumeric: 'tabular-nums' }}>
-              {vadThreshold.toFixed(2)}
-            </span>
-          </label>
-          {/* Discord-style полоска: уровень мика + драггабельный порог в одном ряду.
-              Тащи оранжевый ползунок чтобы настроить — где он, там и начинается «речь». */}
-          <div
-            style={{
-              position: 'relative',
-              height: 22,
-              background: '#1f2937',
-              borderRadius: 4,
-              overflow: 'hidden',
-              border: '1px solid #374151',
-              cursor: 'ew-resize',
-              userSelect: 'none',
-            }}
-            onMouseDown={(e) => {
-              const bar = e.currentTarget
-              const update = (clientX: number) => {
-                const rect = bar.getBoundingClientRect()
-                const raw = (clientX - rect.left) / rect.width
-                // Минимум 0.05 — при 0.00 VAD считает любой шум речью и залипает,
-                // максимум 0.95 — при 1.00 Silero никогда не триггерится.
-                const clamped = Math.max(0.05, Math.min(0.95, raw))
-                onSelectVadThreshold(Math.round(clamped * 100) / 100)
-              }
-              update(e.clientX)
-              const onMove = (ev: MouseEvent) => update(ev.clientX)
-              const onUp = () => {
-                window.removeEventListener('mousemove', onMove)
-                window.removeEventListener('mouseup', onUp)
-              }
-              window.addEventListener('mousemove', onMove)
-              window.addEventListener('mouseup', onUp)
-            }}
-          >
-            {/* Fill: реальная Silero-вероятность в реальном времени.
-                Зелёный когда нейросеть считает что это речь (выше порога). */}
-            <div
-              style={{
-                height: '100%',
-                width: `${vadProbability * 100}%`,
-                background: vadProbability > vadThreshold ? '#22c55e' : '#4b5563',
-                transition: 'width 60ms linear, background 150ms',
-              }}
-            />
-            {/* Ползунок-порог на той же шкале (0-1) */}
-            <div
-              style={{
-                position: 'absolute',
-                top: 0,
-                bottom: 0,
-                left: `${vadThreshold * 100}%`,
-                width: 3,
-                background: '#f59e0b',
-                boxShadow: '0 0 6px rgba(245,158,11,0.8)',
-                transform: 'translateX(-1.5px)',
-                pointerEvents: 'none',
-              }}
-            />
-          </div>
-          <div style={{ fontSize: 10, color: '#6b7280', marginTop: 4, lineHeight: 1.4 }}>
-            {t('settings.sensitivityHint')}
-          </div>
-        </div>
-
-        <div>
           <label style={{ display: 'block', color: '#9ca3af', marginBottom: 6, fontSize: 11 }}>
             {t('settings.language')}
           </label>
@@ -446,10 +372,11 @@ export function SettingsPanel({
         </div>
 
         <PluginsSettingsSection
-          plugins={BUILTIN_PLUGINS}
+          plugins={BUILTIN_PLUGINS.filter(p => !p.available || p.available())}
           isEnabled={isPluginEnabled}
           setEnabled={setPluginEnabled}
         />
+        {children}
 
         <div style={{ fontSize: 11, color: '#9ca3af', lineHeight: 1.5, borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: 12 }}>
           <div style={{ marginBottom: 4 }}>{t('settings.hotkeys')}</div>
@@ -855,16 +782,15 @@ function QuotaWidget({ quota, language }: { quota: Quota; language: Language }) 
       {quota.tier === 'trial' && quota.trialDaysLeft !== null && (
         <div style={{ fontSize: 10, color: '#9ca3af', marginTop: 6 }}>
           {quota.trialDaysLeft > 0
-            ? t('quota.trialLeft').replace('{days}', String(quota.trialDaysLeft))
+            ? t('quota.trialLeft', { days: quota.trialDaysLeft })
             : t('quota.trialExpired')}
         </div>
       )}
       {quota.tier === 'paid' && quota.subscriptionUntil && (
         <div style={{ fontSize: 10, color: '#9ca3af', marginTop: 6 }}>
-          {t('quota.subUntil').replace(
-            '{date}',
-            new Date(quota.subscriptionUntil).toLocaleDateString(),
-          )}
+          {t('quota.subUntil', {
+            date: new Date(quota.subscriptionUntil).toLocaleDateString(),
+          })}
         </div>
       )}
       {/* CTA "Оформить" / "Управлять" — показываем для trial и paid (для free скрываем) */}

@@ -3,7 +3,7 @@
 const noDragStyle = { WebkitAppRegion: 'no-drag' } as React.CSSProperties
 
 export type RadialItem = {
-  icon: string
+  icon: React.ReactNode
   angle: number        // в градусах от 3 часов (0 = справа, -90 = сверху)
   title: string
   action: () => void
@@ -15,7 +15,7 @@ type Props = {
   radius?: number
 }
 
-// Радиальное меню вокруг персонажа — 6 иконок по окружности.
+// Радиальное меню вокруг персонажа.
 // Раскрывается кликом правой кнопкой по персонажу (setMenuOpen в родителе).
 export function RadialMenu({ items, open, radius = 95 }: Props) {
   return (
@@ -26,7 +26,9 @@ export function RadialMenu({ items, open, radius = 95 }: Props) {
         const dy = Math.sin(rad) * radius
         return (
           <button
-            key={it.icon}
+            key={it.title}
+            aria-label={it.title}
+            tabIndex={open ? 0 : -1}
             onClick={(e) => { e.stopPropagation(); it.action() }}
             title={it.title}
             style={{

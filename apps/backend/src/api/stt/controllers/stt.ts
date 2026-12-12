@@ -1,7 +1,6 @@
 import { readFile, stat } from 'node:fs/promises'
 import { experimental_transcribe as transcribe, generateText } from 'ai'
 import { groq } from '@ai-sdk/groq'
-import { issueFishRealtimeTicket } from '../../../utils/fish-realtime'
 import {
   logUsage,
   groqWhisperCost,
@@ -99,16 +98,10 @@ async function cleanText(raw: string): Promise<string> {
 }
 
 export default {
-  async fishRealtimeTicket(ctx) {
-    if (process.env.NODE_ENV !== 'development' || !process.env.FISH_AUDIO_API_KEY) return ctx.notFound()
-    ctx.set('Cache-Control', 'no-store')
-    return { ticket: issueFishRealtimeTicket() }
-  },
-
   async fishSession(ctx) {
     const agentId = process.env.FISH_VOICE_AGENT_ID
     const apiKey = process.env.FISH_AUDIO_API_KEY
-    const enabled = process.env.NODE_ENV === 'development' || process.env.FISH_VOICE_AGENT_ENABLED === 'true'
+    const enabled = process.env.FISH_VOICE_AGENT_ENABLED !== 'false'
     if (!enabled || !agentId || !apiKey) {
       return ctx.notFound()
     }

@@ -13,6 +13,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   pasteText: (text) => ipcRenderer.send('paste-text', text),
   moveWindowBy: (dx, dy) => ipcRenderer.send('move-window-by', dx, dy),
   openMemoryFolder: () => ipcRenderer.send('open-memory-folder'),
+  spotify: process.argv.includes('--yukai-spotify') ? (action) => ipcRenderer.invoke('spotify', action) : undefined,
   openExternal: (url) => ipcRenderer.send('open-external', url),
   copyImageToClipboard: (dataUrl) => ipcRenderer.send('copy-image-to-clipboard', dataUrl),
   simulatePaste: () => ipcRenderer.send('simulate-paste'),
