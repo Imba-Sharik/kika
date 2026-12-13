@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation'
 import { useTranslations } from 'next-intl'
 
 import { STRAPI_API_URL } from '@/shared/api/strapi'
+import { isNetworkError } from '@/shared/api/networkError'
 import { LocalePicker } from '@/widgets/header/ui/LocalePicker'
 
 type Mode = 'signup' | 'signin'
@@ -23,6 +24,7 @@ export function AuthGateBubble() {
   const tLogin = useTranslations('login')
   const tRegister = useTranslations('register')
   const tNav = useTranslations('nav')
+  const tCommon = useTranslations('common')
 
   const [mode, setMode] = useState<Mode>('signup')
   const [error, setError] = useState<string | null>(null)
@@ -65,7 +67,10 @@ export function AuthGateBubble() {
           return
         }
         setMode('signin')
-        ok = await doSignIn(email, password).catch(() => false)
+        ok = await doSignIn(email, password).catch(err => {
+          if (isNetworkError(err)) throw err
+          return false
+        })
         if (!ok) setError(tRegister('error.loginAfter'))
       } else {
         ok = await doSignIn(email, password)
@@ -73,8 +78,9 @@ export function AuthGateBubble() {
       if (ok) {
         router.refresh()
       }
-    } catch {
-      setError(mode === 'signup' ? tRegister('error.failed') : tLogin('error.invalid'))
+    } catch (err) {
+      setError(isNetworkError(err) ? tCommon('networkError')
+        : mode === 'signup' ? tRegister('error.failed') : tLogin('error.invalid'))
     } finally {
       setPending(false)
     }

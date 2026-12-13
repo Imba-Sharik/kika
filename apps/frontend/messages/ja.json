@@ -40,11 +40,6 @@
     "voiceHint": "アバター付きはキャラクターボイス。言語ごとに分かれてるよ。",
     "language": "言語",
     "languageHint": "Yukaiが応答する言語を変更。声は自動で切り替わるよ。",
-    "connection": "接続",
-    "connectionAuto": "自動 (推奨)",
-    "connectionDirect": "直接 — yukai.app",
-    "connectionRu": "RUミラー — ru.yukai.app",
-    "connectionHint": "繋がらない時はRUミラーを試してみて。切り替えると自動で再読み込みされる。",
     "hotkeys": "ホットキー:",
     "hotkeyHandsfree": "ハンズフリー オン/オフ",
     "hotkeyDictation": "ディクテーション (長押し)",
@@ -70,6 +65,7 @@
     "section": "プラグイン"
   },
   "common": {
+    "networkError": "Yukaiに接続できません。インターネット接続を確認し、必要に応じてVPNをオンにしてください。",
     "close": "閉じる",
     "empty": "まだ何もありません。"
   },

@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation"
 
 import { cn } from "@/shared/lib/utils"
 import { STRAPI_API_URL } from "@/shared/api/strapi"
+import { isNetworkError } from "@/shared/api/networkError"
 import {
   Field,
   FieldDescription,
@@ -24,6 +25,7 @@ export function RegisterForm({
 }: React.ComponentPropsWithoutRef<"form">) {
   const router = useRouter()
   const t = useTranslations('register')
+  const tCommon = useTranslations('common')
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
 
@@ -67,6 +69,8 @@ export function RegisterForm({
 
       router.refresh()
       router.push("/")
+    } catch (err) {
+      setError(isNetworkError(err) ? tCommon('networkError') : t('error.failed'))
     } finally {
       setPending(false)
     }

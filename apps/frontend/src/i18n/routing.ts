@@ -10,7 +10,6 @@ import { defineRouting } from 'next-intl/routing'
  *   yukai.app/        → en (без префикса)
  *   yukai.app/ja      → японский
  *   yukai.app/ru      → русский
- *   ru.yukai.app/     → редирект на /ru через middleware (host-detect)
  */
 export const routing = defineRouting({
   locales: ['en', 'ru', 'ja', 'ko', 'zh', 'de', 'fr', 'pt', 'es'],

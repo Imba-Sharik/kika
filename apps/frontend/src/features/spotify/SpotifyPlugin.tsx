@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { AudioLines, LoaderCircle, Monitor, Volume2, Pause, Play, SkipBack, SkipForward } from 'lucide-react'
 import type { YukaiContext, YukaiPlugin } from '../plugin-system/types'
-import { getAiBaseUrl } from '@/shared/api/strapi'
+import { STRAPI_API_URL } from '@/shared/api/strapi'
 import type { MusicAction } from './voiceCommand'
 
 type Track = { name: string; artist?: string; cover?: string; duration?: number; position?: number; at: number }
@@ -188,7 +188,7 @@ export const spotifyPlugin: YukaiPlugin = {
     panel: SpotifyPanel,
   },
   playMusic: process.env.NODE_ENV === 'development' && getSpotifyBridge() &&
-    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(getAiBaseUrl()) ? async query => {
+    /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?\//.test(STRAPI_API_URL) ? async query => {
     const result = await getSpotifyBridge()?.({ type: 'play_music', query })
     if (!result) return 'Spotify unavailable in this build'
     if (result.busy) return 'Spotify is busy'

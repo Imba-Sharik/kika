@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react'
 import { aiFetch } from '@/shared/api/aiFetch'
-import { getAssetBaseUrl } from '@/shared/api/strapi'
+import { STRAPI_URL } from '@/shared/api/strapi'
 import manifest from '../../../public/english/manifest.json'
 import starter from '../english/starter.json'
 import { loadCourse } from '../english/course/load'
@@ -19,7 +19,7 @@ function fetchPhoto(word: string) {
     .then(async (response): Promise<ImageSource> => {
       const photo = response.ok && (await response.json()).photos?.[0]
       if (!photo?.url) return { word }
-      return { word, url: getAssetBaseUrl() + photo.url, author: photo.author, authorUrl: photo.authorUrl }
+      return { word, url: STRAPI_URL + photo.url, author: photo.author, authorUrl: photo.authorUrl }
     })
     .catch(() => ({ word }))
     .then((source: ImageSource) => {

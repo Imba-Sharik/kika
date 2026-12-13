@@ -21,8 +21,6 @@ import {
 } from '@/shared/ui/select'
 import { Loader2, Play, Square } from 'lucide-react'
 
-type OriginPref = 'auto' | 'direct' | 'ru'
-
 const LANG_LABEL: Record<string, string> = {
   ja: '日本語 (Japanese)',
   ko: '한국어 (Korean)',
@@ -220,22 +218,6 @@ export function SettingsPanel({
     onSelectVoice(id)
   }
 
-  // Origin preference — где грузится фронт. Auto / прямое / РФ-зеркало.
-  // Для пользователей с заблокированным Vercel в РФ или со своим VPN.
-  const [originPref, setOriginPref] = useState<OriginPref>('auto')
-  useEffect(() => {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const api = (window as any).electronAPI
-    api?.getOriginPref?.().then((p: OriginPref) => setOriginPref(p)).catch(() => {})
-  }, [])
-  function changeOriginPref(p: OriginPref) {
-    setOriginPref(p)
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const api = (window as any).electronAPI
-    api?.setOriginPref?.(p)
-    // Electron сам перезагрузит окно с новым URL — рендер закроется.
-  }
-
   return (
     <div
       style={{
@@ -342,32 +324,6 @@ export function SettingsPanel({
           />
           <div style={{ fontSize: 10, color: '#6b7280', marginTop: 4, lineHeight: 1.4 }}>
             {t('settings.languageHint')}
-          </div>
-        </div>
-
-        <div>
-          <label style={{ display: 'block', color: '#9ca3af', marginBottom: 6, fontSize: 11 }}>
-            {t('settings.connection')}
-          </label>
-          <select
-            value={originPref}
-            onChange={(e) => changeOriginPref(e.target.value as OriginPref)}
-            style={{
-              width: '100%',
-              background: '#1f2937',
-              color: 'white',
-              border: '1px solid #374151',
-              padding: '6px 8px',
-              fontSize: 12,
-              borderRadius: 4,
-            }}
-          >
-            <option value="auto">{t('settings.connectionAuto')}</option>
-            <option value="direct">{t('settings.connectionDirect')}</option>
-            <option value="ru">{t('settings.connectionRu')}</option>
-          </select>
-          <div style={{ fontSize: 10, color: '#6b7280', marginTop: 4, lineHeight: 1.4 }}>
-            {t('settings.connectionHint')}
           </div>
         </div>
 

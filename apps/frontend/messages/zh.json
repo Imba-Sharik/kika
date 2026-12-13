@@ -40,11 +40,6 @@
     "voiceHint": "带头像的是角色声音。按语言分组。",
     "language": "语言",
     "languageHint": "更改Yukai回应的语言。声音自动调整。",
-    "connection": "连接",
-    "connectionAuto": "自动 (推荐)",
-    "connectionDirect": "直接 — yukai.app",
-    "connectionRu": "RU镜像 — ru.yukai.app",
-    "connectionHint": "如果应用无法连接 — 试试RU镜像。更改时窗口重新加载。",
     "hotkeys": "快捷键:",
     "hotkeyHandsfree": "免手操作 开/关",
     "hotkeyDictation": "听写 (按住)",
@@ -70,6 +65,7 @@
     "section": "插件"
   },
   "common": {
+    "networkError": "无法连接到 Yukai。请检查网络连接，必要时开启 VPN。",
     "close": "关闭",
     "empty": "这里还没有内容。"
   },

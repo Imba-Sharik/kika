@@ -40,11 +40,6 @@
     "voiceHint": "Les voix avec avatars sont des voix de personnages. Groupées par langue.",
     "language": "Langue",
     "languageHint": "Change la langue dans laquelle Yukai répond. La voix s'ajuste automatiquement.",
-    "connection": "Connexion",
-    "connectionAuto": "Auto (recommandé)",
-    "connectionDirect": "Direct — yukai.app",
-    "connectionRu": "Miroir RU — ru.yukai.app",
-    "connectionHint": "Si l'app ne se connecte pas — essaie le miroir RU. La fenêtre se recharge au changement.",
     "hotkeys": "Raccourcis:",
     "hotkeyHandsfree": "mains libres on/off",
     "hotkeyDictation": "dictée (maintenir)",
@@ -70,6 +65,7 @@
     "section": "Plugins"
   },
   "common": {
+    "networkError": "Connexion à Yukai impossible. Vérifie ta connexion Internet et active un VPN si nécessaire.",
     "close": "Fermer",
     "empty": "Rien ici pour l'instant."
   },

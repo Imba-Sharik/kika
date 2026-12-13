@@ -70,7 +70,7 @@ export function PrivacyRu() {
           <strong>ElevenLabs / Fish Audio</strong> — синтез речи (TTS).
         </li>
         <li>
-          <strong>Vercel, Railway, Timeweb</strong> — хостинг и инфраструктура.
+          <strong>Vercel, Railway</strong> — хостинг и инфраструктура.
         </li>
       </ul>
 

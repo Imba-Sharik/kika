@@ -36,59 +36,21 @@ function ensureMemoryDir() {
 // Скрыть dev-warning "Insecure Content-Security-Policy" — в проде его не видно
 process.env.ELECTRON_DISABLE_SECURITY_WARNINGS = 'true'
 
-// Origin preference — где хостится фронт. 'auto' (HEAD-проверка), 'direct' (yukai.app),
-// 'ru' (через Selectel-прокси для пользователей с заблокированным Vercel в РФ).
-// Сохраняется между запусками в userData/origin.json.
-const ORIGINS = {
-  direct: 'https://yukai.app',
-  ru: 'https://ru.yukai.app',
-}
+const APP_ORIGIN = 'https://yukai.app'
+const DEV_ORIGIN = 'http://localhost:3000'
 
-function originFile() {
-  return path.join(app.getPath('userData'), 'origin.json')
-}
-
-function readOriginData() {
+// Старые настройки подключения не читаем. Явный адрес тестовой сборки
+// не должен возвращать приложение на выведенные из эксплуатации прокси.
+function overlayOrigin() {
+  if (!app.isPackaged) return DEV_ORIGIN
+  if (!process.env.YUKAI_APP_URL) return APP_ORIGIN
   try {
-    return JSON.parse(fs.readFileSync(originFile(), 'utf8'))
-  } catch {
-    return {}
-  }
-}
-
-function getOriginPref() {
-  return readOriginData().pref ?? 'auto'
-}
-
-function setOriginPref(pref) {
-  try {
-    fs.writeFileSync(originFile(), JSON.stringify({ ...readOriginData(), pref }))
-  } catch (err) {
-    console.error('[main] setOriginPref failed:', err)
-  }
-}
-
-// Какой origin последний раз успешно загрузился — следующий запуск начинаем с него.
-// HEAD-проверку убрали: у юзеров с DPI она ложно проходит для yukai.app, но GET режется.
-function getLastWorkingOrigin() {
-  return readOriginData().lastWorking ?? null
-}
-
-function setLastWorkingOrigin(origin) {
-  try {
-    fs.writeFileSync(originFile(), JSON.stringify({ ...readOriginData(), lastWorking: origin }))
-  } catch (err) {
-    console.error('[main] setLastWorkingOrigin failed:', err)
-  }
-}
-
-// В auto-режиме: если есть lastWorking — стартуем с него, иначе с direct.
-// При фейле логика try-next автоматически переключит на альтернативный origin.
-function pickOriginUrl() {
-  const pref = getOriginPref()
-  if (pref === 'direct') return ORIGINS.direct
-  if (pref === 'ru') return ORIGINS.ru
-  return getLastWorkingOrigin() || ORIGINS.direct
+    const url = new URL(process.env.YUKAI_APP_URL)
+    if (/^(ru|relay)\.yukai\.app\.*$/.test(url.hostname)) return APP_ORIGIN
+    const local = ['localhost', '127.0.0.1', '[::1]'].includes(url.hostname)
+    if (url.protocol === 'https:' || (local && url.protocol === 'http:')) return url.origin
+  } catch {}
+  return APP_ORIGIN
 }
 
 let uIOhook = null
@@ -126,15 +88,11 @@ if (spotifyClientId) {
     const frame = event.senderFrame
     if (!frame || event.sender !== mainWindow?.webContents || frame !== event.sender.mainFrame) return
     const origin = new URL(frame.url).origin
-    if (!['https://yukai.app', 'https://ru.yukai.app'].includes(origin) &&
-        (app.isPackaged || origin !== 'http://localhost:3000')) return
-    if (typeof action === 'object' && (app.isPackaged || origin !== 'http://localhost:3000')) return
+    const local = !app.isPackaged && origin === DEV_ORIGIN
+    if (!local && (origin !== APP_ORIGIN || typeof action === 'object')) return
     return spotify(action)
   })
 }
-let loadedFallback = false
-const triedOrigins = new Set()
-let currentLoadTimer = null
 
 // Single-instance lock — если приложение уже запущено, повторный клик по exe
 // не создаёт второе невидимое окно (баг: пустое прозрачное окно блокировало
@@ -151,42 +109,62 @@ if (!app.requestSingleInstanceLock()) {
   })
 }
 
-// Грузит конкретный origin с таймаутом 12с. По таймауту — переключается на следующий
-// непробованный origin. По did-fail-load это делает обработчик в createWindow.
-function tryLoadOrigin(origin) {
-  if (!mainWindow || mainWindow.isDestroyed()) return
-  triedOrigins.add(origin)
-  console.log('[main] loading origin:', origin)
-  if (currentLoadTimer) clearTimeout(currentLoadTimer)
-  currentLoadTimer = setTimeout(() => {
-    currentLoadTimer = null
-    if (!mainWindow || mainWindow.isDestroyed()) return
-    if (loadedFallback) return
-    if (mainWindow.webContents.isLoading()) {
-      console.error('[main] load timeout for', origin)
-      try { mainWindow.webContents.stop() } catch {}
-      tryNextOriginOrFallback()
-    }
-  }, 12000)
-  mainWindow.loadURL(origin + '/overlay').catch((err) => {
-    console.error('[main] loadURL rejected for', origin, err.message)
-  })
-}
+function connectOverlay(win) {
+  const url = overlayOrigin() + '/overlay'
+  let offline = false
+  let pending
 
-// Подбирает первый origin из списка, который ещё не пробовали. Если все пробовали —
-// показывает локальный fallback.html.
-function tryNextOriginOrFallback() {
-  if (loadedFallback) return
-  if (!mainWindow || mainWindow.isDestroyed()) return
-  const candidates = [ORIGINS.direct, ORIGINS.ru]
-  const next = candidates.find((o) => !triedOrigins.has(o))
-  if (next) {
-    tryLoadOrigin(next)
-    return
+  function finish() {
+    clearTimeout(pending?.timer)
+    pending = undefined
   }
-  if (currentLoadTimer) { clearTimeout(currentLoadTimer); currentLoadTimer = null }
-  loadedFallback = true
-  mainWindow.loadFile(path.join(__dirname, 'fallback.html')).catch(() => {})
+
+  function showError(reason) {
+    if (offline || win.isDestroyed()) return
+    offline = true
+    finish()
+    console.error('[main] overlay load failed:', reason)
+    win.loadFile(path.join(__dirname, 'fallback.html')).catch(err => {
+      console.error('[main] fallback load failed:', err.message)
+    })
+  }
+
+  function load() {
+    offline = false
+    win.setIgnoreMouseEvents(true)
+    const attempt = {}
+    pending = attempt
+    if (app.isPackaged) {
+      attempt.timer = setTimeout(() => showError('timeout'), 12000)
+    }
+    win.loadURL(url).catch(err => {
+      // После таймаута старый промис может завершиться уже во время повтора.
+      if (pending === attempt && err.code !== 'ERR_ABORTED') showError(err.message)
+    })
+  }
+
+  win.webContents.on('did-fail-load', (_e, code, description, _url, isMainFrame) => {
+    if (isMainFrame && code !== -3) showError(description)
+  })
+  win.webContents.on('did-navigate', (_e, _url, status) => {
+    if (status >= 400) showError('HTTP ' + status)
+  })
+  win.webContents.on('did-finish-load', () => {
+    if (win.isDestroyed() || win.webContents.getURL().startsWith('file:') !== offline) return
+    finish()
+    // В оверлее кликами управляет фронт. Локальная страница ошибки
+    // должна сама принимать клики по кнопкам повтора и выхода.
+    if (offline) win.setIgnoreMouseEvents(false)
+    else win.setIgnoreMouseEvents(true, { forward: true })
+  })
+  ipcMain.handle('retry-load', event => {
+    if (offline && event.sender === win.webContents && !win.isDestroyed()) load()
+  })
+  win.once('closed', () => {
+    finish()
+    ipcMain.removeHandler('retry-load')
+  })
+  load()
 }
 
 function createWindow() {
@@ -220,42 +198,8 @@ function createWindow() {
 
   mainWindow.setAlwaysOnTop(true, 'screen-saver')
 
-  // Пока контент не загрузился, окно прозрачное И не перехватывает клики мыши.
-  // Иначе невидимое окно 560x400 блокирует иконки рабочего стола под ним.
-  // После did-finish-load фронт сам управляет интерактивностью.
-  mainWindow.setIgnoreMouseEvents(true)
-
   mainWindow.once('ready-to-show', () => {
     if (mainWindow && !mainWindow.isDestroyed()) mainWindow.show()
-  })
-
-  loadedFallback = false
-  triedOrigins.clear()
-
-  mainWindow.webContents.on('did-finish-load', () => {
-    if (currentLoadTimer) { clearTimeout(currentLoadTimer); currentLoadTimer = null }
-    // Click-through по умолчанию: прозрачные части окна пропускают клики на стол.
-    // forward:true сохраняет mouseenter/leave для hit-detection — фронт через IPC
-    // переключает ignore=false когда мышь над интерактивным элементом (Yukai face,
-    // меню, панели), и обратно true когда уходит.
-    if (mainWindow && !mainWindow.isDestroyed()) {
-      mainWindow.setIgnoreMouseEvents(true, { forward: true })
-    }
-    // Запоминаем рабочий origin — следующий запуск начнём с него
-    const url = mainWindow?.webContents.getURL() || ''
-    if (url.startsWith(ORIGINS.direct)) setLastWorkingOrigin(ORIGINS.direct)
-    else if (url.startsWith(ORIGINS.ru)) setLastWorkingOrigin(ORIGINS.ru)
-  })
-
-  mainWindow.webContents.on('did-fail-load', (_e, errorCode, errorDesc, validatedURL) => {
-    if (errorCode === -3) return // ABORTED — нормально при быстрой смене URL
-    if (loadedFallback) return
-    console.error('[main] did-fail-load:', errorCode, errorDesc, validatedURL)
-    tryNextOriginOrFallback()
-  })
-
-  mainWindow.on('closed', () => {
-    if (currentLoadTimer) { clearTimeout(currentLoadTimer); currentLoadTimer = null }
   })
 
   // Блокируем системное контекст-меню Windows на drag-region (right-click)
@@ -263,16 +207,7 @@ function createWindow() {
     e.preventDefault()
   })
 
-  // URL фронта: в dev-режиме localhost, в packaged билде — prod-домен.
-  // YUKAI_APP_URL env-override используется для staging.
-  // Иначе — pickOriginUrl() с user preference (auto / direct / ru) + auto-fallback при фейле.
-  if (!app.isPackaged) {
-    mainWindow.loadURL('http://localhost:3000/overlay')
-  } else if (process.env.YUKAI_APP_URL) {
-    mainWindow.loadURL(process.env.YUKAI_APP_URL + '/overlay')
-  } else {
-    tryLoadOrigin(pickOriginUrl())
-  }
+  connectOverlay(mainWindow)
 
   // DevTools не открываем автоматически. Для отладки — запусти с YUKAI_DEVTOOLS=1
   if (process.env.YUKAI_DEVTOOLS === '1') {
@@ -286,35 +221,6 @@ function createWindow() {
 ipcMain.on('set-mouse-ignore', (_event, ignore) => {
   if (!mainWindow || mainWindow.isDestroyed()) return
   mainWindow.setIgnoreMouseEvents(!!ignore, { forward: true })
-})
-
-// Кнопка "Повторить" из fallback.html — повторяет попытку загрузки фронта,
-// сбрасывая список пробованных origin'ов и стартуя цикл заново.
-ipcMain.handle('retry-load', () => {
-  if (!mainWindow || mainWindow.isDestroyed()) return
-  loadedFallback = false
-  triedOrigins.clear()
-  if (!app.isPackaged) {
-    mainWindow.loadURL('http://localhost:3000/overlay')
-    return
-  }
-  if (process.env.YUKAI_APP_URL) {
-    mainWindow.loadURL(process.env.YUKAI_APP_URL + '/overlay')
-    return
-  }
-  tryLoadOrigin(pickOriginUrl())
-})
-
-// Origin-preference IPC — Settings panel читает/пишет, при смене перезагружаем окно
-ipcMain.handle('get-origin-pref', () => getOriginPref())
-ipcMain.handle('set-origin-pref', (_event, pref) => {
-  setOriginPref(pref)
-  if (mainWindow && !mainWindow.isDestroyed() && app.isPackaged) {
-    loadedFallback = false
-    triedOrigins.clear()
-    tryLoadOrigin(pickOriginUrl())
-  }
-  return getOriginPref()
 })
 
 // Для Shazam-фичи — отдаём ID источника системного аудио (loopback)

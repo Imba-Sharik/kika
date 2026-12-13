@@ -40,11 +40,6 @@
     "voiceHint": "Голоса с аватарками — character voices. Голоса по языкам сгруппированы.",
     "language": "Язык",
     "languageHint": "Меняет язык, на котором отвечает Yukai. Голос подбирается автоматически.",
-    "connection": "Подключение",
-    "connectionAuto": "Авто (рекомендуется)",
-    "connectionDirect": "Прямое — yukai.app",
-    "connectionRu": "РФ-зеркало — ru.yukai.app",
-    "connectionHint": "Если приложение не подключается — выбери РФ-зеркало. При смене окно перезагружается.",
     "hotkeys": "Хоткеи:",
     "hotkeyHandsfree": "hands-free вкл/выкл",
     "hotkeyDictation": "диктовка (hold)",
@@ -70,6 +65,7 @@
     "section": "Плагины"
   },
   "common": {
+    "networkError": "Не удалось подключиться к Yukai. Проверь интернет и при необходимости включи VPN.",
     "close": "Закрыть",
     "empty": "Пока пусто."
   },

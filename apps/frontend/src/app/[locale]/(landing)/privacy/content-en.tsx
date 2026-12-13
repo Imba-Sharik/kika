@@ -66,7 +66,7 @@ export function PrivacyEn() {
           <strong>ElevenLabs / Fish Audio</strong> — speech synthesis (TTS).
         </li>
         <li>
-          <strong>Vercel, Railway, Timeweb</strong> — hosting and infrastructure.
+          <strong>Vercel, Railway</strong> — hosting and infrastructure.
         </li>
       </ul>
 

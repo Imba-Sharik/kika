@@ -42,9 +42,7 @@ export default {
       }
       const json = (await res.json()) as UnsplashSearchResponse
 
-      // Относительные URL — клиент префиксит их через getAiBaseUrl, чтобы и /api/img
-      // ходил тем же путём (relay для РФ, прямо для EN). Без префикса картинки бы
-      // ушли на yukai.app/api/img — а там этого роута уже не будет после Phase 4.
+      // Клиент добавляет адрес Strapi, так как /api/img обслуживает бэкенд.
       const proxify = (u: string) => `/api/img?url=${encodeURIComponent(u)}`
       const photos = json.results.map((p) => ({
         id: p.id,

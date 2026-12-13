@@ -40,11 +40,6 @@
     "voiceHint": "아바타가 있는 것은 캐릭터 보이스. 언어별로 분류되어 있어요.",
     "language": "언어",
     "languageHint": "Yukai가 응답하는 언어를 변경합니다. 음성은 자동 조정됩니다.",
-    "connection": "연결",
-    "connectionAuto": "자동 (권장)",
-    "connectionDirect": "직접 — yukai.app",
-    "connectionRu": "RU 미러 — ru.yukai.app",
-    "connectionHint": "앱이 연결되지 않으면 — RU 미러를 사용해 보세요. 변경 시 창이 다시 로드됩니다.",
     "hotkeys": "단축키:",
     "hotkeyHandsfree": "핸즈프리 켜기/끄기",
     "hotkeyDictation": "받아쓰기 (길게 누르기)",
@@ -70,6 +65,7 @@
     "section": "플러그인"
   },
   "common": {
+    "networkError": "Yukai에 연결할 수 없어요. 인터넷 연결을 확인하고 필요하면 VPN을 켜 주세요.",
     "close": "닫기",
     "empty": "아직 없습니다."
   },

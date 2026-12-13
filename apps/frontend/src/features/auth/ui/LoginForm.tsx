@@ -7,6 +7,7 @@ import { useTranslations } from "next-intl"
 import { Link } from "@/i18n/navigation"
 
 import { cn } from "@/shared/lib/utils"
+import { isNetworkError } from "@/shared/api/networkError"
 import {
   Field,
   FieldDescription,
@@ -23,6 +24,7 @@ export function LoginForm({
 }: React.ComponentPropsWithoutRef<"form">) {
   const router = useRouter()
   const t = useTranslations('login')
+  const tCommon = useTranslations('common')
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
 
@@ -31,18 +33,23 @@ export function LoginForm({
     setError(null)
     setPending(true)
     const fd = new FormData(e.currentTarget)
-    const result = await signIn("credentials", {
-      identifier: fd.get("identifier") as string,
-      password: fd.get("password") as string,
-      redirect: false,
-    })
-    setPending(false)
-    if (!result || result.error) {
-      setError(t('error.invalid'))
-      return
+    try {
+      const result = await signIn("credentials", {
+        identifier: fd.get("identifier") as string,
+        password: fd.get("password") as string,
+        redirect: false,
+      })
+      if (!result || result.error) {
+        setError(t('error.invalid'))
+        return
+      }
+      router.refresh()
+      router.push("/")
+    } catch (err) {
+      setError(isNetworkError(err) ? tCommon('networkError') : t('error.invalid'))
+    } finally {
+      setPending(false)
     }
-    router.refresh()
-    router.push("/")
   }
 
   return (

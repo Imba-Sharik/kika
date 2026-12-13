@@ -6,6 +6,7 @@ import { memo, useLayoutEffect, useRef, useState } from 'react'
 import { EnglishImages } from '@/features/english-images/EnglishImages'
 import type { ChatEntry } from '@/features/plugin-system/types'
 import { stripMediaTags } from '@/shared/yukai/persona'
+import { isNetworkError } from '@/shared/api/networkError'
 
 export type LessonChatProps = {
   messages: readonly ChatEntry[]
@@ -112,7 +113,11 @@ export function EnglishLessonChat({ messages, streaming, loading, error }: Lesso
           {loading && !streaming && !error && messages.at(-1)?.role !== 'assistant' && (
             <div className="text-[11px] text-amber-200">Yukai · {t('chat.status.thinking')}…</div>
           )}
-          {error && <div role="alert" className="text-xs text-rose-300">{t('english.failed')}</div>}
+          {error && (
+            <div role="alert" className="text-xs text-rose-300">
+              {isNetworkError(error) ? t('common.networkError') : t('english.failed')}
+            </div>
+          )}
         </div>
       </div>
       {showLatest && (

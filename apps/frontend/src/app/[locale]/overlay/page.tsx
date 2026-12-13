@@ -3,6 +3,7 @@
 import '@/shared/yukai/legacy-storage'
 import { useEffect, useRef, useState } from 'react'
 import { useSession } from 'next-auth/react'
+import { isNetworkError } from '@/shared/api/networkError'
 import { YukaiFace } from '@/widgets/yukai-face/YukaiFace'
 import { AuthGateBubble } from '@/features/auth/ui/AuthGateBubble'
 import { TrialStatusBubble } from '@/features/billing/TrialStatusBubble'
@@ -838,6 +839,11 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
           </button>
         </div>
 
+        {(isNetworkError(chat.error) || isNetworkError(mic.error)) && (
+          <div role="alert" className="shrink-0 px-3 pt-2 text-xs text-rose-300">
+            {tt('common.networkError')}
+          </div>
+        )}
         <div style={{ flex: 1, overflowY: 'auto', padding: 8 }}>
           {chat.messages.length === 0 && !chatStreaming && (
             <div style={{ color: '#888', fontStyle: 'italic', padding: '8px 4px', lineHeight: 1.5 }}>

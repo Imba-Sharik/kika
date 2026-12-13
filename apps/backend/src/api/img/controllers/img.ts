@@ -46,7 +46,7 @@ export default {
       }
 
       ctx.set('Content-Type', upstream.headers.get('content-type') || 'image/jpeg')
-      // Иммутабельные картинки — кешируем агрессивно у клиента и на CDN/relay
+      // Кешируем неизменяемые картинки у клиента и на CDN.
       ctx.set('Cache-Control', 'public, max-age=86400, s-maxage=2592000, immutable')
       ctx.body = Readable.fromWeb(upstream.body as never)
     } catch (e) {
