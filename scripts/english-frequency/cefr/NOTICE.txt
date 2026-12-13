@@ -1,0 +1,36 @@
+Yukai English · vocabulary levels and conversational frequency
+
+The adapted profile (cefr.json and course.tsv, including the part-of-speech
+and inflection mappings used to build it) is available under CC BY-SA 4.0.
+https://creativecommons.org/licenses/by-sa/4.0/
+This notice applies to the vocabulary data. The software, illustrations
+and audio are separate works.
+
+English proficiency profiles
+The CEFR-J Wordlist Version 1.5, compiled by Yukio Tono, Tono Laboratory,
+Tokyo University of Foreign Studies. http://www.cefr-j.org/download.html
+Octanove Vocabulary Profile C1/C2, Version 1.0, Octanove Labs, CC BY-SA 4.0.
+Retrieved 2026-12-14 via Open Language Profiles
+https://github.com/openlanguageprofiles/olp-en-cefrj/tree/d4e45b75b38f27b30dfc5c44d8c571aec7e7092f
+
+Yukai selected entries for its existing English course, disambiguated parts
+of speech using the examples, matched inflected forms and added translations.
+Entries marked Yukai in course.tsv (estimated in cefr.json) are estimates
+for the particular exercise. Levels refer to vocabulary, not a certificate
+or a general assessment of the learner's CEFR proficiency.
+
+Conversation data
+Word lists by Lingevo (lingevo.com).
+Contains data derived from the Open American National Corpus (OANC), https://anc.org/data/oanc/
+https://lingevo.com/resources/oanc/oanc_wordfreq_spoken.csv
+TUBELEX English word frequencies by Adam Nohejl and collaborators
+https://github.com/naist-nlp/tubelex/tree/7cb5fb36add76b83a266d1967536e1a1d3faa513
+Within each level the order is based on occurrences per million words,
+70% OANC conversations and 30% TUBELEX video subtitles. For forms absent
+from the thresholded OANC list the TUBELEX rate is used alone.
+
+Original candidate vocabulary
+Google Books Ngram, English, filtered via hackerb9/gwordlist, CC BY 3.0.
+https://github.com/hackerb9/gwordlist/tree/5e9902468ab09802474884c3df00d77463e5cb24
+https://creativecommons.org/licenses/by/3.0/
+The original book rank is not used to assign a level or a spoken frequency.

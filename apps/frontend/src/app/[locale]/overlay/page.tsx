@@ -91,14 +91,17 @@ const LOCALE_STORAGE_KEY = 'yukai:overlay:locale'
 
 export default function OverlayWithLocale() {
   const urlLocale = useLocale()
-  const [locale, setLocale] = useState<string>(urlLocale)
+  const [locale, setLocale] = useState<string | null>(null)
   useEffect(() => {
+    let initial = urlLocale
     try {
       const saved = localStorage.getItem(LOCALE_STORAGE_KEY)
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- localStorage init требует setState в effect (нет другого способа без hydration mismatch)
-      if (saved && saved in ALL_MESSAGES) setLocale(saved)
+      if (saved && Object.hasOwn(ALL_MESSAGES, saved)) initial = saved
     } catch {}
-  }, [])
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- настройки и доступность плагинов Electron известны только после гидратации
+    setLocale(initial)
+  }, [urlLocale])
+  if (!locale) return null
   const onLocaleChange = (l: string) => {
     setLocale(l)
     try { localStorage.setItem(LOCALE_STORAGE_KEY, l) } catch {}
@@ -291,10 +294,11 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
     onEmotion: setEmotion,
     onMessage: (role, content): boolean => {
       if (role === 'user') {
-        if (musicVoice.consume(content, spelledArtist(content, chat.messages), chat.messages)) return true
+        // «Продолжи», «переведи» и «повтори» на уроке — ответы преподавателю.
         if (handlePluginCommand(content)) return true
+        if (musicVoice.consume(content, spelledArtist(content, chat.messages), chat.messages)) return true
         const musicRequested = activePlugins.some(p => p.playMusic) && isMusicRequest(content, chat.messages)
-        if (musicRequested || TOOLS_TRIGGER_RE.test(content) || (englishActive && activePluginPanel === 'english')) {
+        if (musicRequested || TOOLS_TRIGGER_RE.test(content)) {
           void chat.send(content)
           return true
         }
@@ -325,7 +329,8 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
   // Core API для плагинов
   const yukaiCtx: YukaiContext = {
     chat: {
-      send: (text, attachments) => chat.send(text, attachments),
+      send: chat.send,
+      thread: chat.thread,
       onResponse: () => () => {}, // TODO: реализовать подписку на финальные ответы
     },
     memory: {

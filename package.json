@@ -9,7 +9,16 @@
     "@types/react": "^19.0.0",
     "@types/react-dom": "^19.0.0"
   },
+  "devDependencies": {
+    "7zip-bin": "5.2.0",
+    "@aws-sdk/client-s3": "3.1023.0",
+    "sharp": "0.33.5"
+  },
   "scripts": {
+    "english:images": "node scripts/english-images.mjs",
+    "english:cefr": "node scripts/english-frequency/cefr/build.mjs",
+    "english:r2": "node scripts/english-r2.mjs",
+    "english:test": "node --test scripts/english-feedback.test.mjs scripts/english-prompts.test.mjs scripts/english-images.test.mjs scripts/english-r2.test.mjs apps/frontend/src/features/english-images/imageSource.test.mjs apps/frontend/src/features/english/*.test.mjs",
     "frontend": "npm run dev --workspace=apps/frontend",
     "backend": "npm run develop --workspace=apps/backend",
     "desktop": "npm run dev --workspace=apps/desktop"

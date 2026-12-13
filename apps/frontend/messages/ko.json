@@ -74,7 +74,28 @@
     "empty": "아직 없습니다."
   },
   "english": {
-    "stats": "총 · {known} 알고 있음 · {learning} 학습 중 · {newish} 새로움",
+    "adaptive": {
+      "known": "알아요",
+      "review": "복습하기",
+      "reviewHelp": "복습 목록에 추가",
+      "queued": "복습 목록에 추가됨",
+      "harder": "더 어렵게",
+      "easier": "더 쉽게",
+      "start": "어휘 수준 확인하기",
+      "skip": "테스트 건너뛰기",
+      "level": "{level} 어휘",
+      "test": "테스트"
+    },
+    "modes": {"ask": "ASK", "pictures": "그림", "dialogue": "대화", "listening": "듣기", "grammar": "문법", "auto": "자동 선택"},
+    "chat": "채팅",
+    "vocabulary": "단어장",
+    "hint": "힌트",
+    "finish": "종료",
+    "latest": "마지막 메시지로 이동",
+    "failed": "답변을 받지 못했어요. 다시 시도해 주세요.",
+    "start": "새 수업",
+    "choose": "학습 방식을 선택하세요",
+    "intro": "ASK에서는 영어 단어를 듣고 한국어로 뜻을 말해 보세요. 필요하면 힌트를 요청하세요. 그림 모드에서는 처음부터 그림을 보여 줘요.",
     "tab": {
       "all": "전체",
       "new": "새로운",
@@ -82,10 +103,17 @@
       "known": "알고 있음"
     },
     "empty": {
-      "hint": "Yukai에게 \"영어를 공부하자\"라고 말하세요 — 배운 단어가 여기에 표시됩니다"
+      "hint": "수업에서 배운 단어가 여기에 표시돼요. 채팅을 열어 시작해 보세요."
     },
     "bottom": {
-      "hint": "\"연습하자\"라고 말하세요 — Yukai가 추측 모드로 새 단어를 표시합니다"
+      "hint": "소리 내어 대답하세요. Yukai가 배운 단어를 단어장에 추가해요."
+    },
+    "progress": {
+      "title": "진도",
+      "sessions": "수업 {count}회",
+      "reviews": "복습 {count}회",
+      "accuracy": "정답률 {percent}%",
+      "details": "새 단어 {added}개 · 복습 {reviewed}개"
     }
   },
   "plugin": {
@@ -126,9 +154,9 @@
       "transcribing": "변환 중"
     },
     "english": {
-      "title": "영어 학습 기록",
+      "title": "영어 수업",
       "name": "영어 학습",
-      "desc": "SRS 간격 반복 플래시카드. [img: word] → 이미지 + Yukai 질문."
+      "desc": "Yukai와 영어를 연습하고 그림 힌트를 받거나 단어를 복습하세요."
     },
     "screenshot": {
       "title": "스크린샷 + 시각",

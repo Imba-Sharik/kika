@@ -74,7 +74,28 @@
     "empty": "Nada aqui ainda."
   },
   "english": {
-    "stats": "total · {known} conhecidas · {learning} aprendendo · {newish} novas",
+    "adaptive": {
+      "known": "Já sei",
+      "review": "Revisar",
+      "reviewHelp": "Adicionar à lista de revisão",
+      "queued": "Na lista de revisão",
+      "harder": "Mais difícil",
+      "easier": "Mais fácil",
+      "start": "Avaliar meu vocabulário",
+      "skip": "Pular teste",
+      "level": "Vocabulário {level}",
+      "test": "Teste"
+    },
+    "modes": {"ask": "ASK", "pictures": "Imagens", "dialogue": "Diálogo", "listening": "Escuta", "grammar": "Gramática", "auto": "Escolha por mim"},
+    "chat": "Chat",
+    "vocabulary": "Vocabulário",
+    "hint": "Dica",
+    "finish": "Encerrar",
+    "latest": "Última mensagem",
+    "failed": "Não foi possível receber a resposta. Tente novamente.",
+    "start": "Nova aula",
+    "choose": "Escolha um exercício",
+    "intro": "Em ASK, ouça a palavra em inglês e traduza para o português. Peça uma dica se precisar. Em Imagens, a ilustração aparece logo no início.",
     "tab": {
       "all": "Todas",
       "new": "Novas",
@@ -82,10 +103,17 @@
       "known": "Conhecidas"
     },
     "empty": {
-      "hint": "Diga para Yukai: \"vamos estudar inglês\" ou \"vamos praticar\" — palavras aprendidas aparecerão aqui"
+      "hint": "As palavras das suas aulas vão aparecer aqui. Abra o chat para começar."
     },
     "bottom": {
-      "hint": "Diga \"vamos praticar\" — Yukai mostrará novas palavras em modo adivinhação"
+      "hint": "Responda em voz alta. Yukai vai adicionar as palavras ao seu vocabulário."
+    },
+    "progress": {
+      "title": "Progresso",
+      "sessions": "Aulas {count}",
+      "reviews": "Revisões {count}",
+      "accuracy": "Acertos {percent}%",
+      "details": "Novas {added} · Revisões {reviewed}"
     }
   },
   "plugin": {
@@ -126,9 +154,9 @@
       "transcribing": "TRANSCREVENDO"
     },
     "english": {
-      "title": "Histórico de inglês",
+      "title": "Aulas de inglês",
       "name": "Aprendizado de inglês",
-      "desc": "Flashcards com repetição espaçada SRS. [img: word] → imagem + Yukai pergunta."
+      "desc": "Pratique com Yukai, peça dicas visuais e revise as palavras."
     },
     "screenshot": {
       "title": "Capturas + visão",

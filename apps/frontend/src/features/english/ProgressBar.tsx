@@ -1,5 +1,6 @@
 'use client'
 
+import { useTranslations } from 'next-intl'
 import type { ProgressEntry } from './english-md'
 
 type Props = {
@@ -9,6 +10,7 @@ type Props = {
 // Компактный график-полоса последних сессий: высота столбика = total reviewed,
 // цвет = accuracy (зелёный → красный). Hover показывает детали.
 export function ProgressBar({ entries }: Props) {
+  const t = useTranslations('english.progress')
   const last = entries.slice(-14) // последние 14 сессий
   const maxTotal = Math.max(1, ...last.map((e) => e.reviewed + e.newWords))
 
@@ -16,9 +18,8 @@ export function ProgressBar({ entries }: Props) {
   const totalReviewed = entries.reduce((s, e) => s + e.reviewed, 0)
   const totalCorrect = entries.reduce((s, e) => s + e.correct, 0)
   const totalWrong = entries.reduce((s, e) => s + e.wrong, 0)
-  const overallAccuracy = totalReviewed > 0
-    ? Math.round((totalCorrect / (totalCorrect + totalWrong || 1)) * 100)
-    : 0
+  const graded = totalCorrect + totalWrong
+  const overallAccuracy = graded ? Math.round((totalCorrect / graded) * 100) : undefined
 
   return (
     <div
@@ -31,6 +32,7 @@ export function ProgressBar({ entries }: Props) {
       <div
         style={{
           display: 'flex',
+          flexWrap: 'wrap',
           alignItems: 'center',
           gap: 8,
           fontSize: 9,
@@ -38,14 +40,14 @@ export function ProgressBar({ entries }: Props) {
           marginBottom: 4,
         }}
       >
-        <span style={{ color: '#fbbf24', fontWeight: 600 }}>📊 Прогресс</span>
-        <span>{entries.length} сессий</span>
-        <span>·</span>
-        <span>{totalReviewed} повт.</span>
-        <span>·</span>
-        <span style={{ color: overallAccuracy >= 80 ? '#22c55e' : overallAccuracy >= 60 ? '#fbbf24' : '#ef4444' }}>
-          {overallAccuracy}% точность
-        </span>
+        <span style={{ color: '#fbbf24', fontWeight: 600 }}>{t('title')}</span>
+        <span>{t('sessions', { count: entries.length })}</span>
+        <span>{t('reviews', { count: totalReviewed })}</span>
+        {overallAccuracy !== undefined && (
+          <span style={{ color: overallAccuracy >= 80 ? '#22c55e' : overallAccuracy >= 60 ? '#fbbf24' : '#ef4444' }}>
+            {t('accuracy', { percent: overallAccuracy })}
+          </span>
+        )}
       </div>
       <div style={{ display: 'flex', alignItems: 'flex-end', gap: 2, height: 32 }}>
         {last.map((e, i) => {
@@ -59,7 +61,7 @@ export function ProgressBar({ entries }: Props) {
           return (
             <div
               key={i}
-              title={`${e.date}\n${e.newWords} новых · ${e.reviewed} повт. · ${e.correct}✓ / ${e.wrong}✗`}
+              title={`${e.date}\n${t('details', { added: e.newWords, reviewed: e.reviewed })} · ${e.correct}✓ / ${e.wrong}✗`}
               style={{
                 flex: 1,
                 height: `${Math.max(heightPct, 6)}%`,

@@ -1,0 +1,3004 @@
+word	translation	CEFR	source	lemma	pos	OANC_per_million	TUBELEX_per_million	priority
+the	определённый артикль	A1	CEFR-J	the	determiner	31918.33	43226.9010	35310.9013
+and	и	A1	CEFR-J	and	conjunction	36322.71	29843.2394	34378.8688
+i	я	A1	CEFR-J	i	pronoun	39472.39	22200.1560	34290.7198
+you	ты, вы	A1	CEFR-J	you	pronoun	26090.22	21447.0214	24697.2604
+to	в, к	A1	CEFR-J	to		23173.1	28013.7376	24625.2913
+a	неопределённый артикль	A1	CEFR-J	a	determiner	23431.46	21110.0580	22735.0394
+that	тот	A1	CEFR-J	that	determiner	21567.78	20414.6767	21221.8490
+of	из, принадлежность	A1	CEFR-J	of	preposition	17922.03	20494.9861	18693.9168
+it	это, оно	A1	CEFR-J	it	pronoun	18147.49	17149.5143	17848.0973
+in	внутри, в	A1	CEFR-J	in	preposition	13123.49	14290.4917	13473.5905
+know	знать	A1	CEFR-J	know	verb	15253.59	4292.4160	11965.2378
+is	есть, является	A1	CEFR-J	is	be-verb	7816.29	13562.1921	9540.0606
+we	мы	A1	CEFR-J	we	pronoun	8409.46	11733.1253	9406.5596
+so	поэтому	A1	CEFR-J	so	conjunction	8929.4	10202.9141	9311.4542
+they	они	A1	CEFR-J	they	pronoun	10675.03	5683.1846	9177.4764
+have	иметь	A1	CEFR-J	have	have-verb	9420.32	6855.8187	8650.9696
+but	но	A1	CEFR-J	but	conjunction	9294.2	5625.3154	8193.5346
+was	был, была	A1	CEFR-J	was	be-verb	8707.17	5634.5466	7785.3830
+like	нравиться	A1	CEFR-J	like	verb	7609.86	5891.7804	7094.4361
+for	для	A1	CEFR-J	for	preposition	6367.41	8116.2365	6892.0580
+do	делать	A1	CEFR-J	do	do-verb	6645.45	6517.0925	6606.9427
+just	только что	A1	CEFR-J	just	adverb	7241.19	4709.4454	6481.6666
+on	на поверхности	A1	CEFR-J	on	preposition	5489.76	6782.6124	5877.6157
+well	хорошо	A1	CEFR-J	well		7237	1827.7448	5614.2234
+this	этот	A1	CEFR-J	this		3285.15	9885.1495	5265.1499
+with	с	A1	CEFR-J	with	preposition	4624.04	5986.3136	5032.7221
+think	думать	A1	CEFR-J	think	verb	6089.7	2541.7916	5025.3275
+or	или	A1	CEFR-J	or	conjunction	5500.4	3884.8731	5015.7419
+what	что	A1	CEFR-J	what		4962.39	5029.5119	4982.5266
+be	быть	A1	CEFR-J	be	be-verb	4491.15	5616.1653	4828.6546
+my	мой	A1	CEFR-J	my	determiner	5273.33	3770.1900	4822.3880
+are	есть, являются	A1	CEFR-J	are	be-verb	4210.53	5705.9901	4659.1680
+not	не	A1	CEFR-J	not	adverb	4638.88	4415.3388	4571.8176
+oh	ой	A1	Yukai			5862.62	1202.0268	4464.4420
+there	там, имеется	A1	CEFR-J	there	adverb	4298.59	4617.8056	4394.3547
+if	если	A1	CEFR-J	if	conjunction	4197.31	4107.3738	4170.3291
+really	действительно, очень	A1	CEFR-J	really	adverb	4801.12	2642.4306	4153.5132
+one	один	A1	CEFR-J	one	number	4155.06	3779.2705	4042.3231
+all	все	A1	CEFR-J	all	determiner	3980.24	4105.7618	4017.8965
+about	о, об	A1	CEFR-J	about		4058.94	3547.7415	3905.5804
+as	в качестве	A1	CEFR-J	as	preposition	3254.83	4704.9457	3689.8647
+at	в, у	A1	CEFR-J	at	preposition	3563.18	3936.4509	3675.1613
+he	он	A1	CEFR-J	he	pronoun	3541.25	3487.5413	3525.1374
+get	получать	A1	CEFR-J	get	verb	3757.36	2688.0302	3436.5610
+because	потому что	A1	CEFR-J	because	conjunction	3741.87	2686.0761	3425.1318
+can	мочь, уметь	A1	CEFR-J	can	modal auxiliary	2701.98	4800.8010	3331.6263
+had	было, имел	A1	CEFR-J	had	have-verb	3855.73	1735.9948	3219.8094
+up	вверх	A1	CEFR-J	up	preposition	3290.95	2794.4329	3141.9949
+when	когда	A1	CEFR-J	when		3233.54	2545.5432	3027.1410
+them	их, им	A1	CEFR-J	them	pronoun	3366.43	2102.8612	2987.3594
+then	затем	A1	CEFR-J	then	adverb	2898.09	2698.8212	2838.3094
+some	немного	A1	CEFR-J	some		2908.09	2370.2424	2746.7357
+go	идти	A1	CEFR-J	go	verb	2894.54	2311.2657	2719.5577
+people	люди	A1	CEFR-J	people	noun	2833.9	2259.2704	2661.5111
+your	твой, ваш	A1	CEFR-J	your	determiner	2055.59	4074.6179	2661.2984
+would	бы, вежливая просьба	A1	CEFR-J	would	modal auxiliary	2894.54	2089.7508	2653.1032
+going	идущий, направляющийся	A1	CEFR-J	go	verb	2465.55	3021.3115	2632.2785
+now	сейчас	A1	CEFR-J	now	adverb	2541.35	2712.3549	2592.6515
+lot	много, в выражении a lot of	A1	CEFR-J	lot	pronoun	2972.92	1312.4248	2474.7714
+from	из	A1	CEFR-J	from	preposition	2131.72	3115.8737	2426.9661
+me	мне, меня	A1	CEFR-J	me	pronoun	2302.02	2680.3181	2415.5094
+got	получил	A1	CEFR-J	get	verb	2635.86	1646.9412	2339.1844
+no	нет, ни одного	A1	CEFR-J	no		2591.02	1685.5013	2319.3644
+time	время	A1	CEFR-J	time	noun	2406.2	2033.0297	2294.2489
+good	хороший	A1	CEFR-J	good	adjective	2581.02	1470.4169	2247.8391
+here	здесь	A1	CEFR-J	here	adverb	1788.2	3098.8377	2181.3913
+see	видеть	A1	CEFR-J	see	verb	2099.78	2352.0061	2175.4478
+kind	вид, сорт	A1	CEFR-J	kind	noun	2536.51	1253.7032	2151.6680
+more	больше	A1	CEFR-J	more	determiner	2094.62	2264.5702	2145.6051
+how	как	A1	CEFR-J	how	adverb	2002.7	2347.0252	2105.9975
+were	были	A1	CEFR-J	were	be-verb	2276.22	1633.5350	2083.4145
+mean	означать	A1	CEFR-J	mean	verb	2578.44	746.5649	2028.8775
+she	она	A1	CEFR-J	she	pronoun	2250.41	1482.1184	2019.9225
+an	неопределённый артикль перед гласным звуком	A1	CEFR-J	an	determiner	1717.24	2465.8890	1941.8347
+our	наш	A1	CEFR-J	our	determiner	1637.25	2621.2718	1932.4565
+things	вещи	A1	CEFR-J	thing	noun	2125.59	1353.5652	1893.9826
+very	очень	A1	CEFR-J	very	adverb	1715.95	1926.4471	1779.0991
+where	где	A1	CEFR-J	where		1826.59	1541.1763	1740.9659
+little	маленький	A1	CEFR-J	little	adjective	1883.35	1406.0534	1740.1610
+did	вспомогательный глагол прошедшего времени	A1	CEFR-J	did	do-verb	1729.5	1703.0477	1721.5643
+something	что-нибудь	A1	CEFR-J	something	pronoun	1949.48	1186.2664	1720.5159
+much	много	A1	CEFR-J	much		1884.97	1165.4439	1669.1122
+their	их	A1	CEFR-J	their	determiner	1591.13	1752.8917	1639.6585
+too	слишком	A1	CEFR-J	too	adverb	2015.92	682.0970	1615.7731
+other	другой	A1	CEFR-J	other	determiner	1556.61	1474.5281	1531.9854
+thing	вещь	A1	CEFR-J	thing	noun	1676.6	1044.8174	1487.0652
+has	имеет	A1	CEFR-J	has	have-verb	1289.22	1822.7580	1449.2814
+want	хотеть	A1	CEFR-J	want	verb	1167.62	2027.4747	1425.5764
+two	два	A1	CEFR-J	two	number	1442.75	1308.2266	1402.3930
+back	спина	A1	CEFR-J	back	noun	1318.9	1457.0862	1360.3558
+way	путь, дорога	A1	CEFR-J	way	noun	1322.12	1420.7121	1351.6976
+those	те	A1	CEFR-J	those		1308.9	1386.4370	1332.1611
+by	на, при помощи	A1	CEFR-J	by	preposition	987.32	2122.3036	1327.8151
+say	сказать	A1	CEFR-J	say	verb	1341.15	1279.6051	1322.6865
+work	работать	A1	CEFR-J	work		1429.53	1049.1489	1315.4157
+will	буду, будущее время	A1	CEFR-J	will	modal auxiliary	737.67	2598.0256	1295.7767
+into	внутрь	A1	CEFR-J	into	preposition	1157.95	1598.5236	1290.1221
+could	мог бы	A1	CEFR-J	could	modal auxiliary	1290.51	1264.4652	1282.6966
+who	кто	A1	CEFR-J	who	pronoun	1087.95	1714.5693	1275.9358
+which	который из	A1	CEFR-J	which		976.03	1964.4680	1272.5614
+these	эти	A1	CEFR-J	these		904.75	1997.0557	1232.4417
+any	сколько-нибудь	A1	CEFR-J	any		1328.57	990.9492	1227.2838
+years	годы	A1	CEFR-J	year	noun	1406.95	738.9282	1206.5435
+yes	да	A1	CEFR-J	yes	adverb	1435.66	604.2113	1186.2254
+her	её	A1	CEFR-J	her		1167.94	1125.9908	1155.3553
+take	брать	A1	CEFR-J	take	verb	1136.66	1116.5450	1130.6255
+make	делать	A1	CEFR-J	make	verb	959.9	1441.7897	1104.4669
+over	над, через	A1	CEFR-J	over	preposition	1049.89	1214.8763	1099.3859
+than	чем	A1	CEFR-J	than		1154.4	893.1862	1076.0359
+said	сказал	A1	CEFR-J	say	verb	1134.72	926.7074	1072.3162
+sure	уверенный	A1	CEFR-J	sure	adjective	1186.01	732.3817	1049.9215
+his	его	A1	CEFR-J	his		829.91	1522.7254	1037.7546
+pretty	симпатичный	A1	CEFR-J	pretty	adjective	1266.64	488.4265	1033.1759
+also	тоже	A1	CEFR-J	also	adverb	682.51	1831.9139	1027.3312
+us	нам, нас	A1	CEFR-J	us	pronoun	822.5	1486.6760	1021.7528
+year	год	A1	CEFR-J	year	noun	1141.17	648.3554	993.3256
+put	класть	A1	CEFR-J	put	verb	1006.99	819.5276	950.7513
+him	его, ему	A1	CEFR-J	him	pronoun	919.26	947.9996	927.8819
+only	только	A1	CEFR-J	only		916.03	949.5652	926.0905
+real	настоящий	A1	CEFR-J	real		1152.78	355.2983	913.5355
+first	первый	A1	CEFR-J	first		729.6	1333.1313	910.6594
+come	приходить	A1	CEFR-J	come	verb	833.79	989.7141	880.5672
+doing	делаешь	A1	CEFR-J	doing	do-verb	881.52	844.8845	870.5294
+around	вокруг	A1	CEFR-J	around	preposition	906.04	781.3038	868.6191
+never	никогда	A1	CEFR-J	never	adverb	1001.19	504.6507	852.2282
+always	всегда	A1	CEFR-J	always	adverb	937.32	632.9835	846.0191
+school	школа	A1	CEFR-J	school	noun	1042.8	362.7146	838.7744
+three	три	A1	CEFR-J	three	number	868.62	731.7729	827.5659
+day	день	A1	CEFR-J	day	noun	843.14	785.4671	825.8381
+went	пошёл	A1	CEFR-J	go	verb	1014.73	376.8920	823.3786
+does	вспомогательный глагол настоящего времени	A1	CEFR-J	does	do-verb	693.15	1074.0419	807.4176
+new	новый	A1	CEFR-J	new	adjective	724.44	990.7984	804.3475
+big	большой	A1	CEFR-J	big	adjective	907	552.6915	800.7074
+maybe	может быть	A1	CEFR-J	maybe	adverb	843.46	658.0041	787.8232
+different	разный	A1	CEFR-J	different	adjective	726.05	931.2766	787.6180
+look	смотреть	A1	CEFR-J	look		587.04	1226.0848	778.7535
+let	позволять	A1	CEFR-J	let	verb	379.96	1647.8864	760.3379
+through	сквозь	A1	CEFR-J	through	preposition	644.45	1024.4646	758.4544
+many	много	A1	CEFR-J	many		726.38	831.5421	757.9286
+anything	что-нибудь	A1	CEFR-J	anything	pronoun	889.26	413.4633	746.5210
+use	использовать	A1	CEFR-J	use	verb	632.84	974.9569	735.4751
+every	каждый	A1	CEFR-J	every	determiner	747.66	629.2203	712.1281
+should	следует	A1	CEFR-J	should	modal auxiliary	659.61	798.7631	701.3559
+great	отличный	A1	CEFR-J	great	adjective	648.64	810.4819	697.1926
+being	находясь, будучи	A1	CEFR-J	be	be-verb	627.68	854.8000	695.8160
+money	деньги	A1	CEFR-J	money	noun	836.69	360.1053	693.7146
+same	тот же самый	A1	CEFR-J	same		682.19	716.8881	692.5994
+nice	приятный	A1	CEFR-J	nice	adjective	815.08	402.5736	691.3281
+before	перед, до	A1	CEFR-J	before	preposition	628.32	768.9355	670.5047
+long	длинный	A1	CEFR-J	long	adjective	730.25	530.4715	670.3165
+everything	всё	A1	CEFR-J	everything	pronoun	708.96	513.4181	650.2974
+getting	становится	A1	CEFR-J	get	verb	716.38	488.9484	648.1505
+five	пять	A1	CEFR-J	five	number	759.28	388.7616	648.1245
+why	почему	A1	CEFR-J	why	adverb	568.01	834.6791	648.0107
+feel	чувствовать себя	A1	CEFR-J	feel	verb	655.09	604.1649	639.8125
+course	курс	A1	CEFR-J	course	noun	703.15	469.2508	632.9802
+thought	думал	A1	CEFR-J	think	verb	693.48	379.5767	599.3090
+another	ещё один	A1	CEFR-J	another	determiner	555.1	669.2590	589.3477
+house	дом	A1	CEFR-J	house	noun	711.54	289.7345	584.9984
+old	старый	A1	CEFR-J	old	adjective	686.7	342.5706	583.4612
+find	находить	A1	CEFR-J	find	verb	549.3	649.1614	579.2584
+after	после	A1	CEFR-J	after	preposition	503.5	740.0705	574.4712
+care	забота	A1	CEFR-J	care	noun	677.99	300.0965	564.6219
+again	снова	A1	CEFR-J	again	adverb	418.99	895.9521	562.0786
+true	правдивый	A1	CEFR-J	true	adjective	695.41	210.3122	549.8807
+family	семья	A1	CEFR-J	family	noun	636.39	321.6032	541.9539
+car	машина	A1	CEFR-J	car	noun	688.96	195.2361	540.8428
+four	четыре	A1	CEFR-J	four	number	596.39	403.5072	538.5252
+place	место	A1	CEFR-J	place	noun	512.85	521.1301	515.3340
+keep	оставлять, хранить	A1	CEFR-J	keep	verb	522.53	488.9773	512.4642
+problem	проблема	A1	CEFR-J	problem	noun	618	258.3123	510.0937
+better	лучше	A1	CEFR-J	better	adjective	510.92	505.1378	509.1853
+tell	рассказать	A1	CEFR-J	tell	verb	505.43	491.8418	501.3535
+children	дети	A1	CEFR-J	child	noun	623.48	205.5110	498.0893
+talking	разговаривает	A1	CEFR-J	talk	verb	542.2	391.6608	497.0383
+give	давать	A1	CEFR-J	give	verb	414.15	681.4069	494.3271
+life	жизнь	A1	CEFR-J	life	noun	408.02	695.3988	494.2336
+remember	помнить	A1	CEFR-J	remember	verb	552.2	341.9907	489.1372
+read	читать	A1	CEFR-J	read	verb	573.81	278.0795	485.0908
+made	сделал	A1	CEFR-J	make	verb	445.12	565.7091	481.2967
+own	собственный	A1	CEFR-J	own	adjective	471.24	487.0696	475.9889
+hard	трудный	A1	CEFR-J	hard		541.88	310.5396	472.4779
+pay	платить	A1	CEFR-J	pay		597.36	167.2408	468.3242
+start	начинать	A1	CEFR-J	start		397.38	626.4660	466.1058
+live	жить	A1	CEFR-J	live	verb	527.69	299.4412	459.2154
+bad	плохой	A1	CEFR-J	bad	adjective	541.56	258.8574	456.7492
+having	едим, обедаем	A1	CEFR-J	have	have-verb	472.85	413.8981	455.1644
+interesting	интересный	A1	CEFR-J	interesting	adjective	537.04	263.4150	454.9525
+talk	разговаривать	A1	CEFR-J	talk	verb	380.93	580.9186	440.9266
+else	ещё	A1	CEFR-J	else	adverb	494.47	293.4861	434.1748
+away	прочь	A1	CEFR-J	away	adverb	451.24	393.9512	434.0534
+love	любить	A1	CEFR-J	love		311.9	687.2402	424.5021
+once	один раз	A1	CEFR-J	once	adverb	423.83	410.1291	419.7197
+started	начался	A1	CEFR-J	start	verb	430.6	379.0781	415.1434
+may	можно, разрешение	A1	CEFR-J	may		340.29	577.2830	411.3879
+times	раз, во множественном числе	A1	CEFR-J	time	noun	427.7	362.7494	408.2148
+came	пришёл	A1	CEFR-J	come	verb	422.21	372.9548	407.4334
+person	человек	A1	CEFR-J	person	noun	387.38	423.1642	398.1153
+am	есть, форма с I	A1	CEFR-J	am		343.19	509.5737	393.1051
+ago	назад, о времени	A1	CEFR-J	ago	adverb	473.18	204.1252	392.4636
+both	оба	A1	CEFR-J	both		368.99	441.3599	390.7010
+working	работает	A1	CEFR-J	work	verb	379.64	411.0569	389.0651
+world	мир	A1	CEFR-J	world	noun	269.33	658.6014	386.1114
+end	конец	A1	CEFR-J	end	noun	320.93	530.2686	383.7316
+watch	наручные часы	A1	CEFR-J	watch		463.5	196.1232	383.2870
+looking	ищет	A1	CEFR-J	look	verb	319.64	519.9124	379.7217
+type	вид, тип	A1	CEFR-J	type	noun	435.12	250.3742	379.6963
+seen	видел	A1	CEFR-J	see	verb	412.54	294.3095	377.0709
+help	помогать	A1	CEFR-J	help	verb	263.52	607.8701	366.8250
+heard	услышал	A1	CEFR-J	hear	verb	434.79	191.5134	361.8070
+usually	обычно	A1	CEFR-J	usually	adverb	446.08	162.1613	360.9044
+six	шесть	A1	CEFR-J	six	number	410.28	235.4488	357.8306
+job	работа	A1	CEFR-J	job	noun	394.15	272.3853	357.6206
+today	сегодня	A1	CEFR-J	today		200.95	716.9924	355.7627
+wanted	хотел	A1	CEFR-J	want	verb	349	368.4842	354.8452
+week	неделя	A1	CEFR-J	week	noun	384.8	283.5185	354.4155
+twenty	двадцать	A1	CEFR-J	twenty	number	487.37	40.0736	353.1811
+play	играть	A1	CEFR-J	play		365.77	319.9216	352.0155
+each	каждый	A1	CEFR-J	each		264.17	483.4572	329.9561
+show	показывать	A1	CEFR-J	show	verb	228.36	555.6429	326.5449
+took	взял	A1	CEFR-J	take	verb	360.29	239.3454	324.0066
+someone	кто-то	A1	CEFR-J	someone	pronoun	326.42	314.5174	322.8492
+together	вместе	A1	CEFR-J	together	adverb	277.07	427.9827	322.3438
+best	лучший	A1	CEFR-J	best		267.39	448.7994	321.8128
+college	колледж	A1	CEFR-J	college	noun	406.09	125.0160	321.7678
+coming	приближается, идёт	A1	CEFR-J	come	verb	274.49	431.4735	321.5850
+saying	говорит	A1	CEFR-J	say	verb	309.65	344.8262	320.2029
+buy	покупать	A1	CEFR-J	buy	verb	386.73	164.1966	319.9700
+believe	верить	A1	CEFR-J	believe	verb	326.42	294.0660	316.7138
+almost	почти	A1	CEFR-J	almost	adverb	347.38	243.0101	316.0690
+number	номер	A1	CEFR-J	number	noun	233.2	506.4251	315.1675
+days	дни	A1	CEFR-J	day	noun	332.87	264.8299	312.4580
+ten	десять	A1	CEFR-J	ten	number	402.54	99.1025	311.5087
+night	ночь	A1	CEFR-J	night	noun	347.71	219.2303	309.1661
+important	важный	A1	CEFR-J	important	adjective	216.75	524.5744	309.0973
+name	имя	A1	CEFR-J	name	noun	252.23	439.8117	308.5045
+change	менять	A1	CEFR-J	change		253.2	400.9849	297.5355
+news	новости	A1	CEFR-J	news	noun	359.32	133.3311	291.5233
+idea	идея	A1	CEFR-J	idea	noun	287.39	297.0928	290.3008
+run	бежать	A1	CEFR-J	run		301.26	259.6518	288.7775
+yet	ещё, пока	A1	CEFR-J	yet	adverb	307.71	244.0654	288.6166
+side	сторона	A1	CEFR-J	side	noun	224.49	435.8745	287.9054
+comes	приходит	A1	CEFR-J	come	verb	261.26	347.1282	287.0205
+man	мужчина	A1	CEFR-J	man	noun	196.43	493.1175	285.4362
+half	половина	A1	CEFR-J	half	noun	307.71	231.2101	284.7600
+thank	благодарить	A1	CEFR-J	thank	verb	102.25	708.0105	283.9782
+husband	муж	A1	CEFR-J	husband	noun	380.28	52.9173	282.0712
+small	маленький	A1	CEFR-J	small	adjective	285.13	274.2988	281.8807
+water	вода	A1	CEFR-J	water	noun	230.3	368.6175	271.7953
+set	накрывать на стол	A1	CEFR-J	set	verb	215.14	402.5736	271.3701
+saw	увидел	A1	CEFR-J	see	verb	282.23	236.0982	268.3905
+city	город	A1	CEFR-J	city	noun	269	259.6692	266.2008
+hear	слышать	A1	CEFR-J	hear	verb	268.36	257.7151	265.1665
+found	нашёл	A1	CEFR-J	find	verb	243.2	308.0462	262.6539
+enjoy	получать удовольствие от	A1	CEFR-J	enjoy	verb	321.26	117.3852	260.0976
+between	между	A1	CEFR-J	between	preposition	194.82	403.4898	257.4209
+child	ребёнок	A1	CEFR-J	child	noun	296.74	146.1226	251.5548
+thinking	думает	A1	CEFR-J	think	verb	249.65	248.4549	249.2915
+business	бизнес, дело	A1	CEFR-J	business	noun	217.4	316.0076	246.9823
+making	готовит, делает	A1	CEFR-J	make	verb	194.82	368.6929	246.9819
+music	музыка	A1	CEFR-J	music	noun	243.52	250.6815	245.6684
+gone	ушёл	A1	CEFR-J	go	verb	287.07	140.4517	243.0845
+stay	остаться	A1	CEFR-J	stay	verb	259.33	202.7220	242.3476
+already	уже	A1	CEFR-J	already	adverb	169.01	413.1443	242.2503
+nothing	ничего	A1	CEFR-J	nothing	pronoun	235.46	254.7752	241.2546
+eight	восемь	A1	CEFR-J	eight	number	284.49	139.7675	241.0732
+story	рассказ, история	A1	CEFR-J	story	noun	219.01	290.8362	240.5579
+agree	соглашаться	A1	CEFR-J	agree	verb	305.45	76.6912	236.8224
+book	книга	A1	CEFR-J	book	noun	197.08	327.3495	236.1608
+question	вопрос	A1	CEFR-J	question	noun	143.53	445.5696	234.1419
+food	еда	A1	CEFR-J	food	noun	230.94	237.9421	233.0406
+women	женщины	A1	CEFR-J	woman	noun	245.78	198.2107	231.5092
+worked	работала	A1	CEFR-J	work	verb	270.94	137.8655	231.0177
+top	верх, вершина	A1	CEFR-J	top	noun	165.47	378.9969	229.5281
+taking	делает снимок	A1	CEFR-J	take	verb	220.3	243.9436	227.3931
+reason	причина	A1	CEFR-J	reason	noun	226.43	227.4990	226.7507
+spend	тратить	A1	CEFR-J	spend	verb	279.65	101.0450	226.0685
+using	используя	A1	CEFR-J	use	verb	131.92	442.8096	225.1869
+program	программа	A1	CEFR-J	program	noun	209.66	256.0103	223.5651
+month	месяц	A1	CEFR-J	month	noun	255.46	148.6972	223.4312
+game	игра	A1	CEFR-J	game	noun	145.79	400.3992	222.1728
+its	его, её о предмете или животном	A1	CEFR-J	its		101.92	500.9397	221.6259
+video	видео	A1	CEFR-J	video	noun	50.32	615.8547	219.9804
+close	закрывать	A1	CEFR-J	close		219.33	220.3726	219.6428
+young	молодой	A1	CEFR-J	young	adjective	233.85	183.2505	218.6702
+mother	мать	A1	CEFR-J	mother	noun	259.01	122.1168	217.9420
+case	футляр	A1	CEFR-J	case	noun	173.85	320.2347	217.7654
+seven	семь	A1	CEFR-J	seven	number	242.88	156.1599	216.8640
+wife	жена	A1	CEFR-J	wife	noun	274.49	81.8345	216.6933
+boy	мальчик	A1	CEFR-J	boy	noun	268.36	94.9043	216.3233
+told	сказал, рассказал	A1	CEFR-J	tell	verb	220.3	202.1131	214.8439
+bought	купил	A1	CEFR-J	buy	verb	277.07	65.6450	213.6425
+thirty	тридцать	A1	CEFR-J	thirty	number	294.81	22.6374	213.1582
+lived	жил	A1	CEFR-J	live	verb	278.68	59.2434	212.8490
+happen	происходить	A1	CEFR-J	happen	verb	209.98	218.9462	212.6699
+paper	бумага	A1	CEFR-J	paper	noun	257.39	106.7391	212.1947
+easy	лёгкий	A1	CEFR-J	easy	adjective	200.62	232.6307	210.2232
+happened	произошло	A1	CEFR-J	happen	verb	209.33	200.0314	206.5404
+health	здоровье	A1	CEFR-J	health	noun	182.88	258.3123	205.5097
+under	под	A1	CEFR-J	under	preposition	175.79	270.8487	204.3076
+room	комната	A1	CEFR-J	room	noun	188.37	239.4382	203.6904
+wonderful	замечательный	A1	CEFR-J	wonderful	adjective	243.52	106.9073	202.5362
+hand	рука (кисть)	A1	CEFR-J	hand	noun	168.05	269.0222	198.3417
+living	живёт	A1	CEFR-J	live	verb	212.88	163.2167	197.9810
+turn	поворачивать	A1	CEFR-J	turn		174.82	250.1016	197.4045
+outside	на улице	A1	CEFR-J	outside	adverb	200.62	179.3075	194.2263
+team	команда	A1	CEFR-J	team	noun	152.56	287.6006	193.0722
+everyone	все	A1	CEFR-J	everyone	pronoun	132.89	331.7853	192.5586
+pick	сорвать	A1	CEFR-J	pick	verb	210.95	137.7844	189.0003
+works	работает	A1	CEFR-J	work	verb	185.14	196.8017	188.6385
+yourself	самостоятельно	A1	CEFR-J	yourself	pronoun	159.34	256.9729	188.6299
+dog	собака	A1	CEFR-J	dog	noun	230.94	88.3404	188.1601
+eat	есть	A1	CEFR-J	eat	verb	209.33	136.2072	187.3931
+must	должен	A1	CEFR-J	must	modal auxiliary	165.79	233.9644	186.2423
+bring	принести	A1	CEFR-J	bring	verb	148.05	272.6115	185.4184
+minutes	минуты	A1	CEFR-J	minute	noun	180.95	194.7490	185.0897
+knew	знал	A1	CEFR-J	know	verb	194.5	158.1835	183.6051
+often	часто	A1	CEFR-J	often	adverb	169.01	215.7512	183.0324
+summer	лето	A1	CEFR-J	summer	noun	223.2	84.9193	181.7158
+information	информация	A1	CEFR-J	information	noun	108.38	351.6685	181.3665
+open	открывать	A1	CEFR-J	open		112.57	340.9760	181.0918
+learn	учить	A1	CEFR-J	learn	verb	153.21	244.1466	180.4910
+line	очередь	A1	CEFR-J	line	noun	142.57	265.6127	179.4828
+full	полный	A1	CEFR-J	full	adjective	150.95	245.3642	179.2743
+town	городок	A1	CEFR-J	town	noun	211.59	96.4351	177.0435
+morning	утро	A1	CEFR-J	morning	noun	180.63	166.2667	176.3210
+watching	смотрят	A1	CEFR-J	watch	verb	158.69	215.3859	175.6988
+example	пример	A1	CEFR-J	example	noun	91.93	364.0773	173.5742
+leave	уходить	A1	CEFR-J	leave	verb	146.76	229.9924	171.7297
+ask	спрашивать	A1	CEFR-J	ask	verb	124.83	280.6714	171.5824
+later	позже	A1	CEFR-J	later	adverb	137.41	250.7221	171.4036
+reading	чтение	A1	CEFR-J	read	verb	192.56	122.0356	171.4027
+group	группа	A1	CEFR-J	group	noun	136.12	251.4353	170.7146
+sit	сидеть	A1	CEFR-J	sit	verb	197.72	107.3363	170.6049
+running	бежит	A1	CEFR-J	run	verb	178.05	152.9823	170.5297
+cut	резать	A1	CEFR-J	cut	verb	170.95	168.8122	170.3087
+hours	часы	A1	CEFR-J	hour	noun	170.95	165.0664	169.1849
+wrong	неверный	A1	CEFR-J	wrong	adjective	164.5	178.0377	168.5613
+large	большой	A1	CEFR-J	large	adjective	171.92	157.0412	167.4564
+friend	друг	A1	CEFR-J	friend	noun	179.01	139.2688	167.0876
+listen	слушать	A1	CEFR-J	listen	verb	180.95	133.0644	166.5843
+means	означает	A1	CEFR-J	mean	verb	89.35	346.2411	166.4173
+older	старше	A1	CEFR-J	old	adjective	210.62	63.0647	166.3534
+age	возраст	A1	CEFR-J	age	noun	185.14	122.0994	166.2278
+mine	мой	A1	CEFR-J	mine	pronoun	199.33	79.1266	163.2690
+fifty	пятьдесят	A1	CEFR-J	fifty	number	223.2	21.8894	162.8068
+wait	ждать	A1	CEFR-J	wait	verb	139.99	212.7650	161.8225
+computer	компьютер	A1	CEFR-J	computer	noun	195.46	82.7738	161.6541
+paying	платит	A1	CEFR-J	pay	verb	208.37	50.6616	161.0575
+war	война	A1	CEFR-J	war	noun	166.43	147.2475	160.6753
+stories	рассказы	A1	CEFR-J	story	noun	187.08	98.1457	160.3997
+ready	готовый	A1	CEFR-J	ready	adjective	134.5	219.1028	159.8808
+son	сын	A1	CEFR-J	son	noun	178.69	111.7548	158.6094
+hour	час	A1	CEFR-J	hour	noun	176.11	116.8575	158.3343
+past	после, о времени	A1	CEFR-J	past	preposition	142.57	187.2921	155.9866
+card	открытка	A1	CEFR-J	card	noun	176.76	104.5473	155.0962
+nine	девять	A1	CEFR-J	nine	number	179.01	92.1210	152.9433
+difference	разница	A1	CEFR-J	difference	noun	159.34	134.4502	151.8731
+walk	идти пешком	A1	CEFR-J	walk		152.24	149.5206	151.4242
+black	чёрный	A1	CEFR-J	black		117.08	229.7488	150.8807
+class	класс, занятие	A1	CEFR-J	class	noun	139.66	175.4399	150.3940
+looked	посмотрел	A1	CEFR-J	look	verb	153.86	141.3099	150.0950
+early	рано	A1	CEFR-J	early	adverb	134.18	181.4356	148.3567
+ways	способы	A1	CEFR-J	way	noun	113.86	220.9699	145.9930
+wear	носить	A1	CEFR-J	wear	verb	179.01	65.7146	145.0214
+fine	хорошо	A1	CEFR-J	fine	adjective	137.08	160.4798	144.0999
+beautiful	красивый	A1	CEFR-J	beautiful	adjective	111.6	219.3811	143.9343
+paid	заплатил	A1	CEFR-J	pay	verb	174.82	70.3882	143.4905
+become	стать	A1	CEFR-J	become	verb	106.76	225.9740	142.5242
+happy	счастливый	A1	CEFR-J	happy	adjective	106.12	225.3304	141.8831
+lives	живёт	A1	CEFR-J	live	verb	146.11	131.2146	141.6414
+white	белый	A1	CEFR-J	white		117.08	198.4426	141.4888
+playing	играют	A1	CEFR-J	play	verb	138.37	148.1985	141.3185
+stop	останавливаться	A1	CEFR-J	stop		107.41	215.6700	139.8880
+interested	заинтересован	A1	CEFR-J	interested	adjective	143.21	125.1610	137.7953
+expensive	дорогой	A1	CEFR-J	expensive	adjective	173.21	54.0132	137.4510
+felt	чувствовал	A1	CEFR-J	feel	verb	136.12	140.4285	137.4125
+head	голова	A1	CEFR-J	head	noun	89.35	247.6315	136.8344
+taken	снятый на фото	A1	CEFR-J	take	verb	139.02	131.7075	136.8263
+men	мужчины	A1	CEFR-J	man	noun	125.79	162.3643	136.7623
+social	социальный	A1	CEFR-J	social	adjective	107.09	198.5992	134.5428
+difficult	сложный	A1	CEFR-J	difficult	adjective	135.47	130.9421	134.1116
+word	слово	A1	CEFR-J	word	noun	94.18	222.3093	132.6188
+test	тест	A1	CEFR-J	test	noun	120.96	159.2737	132.4541
+plan	план	A1	CEFR-J	plan	noun	111.28	181.8067	132.4380
+daughter	дочь	A1	CEFR-J	daughter	noun	164.5	57.4227	132.3768
+inside	внутри	A1	CEFR-J	inside	preposition	86.44	235.9996	131.3079
+office	офис	A1	CEFR-J	office	noun	131.6	128.4256	130.6477
+phone	телефон	A1	CEFR-J	phone		128.37	133.8994	130.0288
+father	отец	A1	CEFR-J	father	noun	120.63	149.5612	129.3093
+door	дверь	A1	CEFR-J	door	noun	129.99	124.5985	128.3726
+sorry	жаль	A1	CEFR-J	sorry	adjective	104.18	184.2073	128.1882
+imagine	представить	A1	CEFR-J	imagine	verb	139.34	101.9031	128.1089
+gave	дал	A1	CEFR-J	give	verb	125.15	133.8356	127.7557
+building	здание	A1	CEFR-J	building	noun	95.8	200.6403	127.2521
+starting	начинается	A1	CEFR-J	start	verb	117.41	149.9265	127.1649
+hot	горячий	A1	CEFR-J	hot	adjective	132.57	110.8329	126.0489
+weather	погода	A1	CEFR-J	weather	noun	156.76	54.0596	125.9499
+cool	прохладный	A1	CEFR-J	cool	adjective	62.25	272.2056	125.2367
+cold	замёрзший	A1	CEFR-J	cold		141.6	82.5303	123.8791
+behind	позади	A1	CEFR-J	behind	preposition	94.51	187.9821	122.5516
+forty	сорок	A1	CEFR-J	forty	number	167.4	16.4272	122.1082
+woman	женщина	A1	CEFR-J	woman	noun	117.41	130.0143	121.1913
+changed	сменил	A1	CEFR-J	change	verb	126.44	106.0375	120.3192
+please	пожалуйста	A1	CEFR-J	please	adverb	29.35	332.4406	120.2772
+putting	кладёт	A1	CEFR-J	put	verb	122.57	114.4221	120.1256
+growing	растут	A1	CEFR-J	grow	verb	131.92	90.3351	119.4445
+fish	рыба	A1	CEFR-J	fish	noun	134.5	83.6900	119.2570
+add	добавить	A1	CEFR-J	add	verb	49.35	281.0831	118.8699
+soon	скоро	A1	CEFR-J	soon	adverb	101.6	158.2589	118.5977
+sitting	сидит	A1	CEFR-J	sit	verb	128.05	96.3424	118.5377
+built	построил	A1	CEFR-J	build	verb	114.5	126.3903	118.0671
+light	свет	A1	CEFR-J	light	noun	68.38	233.1816	117.8205
+spent	провели	A1	CEFR-J	spend	verb	138.37	68.7124	117.4727
+street	улица	A1	CEFR-J	street	noun	128.37	87.6794	116.1628
+body	тело	A1	CEFR-J	body	noun	51.29	265.5083	115.5555
+seeing	видеть	A1	CEFR-J	see	verb	89.35	175.0978	115.0743
+student	студент	A1	CEFR-J	student	noun	97.73	152.0951	114.0395
+girl	девочка	A1	CEFR-J	girl	noun	114.83	111.5809	113.8553
+thanks	спасибо	A1	CEFR-J	thanks	noun	60.96	235.5590	113.3397
+longer	длиннее	A1	CEFR-J	long	adjective	106.12	128.9068	112.9560
+build	строить	A1	CEFR-J	build	verb	78.06	193.8734	112.8040
+special	особенный	A1	CEFR-J	special	adjective	97.09	149.0335	112.6730
+store	магазин	A1	CEFR-J	store	noun	119.02	95.7973	112.0532
+short	короткий	A1	CEFR-J	short	adjective	95.15	150.9760	111.8978
+asked	спросил	A1	CEFR-J	ask	verb	89.67	162.2483	111.4435
+future	будущее	A1	CEFR-J	future	noun	66.44	214.7481	110.9324
+fifteen	пятнадцать	A1	CEFR-J	fifteen	number	152.56	10.6693	109.9928
+kept	хранил	A1	CEFR-J	keep	verb	126.76	70.5390	109.8937
+played	играли	A1	CEFR-J	play	verb	118.7	88.9087	109.7626
+personal	личный	A1	CEFR-J	personal	adjective	104.83	118.4115	108.9045
+price	цена	A1	CEFR-J	price	noun	102.57	120.7135	108.0131
+answer	ответ	A1	CEFR-J	answer		69.03	196.3030	107.2119
+church	церковь	A1	CEFR-J	church	noun	101.6	118.5333	106.6800
+baby	младенец	A1	CEFR-J	baby	noun	105.47	108.9367	106.5100
+cards	карты	A1	CEFR-J	card	noun	128.05	54.1176	105.8703
+grew	выращивали	A1	CEFR-J	grow	verb	129.99	48.1161	105.4278
+fast	быстро	A1	CEFR-J	fast		95.47	128.6401	105.4210
+share	делиться	A1	CEFR-J	share	verb	48.7	237.4957	105.3387
+feeling	чувство	A1	CEFR-J	feeling	noun	87.73	144.8586	104.8686
+history	история	A1	CEFR-J	history	noun	73.54	176.5590	104.4457
+write	писать	A1	CEFR-J	write	verb	85.8	147.4795	104.3038
+late	поздно, с опозданием	A1	CEFR-J	late		109.02	91.8717	103.8755
+winter	зима	A1	CEFR-J	winter	noun	126.76	47.7450	103.0555
+brother	брат	A1	CEFR-J	brother	noun	113.86	77.2768	102.8851
+brought	принёс	A1	CEFR-J	bring	verb	95.15	119.0725	102.3268
+save	копить	A1	CEFR-J	save	verb	89.99	129.3823	101.8077
+turned	повернул	A1	CEFR-J	turn	verb	103.54	95.3624	101.0867
+words	слова	A1	CEFR-J	word	noun	67.41	179.3481	100.9914
+teach	преподавать	A1	CEFR-J	teach	verb	110.96	76.6158	100.6567
+learned	научился	A1	CEFR-J	learn	verb	93.54	114.1496	99.7229
+learning	учится, изучает	A1	CEFR-J	learn	verb	60.32	190.2783	99.3075
+sell	продавать	A1	CEFR-J	sell	verb	107.73	79.5615	99.2794
+near	близко к	A1	CEFR-J	near	preposition	104.18	86.0210	98.7323
+catch	поймать	A1	CEFR-J	catch		112.25	65.8480	98.3294
+size	размер	A1	CEFR-J	size	noun	83.54	132.1946	98.1364
+dollar	доллар	A1	CEFR-J	dollar	noun	116.44	54.1929	97.7659
+heart	сердце	A1	CEFR-J	heart	noun	60.96	181.2095	97.0348
+period	период	A1	CEFR-J	period	noun	93.22	105.9331	97.0339
+radio	радио	A1	CEFR-J	radio	noun	121.92	37.9687	96.7346
+telling	рассказывает	A1	CEFR-J	tell	verb	94.51	100.8942	96.4253
+easier	легче	A1	CEFR-J	easy	adjective	97.73	93.2460	96.3848
+twelve	двенадцать	A1	CEFR-J	twelve	number	130.31	17.0882	96.3435
+field	поле	A1	CEFR-J	field	noun	79.35	135.3026	96.1358
+sister	сестра	A1	CEFR-J	sister	noun	114.83	52.3258	96.0787
+list	список	A1	CEFR-J	list	noun	62.25	172.8248	95.4224
+yard	двор	A1	CEFR-J	yard	noun	129.02	16.8911	95.3813
+face	лицо	A1	CEFR-J	face	noun	47.09	207.9116	95.3365
+dinner	ужин	A1	CEFR-J	dinner	noun	116.76	39.5285	93.5905
+color	цвет	A1	CEFR-J	color		57.74	176.3851	93.3335
+red	красный	A1	CEFR-J	red	adjective	64.19	160.6479	93.1274
+giving	дарит	A1	CEFR-J	give	verb	73.22	138.8339	92.9042
+moment	мгновение, минутка	A1	CEFR-J	moment	noun	37.42	222.2804	92.8781
+piece	кусок	A1	CEFR-J	piece	noun	60.96	165.6810	92.3763
+families	семьи	A1	CEFR-J	family	noun	100.96	72.3307	92.3712
+meet	знакомиться	A1	CEFR-J	meet	verb	69.35	141.3215	90.9414
+strong	сильный	A1	CEFR-J	strong	adjective	69.03	142.0347	90.9314
+teacher	учитель	A1	CEFR-J	teacher	noun	101.6	65.2449	90.6935
+grow	расти	A1	CEFR-J	grow	verb	82.89	107.9800	90.4170
+green	зелёный	A1	CEFR-J	green	adjective	73.22	128.5241	89.8112
+sixty	шестьдесят	A1	CEFR-J	sixty	number	123.21	10.9708	89.5382
+gives	даёт	A1	CEFR-J	give	verb	66.44	139.9008	88.4782
+younger	младше	A1	CEFR-J	young	adjective	108.7	36.8554	87.1466
+miss	скучать	A1	CEFR-J	miss		82.89	96.4525	86.9588
+minute	минута	A1	CEFR-J	minute	noun	75.48	112.7638	86.6651
+forget	забывать	A1	CEFR-J	forget	verb	72.9	118.3941	86.5482
+park	парк	A1	CEFR-J	park	noun	83.22	92.9270	86.1321
+party	вечеринка	A1	CEFR-J	party	noun	79.02	102.5236	86.0711
+cover	обложка	A1	CEFR-J	cover	noun	75.15	110.0211	85.6113
+cook	готовить	A1	CEFR-J	cook		105.8	37.3251	85.2575
+subject	школьный предмет	A1	CEFR-J	subject	noun	97.41	55.9499	84.9720
+speak	говорить	A1	CEFR-J	speak	verb	63.86	133.6442	84.7953
+newspaper	газета	A1	CEFR-J	newspaper	noun	115.79	12.4726	84.7948
+fire	огонь	A1	CEFR-J	fire	noun	60.64	139.0078	84.1504
+ground	земля под ногами	A1	CEFR-J	ground	noun	68.06	118.3941	83.1602
+walking	идёт пешком	A1	CEFR-J	walk	verb	81.93	79.4397	81.1829
+clean	чистый	A1	CEFR-J	clean		74.19	96.4351	80.8635
+caught	поймал	A1	CEFR-J	catch	verb	94.18	49.1540	80.6722
+doctor	врач	A1	CEFR-J	doctor	noun	84.83	69.3967	80.2000
+machine	машина	A1	CEFR-J	machine	noun	76.12	87.5344	79.5443
+choose	выбирать	A1	CEFR-J	choose	verb	57.74	130.1013	79.4484
+science	естественные науки	A1	CEFR-J	science	noun	62.25	117.0489	78.6897
+waiting	ждём	A1	CEFR-J	wait	verb	78.06	79.9094	78.6148
+visit	навестить	A1	CEFR-J	visit		75.15	86.2182	78.4704
+dress	платье	A1	CEFR-J	dress	noun	96.76	35.2028	78.2928
+grade	оценка	A1	CEFR-J	grade	noun	91.93	44.9559	77.8378
+blue	синий	A1	CEFR-J	blue		55.8	124.6565	76.4570
+hands	руки, кисти	A1	CEFR-J	hand	noun	49.67	138.7759	76.4018
+spring	весна	A1	CEFR-J	spring	noun	85.15	54.8830	76.0699
+welcome	добро пожаловать	A1	CEFR-J	welcome	interjection	14.51	218.4069	75.6791
+loved	любил	A1	CEFR-J	love	verb	74.51	78.3902	75.6740
+teaching	преподаёт	A1	CEFR-J	teach	verb	76.77	72.8062	75.5809
+rain	дождь	A1	CEFR-J	rain		90.64	39.7720	75.3796
+quickly	быстро	A1	CEFR-J	quickly	adverb	46.77	140.0400	74.7510
+fishing	рыбалка	A1	CEFR-J	fishing	noun	96.76	23.0259	74.6398
+clothes	одежда	A1	CEFR-J	clothes	noun	90.96	35.9566	74.4590
+fair	справедливый	A1	CEFR-J	fair	adjective	79.35	62.0731	74.1669
+born	родился	A1	Yukai			73.54	75.5315	74.1374
+strange	странный	A1	CEFR-J	strange	adjective	86.44	45.2342	74.0783
+glad	рад	A1	CEFR-J	glad	adjective	81.28	56.1760	73.7488
+alone	в одиночестве	A1	CEFR-J	alone	adverb	66.12	91.0251	73.5915
+carry	нести	A1	CEFR-J	carry	verb	80.64	56.9124	73.5217
+form	бланк	A1	CEFR-J	form	noun	35.48	162.0744	73.4583
+watched	смотрели	A1	CEFR-J	watch	verb	87.41	39.8474	73.1412
+board	доска	A1	CEFR-J	board	noun	43.87	140.6836	72.9141
+english	английский язык	A1	Yukai			64.83	91.2861	72.7668
+bottom	дно	A1	CEFR-J	bottom	noun	44.83	137.8134	72.7250
+ball	мяч	A1	CEFR-J	ball	noun	66.12	86.7864	72.3199
+snow	снег	A1	CEFR-J	snow	noun	87.73	34.6229	71.7979
+station	станция	A1	CEFR-J	station	noun	79.67	53.1260	71.7068
+writing	пишет	A1	CEFR-J	write	verb	52.9	113.1001	70.9600
+box	коробка	A1	CEFR-J	box	noun	38.71	145.5834	70.7720
+table	стол	A1	CEFR-J	table	noun	49.99	119.1479	70.7374
+hospital	больница	A1	CEFR-J	hospital	noun	76.12	55.5846	69.9594
+television	телевизор	A1	CEFR-J	television	noun	89.02	25.4149	69.9385
+foreign	иностранный	A1	CEFR-J	foreign	adjective	47.74	120.2091	69.4807
+key	ключ	A1	CEFR-J	key		29.67	161.8946	69.3374
+bed	кровать	A1	CEFR-J	bed	noun	68.06	72.0640	69.2612
+language	язык	A1	CEFR-J	language	noun	41.93	131.8699	68.9120
+trip	поездка	A1	CEFR-J	trip	noun	74.19	54.3147	68.2274
+keeping	держит	A1	CEFR-J	keep	verb	69.99	62.9719	67.8846
+picture	картина	A1	CEFR-J	picture	noun	44.19	122.8764	67.7959
+became	стал	A1	CEFR-J	become	verb	49.35	110.4444	67.6783
+afraid	боится	A1	CEFR-J	afraid	adjective	74.19	51.2821	67.3176
+study	учиться	A1	CEFR-J	study	verb	40.32	130.1013	67.2544
+smaller	меньше	A1	CEFR-J	small	adjective	65.48	69.2401	66.6080
+houses	дома	A1	CEFR-J	house	noun	79.02	37.6440	66.6072
+straight	прямо	A1	CEFR-J	straight	adverb	50.64	103.4803	66.4921
+truck	грузовик	A1	CEFR-J	truck	noun	79.99	34.8259	66.4408
+below	ниже	A1	CEFR-J	below		22.58	167.9482	66.1905
+wind	ветер	A1	CEFR-J	wind	noun	69.03	58.8202	65.9670
+met	встретил	A1	CEFR-J	meet	verb	55.16	90.3003	65.7021
+glass	стакан	A1	CEFR-J	glass	noun	71.61	51.6416	65.6195
+helped	помог	A1	CEFR-J	help	verb	60.32	75.8968	64.9930
+classes	занятия	A1	CEFR-J	class	noun	68.38	57.0400	64.9780
+wall	стена	A1	CEFR-J	wall	noun	53.22	91.1817	64.6085
+travel	путешествовать	A1	CEFR-J	travel	verb	60.32	73.6122	64.3077
+self	сущность, я	A1	CEFR-J	self	noun	30.96	141.0663	63.9919
+garden	сад	A1	CEFR-J	garden	noun	71.61	45.0777	63.6503
+boat	лодка	A1	CEFR-J	boat	noun	69.67	49.0555	63.4856
+technology	технология	A1	CEFR-J	technology	noun	30.96	139.1586	63.4196
+sign	табличка	A1	CEFR-J	sign	noun	42.9	111.0184	63.3355
+finding	находить	A1	CEFR-J	find	verb	60.32	70.0287	63.2326
+page	страница	A1	CEFR-J	page	noun	20.32	162.3179	62.9194
+heavy	тяжёлый	A1	CEFR-J	heavy	adjective	60.32	67.5469	62.4881
+tree	дерево	A1	CEFR-J	tree	noun	53.54	82.5187	62.2336
+role	роль	A1	CEFR-J	role	noun	35.8	122.9054	61.9316
+poor	бедный	A1	CEFR-J	poor	adjective	61.93	61.5339	61.8112
+focus	сосредоточиться	A1	CEFR-J	focus	verb	20.97	157.0180	61.7844
+excellent	отличный	A1	CEFR-J	excellent	adjective	66.44	49.6005	61.3882
+numbers	числа	A1	CEFR-J	number	noun	44.83	98.6676	60.9813
+sick	болен	A1	CEFR-J	sick	adjective	67.41	45.8605	60.9451
+bank	банк	A1	CEFR-J	bank	noun	56.45	70.9217	60.7915
+grass	трава	A1	CEFR-J	grass	noun	75.8	25.5773	60.7332
+earlier	раньше	A1	CEFR-J	early	adverb	37.09	115.7210	60.6793
+evening	вечер	A1	CEFR-J	evening	noun	64.51	51.4155	60.5816
+ice	лёд	A1	CEFR-J	ice	noun	60.96	59.4290	60.5007
+sleep	спать	A1	CEFR-J	sleep	verb	51.93	80.3674	60.4612
+hair	волосы	A1	CEFR-J	hair	noun	45.16	94.7130	60.0259
+changing	меняет	A1	CEFR-J	change	verb	54.51	72.6206	59.9432
+floor	пол	A1	CEFR-J	floor	noun	50.32	81.5271	59.6821
+design	дизайн	A1	CEFR-J	design	noun	17.74	156.1367	59.2590
+ideas	идеи	A1	CEFR-J	idea	noun	41.61	99.2358	58.8977
+camp	лагерь	A1	CEFR-J	camp	noun	67.73	37.4584	58.6485
+eyes	глаза	A1	CEFR-J	eye	noun	26.13	133.5746	58.3634
+beach	пляж	A1	CEFR-J	beach	noun	61.61	50.7196	58.3429
+action	действие	A1	CEFR-J	action	noun	30.32	123.6998	58.3339
+asking	спрашивает	A1	CEFR-J	ask	verb	38.38	104.4893	58.2128
+win	победить	A1	CEFR-J	win	verb	39.03	101.7060	57.8328
+peace	мир, отсутствие войны	A1	CEFR-J	peace	noun	51.29	72.9975	57.8023
+warm	тёплый	A1	CEFR-J	warm	adjective	60.96	49.5831	57.5469
+speaking	разговаривает	A1	CEFR-J	speak	verb	39.35	98.0761	56.9678
+club	клуб	A1	CEFR-J	club	noun	57.41	55.7991	56.9267
+conversation	разговор	A1	CEFR-J	conversation	noun	35.16	106.9015	56.6824
+train	поезд	A1	CEFR-J	train	noun	50.32	71.1188	56.5596
+begin	начинаться	A1	CEFR-J	begin	verb	38.71	95.7451	55.8205
+practice	тренироваться, практиковаться	A1	CEFR-J	practice		28.38	119.5538	55.7321
+art	искусство	A1	CEFR-J	art	noun	26.77	122.7256	55.5567
+lines	линии	A1	CEFR-J	line	noun	42.25	86.5777	55.5483
+section	отдел, секция	A1	CEFR-J	section	noun	30	114.8918	55.4675
+sunday	воскресенье	A1	CEFR-J	sunday	noun	63.86	35.8116	55.4455
+above	выше, над	A1	CEFR-J	above	preposition	36.77	96.6497	54.7339
+dark	тёмный	A1	CEFR-J	dark	adjective	33.87	102.6627	54.5078
+star	звезда	A1	CEFR-J	star	noun	40	87.7953	54.3386
+shop	магазин	A1	CEFR-J	shop	noun	54.19	54.1060	54.1648
+king	король	A1	CEFR-J	king	noun	23.22	125.1842	53.8093
+taught	научила	A1	CEFR-J	teach	verb	55.8	48.5452	53.6236
+wrote	написала	A1	CEFR-J	write	verb	45.8	71.6639	53.5592
+character	персонаж	A1	CEFR-J	character	noun	27.74	112.2245	53.0853
+lady	дама	A1	CEFR-J	lady	noun	54.83	47.8784	52.7445
+eye	глаз	A1	CEFR-J	eye	noun	36.45	89.6741	52.4172
+magazine	журнал	A1	CEFR-J	magazine	noun	66.12	20.3296	52.3829
+sold	продала	A1	CEFR-J	sell	verb	54.19	47.4029	52.1539
+river	река	A1	CEFR-J	river	noun	46.45	65.3609	52.1233
+meeting	встреча	A1	CEFR-J	meeting	noun	28.06	108.1655	52.0917
+spot	пятно	A1	CEFR-J	spot	noun	40.64	78.5931	52.0259
+song	песня	A1	CEFR-J	song	noun	30.32	102.3670	51.9341
+present	подарок	A1	CEFR-J	present	noun	29.03	105.3765	51.9339
+pollution	загрязнение	A1	CEFR-J	pollution	noun	69.35	9.2022	51.3057
+stopped	остановился	A1	CEFR-J	stop	verb	53.22	46.5215	51.2105
+finished	закончили	A1	CEFR-J	finish	verb	44.51	65.6102	50.8401
+written	написанный	A1	CEFR-J	write	verb	35.8	85.0353	50.5706
+sun	солнце	A1	CEFR-J	sun	noun	38.38	78.6859	50.4718
+correct	правильный	A1	CEFR-J	correct	adjective	34.51	87.5750	50.4295
+band	музыкальная группа	A1	CEFR-J	band	noun	48.7	52.2736	49.7721
+ran	побежал	A1	CEFR-J	run	verb	50.64	47.3623	49.6567
+date	дата	A1	CEFR-J	date	noun	32.25	88.8913	49.2424
+won	выиграла	A1	CEFR-J	win	verb	48.7	49.6179	48.9754
+fill	наполнить	A1	CEFR-J	fill	verb	42.58	63.8823	48.9707
+cities	города	A1	CEFR-J	city	noun	51.61	42.5843	48.9023
+mail	почта	A1	CEFR-J	mail	noun	61.28	19.7034	48.8070
+grown	выросло	A1	CEFR-J	grow	verb	55.8	32.0600	48.6780
+post	почта	A1	CEFR-J	post	noun	20.97	111.9056	48.2507
+window	окно	A1	CEFR-J	window	noun	39.35	68.3355	48.0457
+due	ожидается по расписанию	A1	CEFR-J	due	adjective	28.71	91.7325	47.6168
+kitchen	кухня	A1	CEFR-J	kitchen	noun	49.03	43.8368	47.4720
+drink	пить	A1	CEFR-J	drink		41.29	60.6583	47.1005
+dry	сухой	A1	CEFR-J	dry	adjective	40.64	61.7426	46.9708
+code	код	A1	CEFR-J	code	noun	14.51	122.4937	46.9051
+showing	показывает	A1	CEFR-J	show	verb	28.71	87.3547	46.3034
+event	мероприятие	A1	CEFR-J	event	noun	18.39	111.0706	46.1942
+painting	картина	A1	CEFR-J	painting	noun	48.38	40.9781	46.1594
+sat	сел	A1	CEFR-J	sit	verb	51.93	32.1586	45.9986
+culture	культура	A1	CEFR-J	culture	noun	24.51	94.7884	45.5935
+island	остров	A1	CEFR-J	island	noun	36.77	66.1785	45.5925
+row	ряд	A1	CEFR-J	row	noun	39.35	59.1797	45.2989
+afternoon	вторая половина дня	A1	CEFR-J	afternoon	noun	47.74	39.1516	45.1635
+stage	сцена	A1	CEFR-J	stage	noun	23.22	95.6581	44.9514
+address	адрес	A1	CEFR-J	address	noun	24.19	93.1242	44.8703
+parent	родитель	A1	CEFR-J	parent	noun	49.99	32.1470	44.6371
+plays	играет	A1	CEFR-J	play	verb	44.83	43.3149	44.3755
+goal	гол	A1	CEFR-J	goal	noun	17.74	106.5188	44.3736
+knowing	зная	A1	CEFR-J	know	verb	35.16	65.6334	44.3020
+site	площадка, место	A1	CEFR-J	site	noun	20.64	99.1256	44.1857
+larger	больше по размеру	A1	CEFR-J	large	adjective	37.09	60.7395	44.1848
+selling	продают	A1	CEFR-J	sell	verb	41.61	49.8441	44.0802
+meant	имел в виду	A1	CEFR-J	mean	verb	34.51	65.9117	43.9305
+careful	осторожный	A1	CEFR-J	careful	adjective	41.29	48.9917	43.6005
+slow	медленный	A1	CEFR-J	slow	adjective	33.87	65.4131	43.3329
+message	сообщение	A1	CEFR-J	message	noun	20.97	95.4900	43.3260
+following	следующий	A1	CEFR-J	following	adjective	18.06	101.9901	43.2390
+library	библиотека	A1	CEFR-J	library	noun	31.61	70.0403	43.1391
+camera	фотоаппарат	A1	CEFR-J	camera	noun	13.55	111.1228	42.8218
+names	имена	A1	CEFR-J	name	noun	37.42	55.1961	42.7528
+successful	успешный	A1	CEFR-J	successful	adjective	28.06	76.6390	42.6337
+healthy	полезный для здоровья	A1	CEFR-J	healthy	adjective	32.58	65.8770	42.5691
+rich	богатый	A1	CEFR-J	rich	adjective	36.13	57.2256	42.4587
+farm	ферма	A1	CEFR-J	farm	noun	41.93	43.3787	42.3646
+brothers	братья	A1	CEFR-J	brother	noun	46.45	32.4543	42.2513
+added	добавил	A1	CEFR-J	add	verb	23.55	84.8265	41.9330
+fourth	четвёртый	A1	Yukai			37.74	51.3285	41.8165
+file	папка с документами	A1	CEFR-J	file	noun	15.48	100.9290	41.1147
+result	результат	A1	CEFR-J	result	noun	18.06	94.7072	41.0542
+broken	сломанный	A1	CEFR-J	broken	adjective	36.77	50.0702	40.7601
+join	присоединиться	A1	CEFR-J	join	verb	18.06	93.7214	40.7584
+sentence	предложение	A1	CEFR-J	sentence	noun	45.8	28.7317	40.6795
+meat	мясо	A1	CEFR-J	meat	noun	40.32	41.2622	40.6027
+pool	бассейн	A1	CEFR-J	pool	noun	41.93	37.2903	40.5381
+whose	чей	A1	CEFR-J	whose		38.71	44.4282	40.4255
+draw	рисовать	A1	CEFR-J	draw	verb	26.13	72.1394	39.9328
+showed	показала	A1	CEFR-J	show	verb	29.67	62.9719	39.6606
+becoming	становится	A1	CEFR-J	become	verb	34.19	52.0185	39.5385
+fly	летать	A1	CEFR-J	fly		34.84	49.5947	39.2664
+zero	ноль	A1	Yukai			15.48	94.7652	39.2655
+papers	бумаги	A1	CEFR-J	paper	noun	46.77	21.0022	39.0397
+windows	окна	A1	CEFR-J	window	noun	36.45	43.9064	38.6869
+walked	шёл пешком	A1	CEFR-J	walk	verb	39.03	37.7947	38.6594
+article	статья	A1	CEFR-J	article	noun	36.13	44.4572	38.6282
+leaves	листья	A1	CEFR-J	leaf	noun	33.87	49.6701	38.6100
+hole	дыра	A1	CEFR-J	hole	noun	33.22	50.4703	38.3951
+bus	автобус	A1	CEFR-J	bus	noun	38.38	37.6788	38.1696
+corner	угол	A1	CEFR-J	corner	noun	23.87	71.4957	38.1577
+feelings	чувства	A1	CEFR-J	feeling	noun	38.71	35.7711	37.8283
+setting	накрывает	A1	CEFR-J	set	verb	23.22	71.8842	37.8193
+block	брусок	A1	CEFR-J	block	noun	27.09	62.4326	37.6928
+brain	мозг	A1	CEFR-J	brain	noun	10.97	99.9316	37.6585
+hill	холм	A1	CEFR-J	hill	noun	37.09	38.9196	37.6389
+bar	бар	A1	CEFR-J	bar	noun	22.58	72.6960	37.6148
+rules	правила	A1	CEFR-J	rule	noun	26.13	64.1548	37.5374
+leaving	уезжает	A1	CEFR-J	leave	verb	29.35	55.6368	37.2360
+sides	стороны	A1	CEFR-J	side	noun	29.03	55.2193	36.8868
+note	записка	A1	CEFR-J	note		11.61	94.5854	36.5026
+milk	молоко	A1	CEFR-J	milk	noun	37.09	33.6314	36.0524
+sweet	сладкий	A1	CEFR-J	sweet	adjective	24.51	61.7542	35.6833
+seat	место для сидения	A1	CEFR-J	seat	noun	34.19	39.1284	35.6715
+cutting	режет	A1	CEFR-J	cut	verb	34.51	37.9049	35.5285
+collection	коллекция	A1	CEFR-J	collection	noun	26.45	56.5529	35.4809
+tool	инструмент	A1	CEFR-J	tool	noun	8.06	97.4499	34.8770
+animal	животное	A1	CEFR-J	animal	noun	27.74	50.7312	34.6374
+closed	закрыт	A1	CEFR-J	closed	adjective	27.74	50.6037	34.5991
+bringing	несёт	A1	CEFR-J	bring	verb	20	66.9497	34.0849
+saving	копит	A1	CEFR-J	save	verb	36.45	28.0416	33.9275
+mountain	гора	A1	CEFR-J	mountain	noun	27.42	48.9801	33.8880
+arm	рука	A1	CEFR-J	arm	noun	27.09	48.9279	33.6414
+review	отзыв	A1	CEFR-J	review	noun	10.32	87.9519	33.6096
+activity	занятие	A1	CEFR-J	activity	noun	21.93	60.7163	33.5659
+broke	разбил	A1	CEFR-J	break	verb	32.58	35.1854	33.3616
+discuss	обсуждать	A1	CEFR-J	discuss	verb	26.13	50.0064	33.2929
+letter	письмо	A1	CEFR-J	letter	noun	22.9	55.9905	32.8271
+tests	тесты	A1	CEFR-J	test	noun	33.22	31.8281	32.8024
+began	начался	A1	CEFR-J	begin	verb	14.51	74.6269	32.5451
+bird	птица	A1	CEFR-J	bird	noun	31.61	34.4316	32.4565
+quarter	четверть	A1	CEFR-J	quarter	noun	29.35	39.3603	32.3531
+rule	правило	A1	CEFR-J	rule	noun	20.32	60.1364	32.2649
+bread	хлеб	A1	CEFR-J	bread	noun	31.29	33.8517	32.0585
+coffee	кофе	A1	CEFR-J	coffee	noun	17.1	66.9323	32.0497
+july	июль	A1	CEFR-J	july	noun	31.61	32.2919	31.8146
+saved	спас	A1	CEFR-J	save	verb	26.45	43.7324	31.6347
+mouth	рот	A1	CEFR-J	mouth	noun	22.58	52.7201	31.6220
+yellow	жёлтый	A1	CEFR-J	yellow		23.22	50.6037	31.4351
+march	март	A1	CEFR-J	march	noun	25.16	45.7793	31.3458
+quiet	тихий	A1	CEFR-J	quiet	adjective	30	34.3272	31.2982
+copy	копия	A1	CEFR-J	copy	noun	18.06	61.2149	31.0065
+sale	распродажа	A1	CEFR-J	sale	noun	30.64	30.7843	30.6833
+dance	танцевать	A1	CEFR-J	dance		24.19	45.6459	30.6268
+speech	речь	A1	CEFR-J	speech	noun	27.42	37.9513	30.5794
+doors	двери	A1	CEFR-J	door	noun	29.03	34.1765	30.5739
+interview	собеседование	A1	CEFR-J	interview	noun	21.93	48.8873	30.0172
+opened	открыл	A1	CEFR-J	open	verb	21.61	49.2642	29.9063
+arms	руки	A1	CEFR-J	arm	noun	22.58	46.1388	29.6476
+engineer	инженер	A1	CEFR-J	engineer	noun	33.87	19.0829	29.4339
+memory	память	A1	CEFR-J	memory	noun	17.42	56.7385	29.2155
+sea	море	A1	CEFR-J	sea	noun	12.58	67.4020	29.0266
+studies	учится	A1	CEFR-J	study	verb	13.22	65.5696	28.9249
+wheel	колесо	A1	CEFR-J	wheel	noun	23.22	41.4478	28.6883
+dear	дорогой	A1	CEFR-J	dear	adjective	26.45	33.1907	28.4722
+filled	наполнила	A1	CEFR-J	fill	verb	21.29	44.7182	28.3184
+famous	знаменитый	A1	CEFR-J	famous	adjective	15.48	58.1823	28.2907
+stations	станции	A1	CEFR-J	station	noun	34.51	13.4062	28.1789
+dream	сон	A1	CEFR-J	dream	noun	13.55	62.2587	28.1626
+dropped	уронила	A1	CEFR-J	drop	verb	27.42	29.8740	28.1562
+noise	шум	A1	CEFR-J	noise	noun	24.19	37.2323	28.1027
+map	карта	A1	CEFR-J	map	noun	8.06	74.8125	28.0857
+greater	больше	A1	CEFR-J	great	adjective	15.16	57.1270	27.7501
+sir	сэр, обращение к мужчине	A1	CEFR-J	sir	noun	14.19	58.4317	27.4625
+telephone	телефон	A1	CEFR-J	telephone	noun	35.8	7.9904	27.4571
+turning	поворачивает	A1	CEFR-J	turn	verb	20.64	43.2395	27.4199
+parties	вечеринки	A1	CEFR-J	party	noun	28.38	24.3364	27.1669
+rooms	комнаты	A1	CEFR-J	room	noun	27.09	26.4006	26.8832
+hotel	отель	A1	CEFR-J	hotel	noun	20.64	40.2765	26.5309
+ship	корабль	A1	CEFR-J	ship	noun	12.58	59.0057	26.5077
+rice	рис	A1	CEFR-J	rice	noun	23.55	33.2545	26.4613
+letters	буквы	A1	CEFR-J	letter	noun	23.87	32.3093	26.4018
+june	июнь	A1	CEFR-J	june	noun	20.97	39.0414	26.3914
+pair	пара	A1	CEFR-J	pair	noun	21.29	38.2934	26.3910
+medicine	лекарство	A1	CEFR-J	medicine	noun	20.64	39.6735	26.3500
+elementary	начальный	A1	CEFR-J	elementary	adjective	31.61	13.9280	26.3054
+lights	огни	A1	CEFR-J	light	noun	18.06	45.2284	26.2105
+january	январь	A1	CEFR-J	january	noun	21.61	36.9366	26.2080
+august	август	A1	CEFR-J	august	noun	22.9	33.2603	26.0081
+bear	медведь	A1	CEFR-J	bear	noun	17.74	45.2052	25.9796
+october	октябрь	A1	CEFR-J	october	noun	22.58	33.6198	25.8919
+surprise	сюрприз	A1	CEFR-J	surprise	noun	20	38.9892	25.6968
+item	пункт	A1	CEFR-J	item	noun	15.48	49.1946	25.5944
+internet	интернет	A1	CEFR-J	internet	noun	7.1	68.6544	25.5663
+adding	добавляет	A1	CEFR-J	add	verb	11.93	57.0342	25.4613
+fifth	пятый	A1	Yukai			23.55	29.6536	25.3811
+opening	открывает	A1	CEFR-J	open	verb	10.64	58.7042	25.0593
+bright	яркий	A1	CEFR-J	bright	adjective	18.06	41.3666	25.0520
+pleasure	удовольствие	A1	CEFR-J	pleasure	noun	20	36.6176	24.9853
+apple	яблоко	A1	CEFR-J	apple	noun	17.1	43.3033	24.9610
+moon	луна	A1	CEFR-J	moon	noun	12.58	53.8276	24.9543
+shown	показан	A1	CEFR-J	show	verb	12.9	52.8013	24.8704
+december	декабрь	A1	CEFR-J	december	noun	21.93	31.5613	24.8194
+cup	чашка	A1	CEFR-J	cup	noun	13.55	50.9458	24.7687
+legs	ноги	A1	CEFR-J	leg	noun	17.42	41.8653	24.7536
+chair	стул	A1	CEFR-J	chair	noun	12.58	51.9953	24.4046
+april	апрель	A1	CEFR-J	april	noun	19.35	35.6783	24.2485
+leg	нога	A1	CEFR-J	leg	noun	16.13	43.1294	24.2298
+horse	лошадь	A1	CEFR-J	horse	noun	17.1	40.8042	24.2112
+leaders	руководители	A1	CEFR-J	leader	noun	10.97	54.6974	24.0882
+leader	лидер	A1	CEFR-J	leader	noun	10.64	55.3874	24.0642
+arts	искусства	A1	CEFR-J	art	noun	18.06	37.9049	24.0135
+bridge	мост	A1	CEFR-J	bridge	noun	14.51	45.7503	23.8821
+greatest	величайший	A1	CEFR-J	great	adjective	17.1	39.6039	23.8512
+hall	зал	A1	CEFR-J	hall	noun	18.39	36.0436	23.6861
+carrying	несёт	A1	CEFR-J	carry	verb	23.87	22.9911	23.6063
+largest	самый большой	A1	CEFR-J	large	adjective	14.51	43.7440	23.2802
+joined	присоединился	A1	CEFR-J	join	verb	16.45	38.5311	23.0743
+september	сентябрь	A1	CEFR-J	september	noun	18.06	34.5012	22.9924
+articles	статьи	A1	CEFR-J	article	noun	22.58	23.4434	22.8390
+visited	посетили	A1	CEFR-J	visit	verb	25.48	16.6070	22.8181
+gift	подарок	A1	CEFR-J	gift	noun	12.26	46.9042	22.6533
+shared	поделилась	A1	CEFR-J	share	verb	7.1	56.9994	22.0698
+sky	небо	A1	CEFR-J	sky	noun	10.32	48.7771	21.8571
+plane	самолёт	A1	CEFR-J	plane	noun	12.58	42.5553	21.5726
+highest	самый высокий	A1	CEFR-J	high	adjective	11.61	44.4688	21.4676
+thick	толстый	A1	CEFR-J	thick	adjective	18.39	28.5287	21.4316
+officer	офицер полиции	A1	CEFR-J	officer	noun	15.16	35.3768	21.2250
+fields	поля	A1	CEFR-J	field	noun	15.48	34.5302	21.1951
+partner	партнёр	A1	CEFR-J	partner	noun	5.48	56.6979	20.8454
+fruit	фрукты	A1	CEFR-J	fruit	noun	12.9	38.5717	20.6015
+driver	водитель	A1	CEFR-J	driver	noun	13.55	36.4437	20.4181
+owner	владелец	A1	CEFR-J	owner	noun	13.87	35.4811	20.3533
+neck	шея	A1	CEFR-J	neck	noun	13.87	35.4347	20.3394
+sugar	сахар	A1	CEFR-J	sugar	noun	12.26	39.0066	20.2840
+carried	нёс	A1	CEFR-J	carry	verb	18.39	23.9537	20.0591
+circle	круг	A1	CEFR-J	circle	noun	8.71	46.1678	19.9473
+corn	кукуруза	A1	CEFR-J	corn	noun	18.71	22.7476	19.9213
+gray	серый	A1	CEFR-J	gray		16.13	28.3026	19.7818
+february	февраль	A1	CEFR-J	february	noun	15.8	27.7401	19.3820
+stone	камень	A1	CEFR-J	stone	noun	7.1	45.6807	18.6742
+november	ноябрь	A1	CEFR-J	november	noun	13.22	31.1438	18.5972
+describe	описать	A1	CEFR-J	describe	verb	10	38.4790	18.5437
+sight	зрение	A1	CEFR-J	sight	noun	15.16	26.1919	18.4696
+sees	видит	A1	CEFR-J	see	verb	13.22	30.6568	18.4510
+discussed	обсудили	A1	CEFR-J	discuss	verb	14.51	27.2182	18.3225
+ideal	идеальный	A1	CEFR-J	ideal	adjective	14.51	27.0559	18.2738
+eggs	яйца	A1	CEFR-J	egg	noun	13.55	29.2071	18.2471
+skill	навык	A1	CEFR-J	skill	noun	6.13	46.3823	18.2057
+orange	апельсин	A1	CEFR-J	orange		10.64	35.5449	18.1115
+teeth	зубы	A1	CEFR-J	tooth	noun	12.58	28.2852	17.2915
+birth	рождение	A1	CEFR-J	birth	noun	10	33.2545	16.9763
+introduced	познакомил	A1	CEFR-J	introduce	verb	10.64	31.2598	16.8259
+tea	чай	A1	CEFR-J	tea	noun	7.74	37.9165	16.7930
+false	ложный	A1	CEFR-J	false	adjective	10	32.5181	16.7554
+thin	тонкий	A1	CEFR-J	thin	adjective	11.61	27.5951	16.4055
+shoulder	плечо	A1	CEFR-J	shoulder	noun	10.64	29.8566	16.4050
+survey	опрос	A1	CEFR-J	survey	noun	10	30.7611	16.2283
+spoke	говорил	A1	CEFR-J	speak	verb	6.45	37.6672	15.8152
+believed	поверила	A1	CEFR-J	believe	verb	8.06	33.0457	15.5557
+carefully	осторожно	A1	CEFR-J	carefully	adverb	10.32	25.8208	14.9702
+rose	роза	A1	CEFR-J	rose	noun	7.42	32.2919	14.8816
+bodies	тела	A1	CEFR-J	body	noun	5.16	37.3656	14.8217
+towns	городки	A1	CEFR-J	town	noun	16.45	10.5765	14.6879
+writer	писатель	A1	CEFR-J	writer	noun	10.64	24.0754	14.6706
+arrived	прибыли	A1	CEFR-J	arrive	verb	6.77	32.8312	14.5884
+sixth	шестой	A1	Yukai			13.22	15.7720	13.9856
+ear	ухо	A1	CEFR-J	ear	noun	10	23.0491	13.9147
+agreed	согласились	A1	CEFR-J	agree	verb	10	22.6780	13.8034
+colour	цвет	A1	CEFR-J	colour			13.4410	13.4410
+described	описал	A1	CEFR-J	describe	verb	6.45	29.3753	13.3276
+chosen	выбрали	A1	CEFR-J	choose	verb	7.74	25.9716	13.2095
+worker	рабочий	A1	CEFR-J	worker	noun	10.97	17.7377	13.0003
+factory	завод	A1	CEFR-J	factory	noun	9.03	21.8778	12.8843
+closing	закрывает	A1	CEFR-J	close	verb	8.06	23.0317	12.5515
+studied	изучал	A1	CEFR-J	study	verb	9.03	20.6833	12.5260
+tables	столы	A1	CEFR-J	table	noun	10.32	17.1462	12.3679
+collected	собрали	A1	CEFR-J	collect	verb	9.35	18.8742	12.2073
+theatre	театр	A1	CEFR-J	theatre	noun	11.93	11.5101	11.8040
+bone	кость	A1	CEFR-J	bone	noun	4.52	28.1576	11.6113
+leaf	лист	A1	CEFR-J	leaf	noun	9.03	17.4535	11.5571
+tower	башня	A1	CEFR-J	tower	noun	4.19	28.6099	11.5160
+temple	храм	A1	CEFR-J	temple	noun	2.26	32.3267	11.2800
+remembered	вспомнил	A1	CEFR-J	remember	verb	10.64	12.6930	11.2559
+drew	нарисовал	A1	CEFR-J	draw	verb	7.74	19.2801	11.2020
+smile	улыбка	A1	CEFR-J	smile	noun	4.19	25.5135	10.5870
+drawn	нарисована	A1	CEFR-J	draw	verb	5.16	21.3443	10.0153
+tube	тюбик	A1	CEFR-J	tube	noun	5.48	19.8889	9.8027
+cloth	тряпка	A1	CEFR-J	cloth	noun	10	9.1849	9.7555
+farmer	фермер	A1	CEFR-J	farmer	noun	7.42	15.1283	9.7325
+paragraph	абзац	A1	CEFR-J	paragraph	noun		9.6429	9.6429
+reader	читатель	A1	CEFR-J	reader	noun	6.45	16.5954	9.4936
+sum	сумма	A1	CEFR-J	sum	noun	5.16	19.4366	9.4430
+beside	рядом с	A1	CEFR-J	beside	preposition	7.1	13.1568	8.9171
+poem	стихотворение	A1	CEFR-J	poem	noun	6.13	13.5975	8.3703
+quarters	четвертинки	A1	CEFR-J	quarter	noun	7.1	9.6835	7.8751
+sheep	овца	A1	CEFR-J	sheep	noun	3.23	16.9375	7.3422
+copies	экземпляры	A1	CEFR-J	copy	noun	4.84	11.9855	6.9837
+libraries	библиотеки	A1	CEFR-J	library	noun	3.23	14.8790	6.7247
+fever	жар	A1	CEFR-J	fever	noun	6.13	7.1960	6.4498
+suggestion	предложение	A1	CEFR-J	suggestion	noun	4.84	9.5618	6.2565
+programme	телепередача	A1	CEFR-J	programme	noun		5.9377	5.9377
+begun	начался	A1	CEFR-J	begin	verb	4.19	9.2544	5.7093
+repeated	повторил	A1	CEFR-J	repeat	verb	3.23	10.8374	5.5122
+umbrella	зонт	A1	CEFR-J	umbrella	noun	2.58	6.8654	3.8656
+right	справа	A2	CEFR-J	right	noun	5351.38	2586.8518	4522.0215
+out	наружу	A2	CEFR-J	out of	preposition	3605.44	2730.4521	3342.9436
+been	был, бывал	A2	CEFR-J	been	be-verb	2046.24	1468.0454	1872.7816
+even	даже	A2	CEFR-J	even	adverb	1342.77	1111.6337	1273.4291
+down	вниз	A2	CEFR-J	down	preposition	1330.51	1070.7136	1252.5711
+probably	вероятно	A2	CEFR-J	probably	adverb	1289.87	474.0694	1045.1298
+actually	на самом деле	A2	CEFR-J	actually	adverb	863.14	1207.4368	966.4290
+home	дома	A2	CEFR-J	home	adverb	1084.4	386.8771	875.1431
+need	нуждаться	A2	CEFR-J	need	verb	668.64	1265.0335	847.5580
+off	снять, прочь	A2	CEFR-J	off	adverb	852.17	737.0089	817.6217
+still	всё ещё	A2	CEFR-J	still	adverb	835.72	758.0691	812.4247
+most	большинство	A2	CEFR-J	most	pronoun	757.02	782.0054	764.5156
+bit	немного	A2	CEFR-J	bit	noun	682.83	866.6232	737.9679
+last	прошлый	A2	CEFR-J	last	determiner	701.86	590.4514	668.4374
+done	сделано, готово	A2	CEFR-J	done	do-verb	640.9	525.2703	606.2111
+part	часть	A2	CEFR-J	part	noun	510.27	626.8545	545.2453
+whole	целый	A2	CEFR-J	whole	adjective	574.46	392.1943	519.7803
+ever	когда-либо	A2	CEFR-J	ever	adverb	599.94	318.0371	515.3691
+try	попробовать	A2	CEFR-J	try	verb	517.04	478.9227	505.6048
+though	хотя	A2	CEFR-J	though	conjunction	582.52	324.5604	505.1321
+trying	пытается	A2	CEFR-J	try	verb	523.82	427.3449	494.8775
+might	возможно, может	A2	CEFR-J	might	modal auxiliary	419.31	634.5259	483.8748
+next	рядом	A2	CEFR-J	next	adverb	328.68	828.5559	478.6428
+quite	довольно, весьма	A2	CEFR-J	quite	adverb	503.82	333.5887	452.7506
+while	пока, в то время как	A2	CEFR-J	while	conjunction	449.31	451.7103	450.0301
+far	далеко	A2	CEFR-J	far	adverb	517.69	271.4924	443.8307
+point	указывать пальцем	A2	CEFR-J	point	verb	387.06	546.5566	434.9090
+enough	достаточно	A2	CEFR-J	enough		485.76	314.3782	434.3455
+area	район	A2	CEFR-J	area	noun	494.79	280.2597	430.4309
+high	высоко	A2	CEFR-J	high	adverb	441.89	386.6103	425.3061
+few	несколько	A2	CEFR-J	few	determiner	428.02	394.3571	417.9211
+couple	пара	A2	CEFR-J	couple	noun	476.08	275.4875	415.9023
+fact	факт	A2	CEFR-J	fact	noun	467.69	282.3182	412.0785
+either	либо, один из двух	A2	CEFR-J	either	conjunction	466.08	222.7326	393.0758
+called	позвонил	A2	CEFR-J	call	verb	349.32	442.9951	377.4225
+call	звонить	A2	CEFR-J	call	verb	371.25	377.1298	373.0139
+hundred	сто	A2	CEFR-J	hundred	number	461.89	103.3760	354.3358
+since	с тех пор как, с	A2	CEFR-J	since	preposition	375.77	295.4402	351.6711
+exactly	ровно	A2	CEFR-J	exactly	adverb	407.05	218.2214	350.4014
+system	система	A2	CEFR-J	system	noun	347.71	351.7149	348.9115
+state	штат	A2	CEFR-J	state	noun	362.54	296.9305	342.8571
+country	страна	A2	CEFR-J	country	noun	387.38	209.8309	334.1153
+such	такой	A2	CEFR-J	such		280.29	377.0776	309.3263
+ones	те (вместо существительного)	A2	CEFR-J	one	pronoun	346.42	184.8451	297.9475
+understand	понимать	A2	CEFR-J	understand	verb	282.23	326.3347	295.4614
+especially	особенно	A2	CEFR-J	especially	adverb	295.78	228.5022	275.5966
+company	компания	A2	CEFR-J	company	noun	299	206.0155	271.1047
+myself	сам	A2	CEFR-J	myself	pronoun	277.07	206.6533	255.9450
+government	правительство	A2	CEFR-J	government	noun	275.46	161.4017	241.2425
+left	слева	A2	CEFR-J	left	noun	188.37	343.6259	234.9468
+during	во время	A2	CEFR-J	during	preposition	215.78	276.1254	233.8836
+certain	уверенный	A2	CEFR-J	certain	adjective	244.81	177.6260	224.6548
+thousand	тысяча	A2	CEFR-J	thousand	number	269.65	103.9964	219.9539
+less	меньше	A2	CEFR-J	less		219.33	221.2192	219.8968
+matter	иметь значение	A2	CEFR-J	matter	verb	226.75	187.1935	214.8831
+without	без	A2	CEFR-J	without	preposition	174.5	304.9092	213.6228
+credit	кредит	A2	CEFR-J	credit	noun	264.81	66.9845	205.4623
+seem	казаться	A2	CEFR-J	seem	verb	255.78	86.0732	204.8680
+mind	возражать	A2	CEFR-J	mind	verb	174.18	266.8709	201.9873
+experience	опыт	A2	CEFR-J	experience	noun	156.76	299.9689	199.7227
+certainly	конечно	A2	CEFR-J	certainly	adverb	229.65	116.9039	195.8262
+deal	сделка	A2	CEFR-J	deal	noun	208.69	152.6692	191.8837
+along	вдоль	A2	CEFR-J	along	preposition	183.53	209.8657	191.4307
+situation	ситуация	A2	CEFR-J	situation	noun	209.66	135.6157	187.4467
+drive	водить	A2	CEFR-J	drive	verb	219.65	110.8618	187.0136
+move	передвигать	A2	CEFR-J	move	verb	123.54	332.1796	186.1319
+check	проверить	A2	CEFR-J	check	verb	139.66	294.3675	186.0723
+rather	предпочёл бы	A2	CEFR-J	rather	adverb	205.46	133.4645	183.8613
+ahead	впереди	A2	CEFR-J	ahead	adverb	170.95	205.4473	181.2992
+moved	переехали	A2	CEFR-J	move	verb	222.88	77.1145	179.1503
+sense	чувство	A2	CEFR-J	sense	noun	159.66	223.3473	178.7662
+several	несколько	A2	CEFR-J	several		195.14	127.7877	174.9343
+air	воздух	A2	CEFR-J	air	noun	183.21	154.5827	174.6218
+against	к, вплотную к	A2	CEFR-J	against	preposition	152.89	222.5355	173.7836
+tried	попробовала	A2	CEFR-J	try	verb	197.4	113.4538	172.2161
+front	передняя часть	A2	CEFR-J	front	noun	145.79	218.0068	167.4551
+level	уровень	A2	CEFR-J	level	noun	106.76	298.0264	164.1399
+cost	стоить	A2	CEFR-J	cost		176.76	126.3033	161.6230
+hit	ударил	A2	CEFR-J	hit	verb	134.82	224.1591	161.6217
+free	бесплатный	A2	CEFR-J	free	adverb	114.5	268.5757	160.7227
+although	хотя	A2	CEFR-J	although	conjunction	183.21	101.1899	158.6040
+major	крупный, важный	A2	CEFR-J	major	adjective	177.4	114.3526	158.4858
+crime	преступление	A2	CEFR-J	crime	noun	210.95	34.0605	157.8831
+middle	середина	A2	CEFR-J	middle	noun	161.27	148.8595	157.5469
+education	образование	A2	CEFR-J	education	noun	166.43	134.4386	156.8326
+within	в течение, в пределах	A2	CEFR-J	within	preposition	106.44	271.6141	155.9922
+north	север	A2	CEFR-J	north		174.82	107.4175	154.5993
+power	электричество, питание	A2	CEFR-J	power	noun	92.25	294.3327	152.8748
+needs	нуждается	A2	CEFR-J	need	verb	124.18	207.8478	149.2804
+recently	недавно	A2	CEFR-J	recently	adverb	175.47	84.0031	148.0299
+gun	клеевой пистолет (в сочетании hot glue …)	A2	CEFR-J	gun	noun	186.75	56.6341	147.7152
+space	космос	A2	CEFR-J	space	noun	100.31	257.6513	147.5124
+across	через	A2	CEFR-J	across		114.5	223.9735	147.3421
+drug	лекарство	A2	CEFR-J	drug	noun	195.14	34.0431	146.8109
+decided	решили	A2	CEFR-J	decide	verb	155.47	112.9029	142.6999
+death	смерть	A2	CEFR-J	death	noun	150.95	122.3081	142.3574
+married	в браке	A2	CEFR-J	married	adjective	182.24	47.0144	141.6723
+interest	интерес	A2	CEFR-J	interest	noun	155.47	99.4214	138.6554
+finally	наконец	A2	CEFR-J	finally	adverb	123.54	164.4343	135.8083
+budget	бюджет	A2	CEFR-J	budget	noun	169.34	54.7612	134.9664
+order	заказывать	A2	CEFR-J	order	verb	88.7	242.1577	134.7373
+local	местный	A2	CEFR-J	local	adjective	132.89	138.3584	134.5305
+law	закон	A2	CEFR-J	law	noun	126.44	137.5872	129.7842
+mostly	в основном	A2	CEFR-J	mostly	adverb	158.05	58.6926	128.2428
+single	один, единственный	A2	CEFR-J	single	adjective	92.89	205.5748	126.6954
+themselves	сами	A2	CEFR-J	themselves	pronoun	124.18	132.3106	126.6192
+figure	фигура, силуэт	A2	CEFR-J	figure		120.63	139.1354	126.1816
+wonder	интересно	A2	CEFR-J	wonder	verb	152.56	62.6356	125.5827
+given	данный, предоставленный	A2	CEFR-J	given	adjective	101.92	175.6951	124.0525
+university	университет	A2	CEFR-J	university	noun	108.38	146.7315	119.8854
+companies	компании	A2	CEFR-J	company	noun	125.15	106.4260	119.5328
+hold	держать	A2	CEFR-J	hold	verb	94.83	175.1326	118.9208
+south	юг	A2	CEFR-J	south		120.31	112.9725	118.1088
+plus	плюс	A2	CEFR-J	plus	preposition	101.92	151.8110	116.8873
+research	исследование	A2	CEFR-J	research	noun	73.86	214.8351	116.1525
+fairly	довольно	A2	CEFR-J	fairly	adverb	147.4	42.6887	115.9866
+needed	нуждался	A2	CEFR-J	need	verb	107.09	136.1898	115.8199
+chance	шанс	A2	CEFR-J	chance	noun	115.47	115.4253	115.4566
+lost	потерял	A2	CEFR-J	lose	verb	104.18	133.3891	112.9427
+trouble	проблемы	A2	CEFR-J	trouble	noun	139.02	51.6822	112.8187
+wish	желать	A2	CEFR-J	wish	verb	122.89	89.1174	112.7582
+national	национальный	A2	CEFR-J	national	adjective	111.28	115.0774	112.4192
+send	отправить	A2	CEFR-J	send	verb	105.15	126.3149	111.4995
+center	центр	A2	CEFR-J	center	noun	82.57	177.7419	111.1216
+low	низкий	A2	CEFR-J	low		90.64	158.4677	110.9883
+market	рынок	A2	CEFR-J	market	noun	79.67	176.6286	108.7576
+exercise	физические упражнения	A2	CEFR-J	exercise	noun	134.5	48.5974	108.7292
+oil	растительное масло	A2	CEFR-J	oil	noun	117.08	87.0879	108.0824
+sound	звук	A2	CEFR-J	sound	noun	93.54	141.2403	107.8501
+society	общество	A2	CEFR-J	society	noun	117.08	85.8123	107.6997
+except	кроме	A2	CEFR-J	except		129.02	54.3611	106.6223
+road	дорога	A2	CEFR-J	road	noun	103.22	114.5555	106.6207
+third	третий	A2	CEFR-J	third	adjective	82.89	158.5083	105.5755
+issue	вопрос, проблема	A2	CEFR-J	issue	noun	93.22	129.7244	104.1713
+quality	качество	A2	CEFR-J	quality	noun	91.28	127.5848	102.1714
+break	перерыв	A2	CEFR-J	break	noun	87.73	135.8245	102.1583
+possible	возможно	A2	CEFR-J	possible	adjective	60.32	192.7659	100.0538
+lake	озеро	A2	CEFR-J	lake	noun	121.28	49.7049	99.8075
+countries	страны	A2	CEFR-J	country	noun	102.89	90.8802	99.2870
+realize	осознавать	A2	CEFR-J	realize	verb	106.12	78.3960	97.8028
+itself	себя, само	A2	CEFR-J	itself	pronoun	75.8	148.6856	97.6657
+fall	падать	A2	CEFR-J	fall	verb	90.96	112.3521	97.3776
+capital	столица	A2	CEFR-J	capital	noun	114.83	55.8339	97.1312
+choice	выбор	A2	CEFR-J	choice	noun	103.22	82.1940	96.9122
+driving	ведёт машину	A2	CEFR-J	drive	verb	111.6	61.6150	96.6045
+forward	вперёд	A2	CEFR-J	forward	adverb	48.7	206.8447	96.1434
+consider	рассмотреть, обдумать	A2	CEFR-J	consider	verb	96.12	95.4204	95.9101
+however	однако	A2	CEFR-J	however	adverb	49.67	202.0087	95.3716
+moving	переезжаем	A2	CEFR-J	move	verb	65.48	164.5329	95.1959
+regular	постоянный	A2	CEFR-J	regular	adjective	108.05	65.1985	95.1946
+stand	встать	A2	CEFR-J	stand	verb	89.67	108.0090	95.1717
+extra	дополнительный	A2	CEFR-J	extra	adjective	92.89	99.6533	94.9190
+create	создать	A2	CEFR-J	create	verb	18.39	269.3875	93.6893
+higher	выше	A2	CEFR-J	high	adverb	75.8	133.0470	92.9741
+ended	закончился	A2	CEFR-J	end	verb	100.31	74.0239	92.4242
+degree	градус	A2	CEFR-J	degree	noun	96.76	76.0649	90.5515
+value	ценность	A2	CEFR-J	value	noun	45.48	193.4443	89.8693
+step	шаг	A2	CEFR-J	step	noun	44.83	193.6299	89.4700
+parts	детали, части	A2	CEFR-J	part	noun	80.31	107.9104	88.5901
+east	восток	A2	CEFR-J	east		101.28	57.0226	88.0028
+follow	следовать за	A2	CEFR-J	follow	verb	59.35	152.0429	87.1579
+million	миллион	A2	CEFR-J	million	number	58.38	153.7013	86.9764
+attention	внимание	A2	CEFR-J	attention	noun	77.09	109.7369	86.8841
+medical	медицинский	A2	CEFR-J	medical	adjective	90.31	77.4508	86.4522
+beginning	начало	A2	CEFR-J	beginning	noun	66.77	131.0929	86.0669
+opportunity	возможность	A2	CEFR-J	opportunity	noun	54.51	159.6622	86.0557
+military	военный	A2	CEFR-J	military	adjective	93.54	67.5527	85.7438
+towards	к, по направлению к	A2	CEFR-J	towards	preposition	65.15	133.7660	85.7348
+private	частный	A2	CEFR-J	private	adjective	91.28	72.2263	85.5639
+similar	похожий	A2	CEFR-J	similar	adjective	67.09	126.6512	84.9584
+human	человеческий	A2	CEFR-J	human	adjective	43.54	180.6702	84.6791
+died	умер	A2	CEFR-J	die	verb	91.93	66.6771	84.3541
+rate	тариф	A2	CEFR-J	rate	noun	76.44	101.6364	83.9989
+quick	быстрый	A2	CEFR-J	quick	adjective	55.16	148.4536	83.1481
+view	вид	A2	CEFR-J	view	noun	54.83	148.0593	82.7988
+lose	потерять	A2	CEFR-J	lose	verb	81.6	84.7917	82.5575
+force	сила	A2	CEFR-J	force	noun	75.48	96.8584	81.8935
+continue	продолжать	A2	CEFR-J	continue	verb	43.87	168.1686	81.1596
+gas	газ	A2	CEFR-J	gas	noun	89.67	56.5123	79.7227
+bill	счёт к оплате	A2	CEFR-J	bill	noun	82.57	70.7941	79.0372
+worse	хуже	A2	CEFR-J	worse	adjective	90.96	50.9516	78.9575
+position	положение	A2	CEFR-J	position	noun	53.54	135.5751	78.1505
+decide	решить	A2	CEFR-J	decide	verb	84.83	62.0093	77.9838
+shot	снимок	A2	CEFR-J	shot	noun	70.64	94.3187	77.7436
+perhaps	возможно	A2	CEFR-J	perhaps	adverb	70.32	94.2143	77.4883
+seemed	казался	A2	CEFR-J	seem	verb	92.25	42.8568	77.4321
+clear	ясный, безоблачный	A2	CEFR-J	clear	adjective	41.29	158.4561	76.4398
+simple	простой	A2	CEFR-J	simple	adjective	40.32	159.3838	76.0392
+familiar	знакомый	A2	CEFR-J	familiar	adjective	84.18	56.8139	75.9702
+rock	скала	A2	CEFR-J	rock	noun	75.8	72.4699	74.8010
+normal	обычный, нормальный	A2	CEFR-J	normal	adjective	60.96	103.3934	73.6900
+provide	предоставлять	A2	CEFR-J	provide	verb	41.93	147.5955	73.6296
+training	тренировка	A2	CEFR-J	training	noun	48.7	130.6406	73.2822
+west	запад	A2	CEFR-J	west		72.25	73.6470	72.6691
+police	полиция	A2	CEFR-J	police	noun	67.41	82.1128	71.8208
+himself	сам, себя	A2	CEFR-J	himself	pronoun	56.12	106.0027	71.0848
+costs	стоит, о цене	A2	CEFR-J	cost	verb	79.35	49.9948	70.5434
+account	счёт в банке	A2	CEFR-J	account	noun	56.77	102.4366	70.4700
+perfect	идеальный	A2	CEFR-J	perfect	adjective	32.25	156.3802	69.4891
+twice	дважды	A2	CEFR-J	twice	adverb	81.6	41.0187	69.4256
+handle	ручка	A2	CEFR-J	handle	noun	74.19	57.5387	69.1946
+lower	ниже	A2	CEFR-J	low	adjective	52.25	106.7913	68.6124
+common	обычный, распространённый	A2	CEFR-J	common	adjective	42.58	127.2890	67.9927
+sent	отправил	A2	CEFR-J	send	verb	59.35	86.6530	67.5409
+die	погибнуть	A2	CEFR-J	die	verb	61.28	82.0200	67.5020
+basic	базовый	A2	CEFR-J	basic	adjective	62.57	77.7349	67.1195
+expect	ожидать	A2	CEFR-J	expect	verb	59.03	85.8528	67.0769
+product	товар, продукт	A2	CEFR-J	product	noun	33.54	144.5918	66.8555
+upon	на, в выражении «давным-давно»	A2	CEFR-J	upon	preposition	42.25	123.4736	66.6171
+dead	засохшее	A2	CEFR-J	dead	adjective	50.32	104.0370	66.4351
+base	основание, подножие	A2	CEFR-J	base	noun	54.51	93.9534	66.3430
+cash	наличные	A2	CEFR-J	cash	noun	72.9	50.0586	66.0476
+specific	конкретный	A2	CEFR-J	specific	adjective	29.67	147.5143	65.0233
+average	средний	A2	CEFR-J	average		60.96	73.5832	64.7470
+background	задний план	A2	CEFR-J	background	noun	54.51	88.2824	64.6417
+plant	растение	A2	CEFR-J	plant	noun	59.99	74.3428	64.2958
+model	модель, макет	A2	CEFR-J	model	noun	29.03	145.7225	64.0378
+weight	вес	A2	CEFR-J	weight	noun	57.09	79.7760	63.8958
+safe	безопасный	A2	CEFR-J	safe	adjective	44.51	108.7512	63.7824
+range	горная цепь	A2	CEFR-J	range	noun	44.51	106.7797	63.1909
+simply	просто	A2	CEFR-J	simply	adverb	36.45	123.3229	62.5119
+calling	звонит	A2	CEFR-J	call	verb	64.51	57.5503	62.4221
+drop	капля	A2	CEFR-J	drop	noun	45.8	100.4767	62.2030
+pass	передавать	A2	CEFR-J	pass		49.35	92.0167	62.1500
+allow	разрешать	A2	CEFR-J	allow	verb	44.83	102.3496	62.0859
+allowed	разрешено	A2	CEFR-J	allow	verb	59.03	69.0371	62.0321
+pressure	давление	A2	CEFR-J	pressure	noun	49.03	92.0573	61.9382
+apparently	по-видимому	A2	CEFR-J	apparently	adverb	69.99	42.8568	61.8501
+court	корт	A2	CEFR-J	court	noun	56.77	73.4556	61.7757
+raised	подняла	A2	CEFR-J	raise	verb	68.38	45.1241	61.4032
+opinion	мнение	A2	CEFR-J	opinion	noun	63.22	57.0052	61.3556
+further	дальнейший	A2	CEFR-J	further	adjective	33.87	124.8131	61.1529
+blood	кровь	A2	CEFR-J	blood	noun	35.48	120.2670	60.9161
+political	политический	A2	CEFR-J	political	adjective	56.12	69.8895	60.2509
+earth	Земля, планета	A2	CEFR-J	earth	noun	30.64	129.2258	60.2157
+report	отчёт	A2	CEFR-J	report	noun	40.96	104.3269	59.9701
+track	беговая дорожка	A2	CEFR-J	track	noun	48.06	87.4648	59.8814
+effect	влияние	A2	CEFR-J	effect	noun	49.03	84.8671	59.7811
+shape	форма	A2	CEFR-J	shape	noun	51.93	76.2969	59.2401
+separate	отдельный	A2	CEFR-J	separate	adjective	59.35	58.9593	59.2328
+nature	природа	A2	CEFR-J	nature	noun	42.25	97.5774	58.8482
+easily	легко	A2	CEFR-J	easily	adverb	47.41	84.3684	58.4975
+trust	доверять	A2	CEFR-J	trust	verb	40.96	98.5458	58.2357
+screen	экран	A2	CEFR-J	screen	noun	21.93	142.3478	58.0553
+voice	голос	A2	CEFR-J	voice	noun	35.16	110.5777	57.7853
+generation	поколение	A2	CEFR-J	generation	noun	57.74	57.1560	57.5648
+return	возвращаться	A2	CEFR-J	return		42.58	91.6282	57.2944
+popular	популярный	A2	CEFR-J	popular	adjective	50.96	71.8552	57.2286
+truth	правда	A2	CEFR-J	truth	noun	40.32	96.4873	57.1702
+impact	влияние	A2	CEFR-J	impact	noun	31.61	113.3726	56.1388
+style	стиль	A2	CEFR-J	style	noun	42.58	87.7432	56.1289
+offer	предложить	A2	CEFR-J	offer		38.06	98.2385	56.1135
+ourselves	сами	A2	CEFR-J	ourselves	pronoun	45.8	80.0891	56.0867
+ability	способность	A2	CEFR-J	ability	noun	33.22	109.4412	56.0864
+rent	арендная плата	A2	CEFR-J	rent		70.32	22.3069	55.9161
+heat	жара	A2	CEFR-J	heat	noun	50.64	67.5585	55.7156
+double	вдвое больше	A2	CEFR-J	double	adjective	30.64	113.8133	55.5920
+serve	подавать	A2	CEFR-J	serve	verb	52.58	62.5428	55.5688
+raise	поднять	A2	CEFR-J	raise	verb	58.06	49.4440	55.4752
+covered	покрытый	A2	CEFR-J	cover	verb	53.87	58.1881	55.1654
+extremely	чрезвычайно	A2	CEFR-J	extremely	adverb	51.61	61.5687	54.5976
+wood	древесина	A2	CEFR-J	wood	noun	58.06	46.4055	54.5637
+professional	профессиональный	A2	CEFR-J	professional	adjective	46.77	69.1183	53.4745
+passed	сдал экзамен	A2	CEFR-J	pass	verb	49.35	58.8202	52.1910
+knowledge	знания	A2	CEFR-J	knowledge	noun	28.38	106.4724	51.8077
+compared	сравнил	A2	CEFR-J	compare	verb	49.99	53.1724	50.9447
+physical	физический	A2	CEFR-J	physical	adjective	34.51	86.8502	50.2121
+direction	направление	A2	CEFR-J	direction	noun	36.13	82.6289	50.0797
+advantage	преимущество	A2	CEFR-J	advantage	noun	48.7	52.6969	49.8991
+staff	персонал	A2	CEFR-J	staff	noun	27.09	101.4103	49.3861
+considered	считается	A2	CEFR-J	consider	verb	46.12	56.8661	49.3438
+laws	законы	A2	CEFR-J	law	noun	55.16	34.7505	49.0372
+film	фильм	A2	CEFR-J	film	noun	21.93	111.7606	48.8792
+trade	торговля	A2	CEFR-J	trade	noun	40.64	68.0746	48.8704
+natural	натуральный	A2	CEFR-J	natural	adjective	25.8	102.3844	48.7753
+till	до	A2	CEFR-J	till	preposition	52.25	40.4157	48.6997
+depending	в зависимости	A2	CEFR-J	depend	verb	42.9	61.9803	48.6241
+mainly	главным образом	A2	CEFR-J	mainly	adverb	57.41	27.8097	48.5299
+increase	увеличивать	A2	CEFR-J	increase	verb	26.45	97.3049	47.7065
+final	последний, заключительный	A2	CEFR-J	final		16.77	119.2813	47.5234
+beyond	за, по ту сторону	A2	CEFR-J	beyond	preposition	32.9	81.0053	47.3316
+speed	скорость	A2	CEFR-J	speed	noun	24.19	100.6449	47.1265
+wild	дикий	A2	CEFR-J	wild	adjective	46.12	47.5652	46.5536
+toward	по направлению к	A2	CEFR-J	toward	preposition	50.96	36.2581	46.5494
+member	участник, член	A2	CEFR-J	member	noun	32.58	78.7555	46.4326
+created	создали	A2	CEFR-J	create	verb	9.68	131.1045	46.1073
+likely	вероятный	A2	CEFR-J	likely	adjective	26.45	91.7557	46.0417
+reach	дотянуться до	A2	CEFR-J	reach	verb	18.71	109.7369	46.0181
+effort	усилие	A2	CEFR-J	effort	noun	40.96	57.5619	45.9406
+population	население	A2	CEFR-J	population	noun	35.8	67.6803	45.3641
+wide	широкий	A2	CEFR-J	wide		37.09	64.6535	45.3590
+material	материал	A2	CEFR-J	material	noun	30.96	78.1060	45.1038
+sudden	внезапный	A2	CEFR-J	sudden	adjective	49.67	34.1243	45.0063
+solution	решение задачи	A2	CEFR-J	solution	noun	34.19	69.7272	44.8512
+negative	отрицательный	A2	CEFR-J	negative	adjective	23.87	92.0109	44.3123
+possibly	возможно	A2	CEFR-J	possibly	adverb	42.58	48.2727	44.2878
+shall	давайте, в предложении	A2	CEFR-J	shall	modal auxiliary	20	100.0998	44.0299
+closer	ближе	A2	Yukai			37.42	57.7474	43.5182
+square	квадрат	A2	CEFR-J	square		29.03	77.2652	43.5006
+roll	булочка	A2	CEFR-J	roll	noun	35.16	62.7631	43.4409
+cross	переходить	A2	CEFR-J	cross		34.84	62.9777	43.2813
+coast	побережье	A2	CEFR-J	coast	noun	48.06	32.0310	43.2513
+purpose	цель	A2	CEFR-J	purpose	noun	29.35	75.2358	43.1157
+doubt	сомнение	A2	CEFR-J	doubt	noun	44.19	38.7457	42.5567
+necessary	необходимый	A2	CEFR-J	necessary	adjective	36.77	53.9146	41.9134
+performance	выступление	A2	CEFR-J	performance	noun	19.35	93.4025	41.5658
+mark	след	A2	CEFR-J	mark		18.39	95.4842	41.5183
+source	источник	A2	CEFR-J	source	noun	21.93	84.3800	40.6650
+challenge	сложная задача	A2	CEFR-J	challenge	noun	17.74	94.0288	40.6266
+recent	недавний	A2	CEFR-J	recent	adjective	33.87	56.3906	40.6262
+explain	объяснить	A2	CEFR-J	explain	verb	21.93	81.2662	39.7309
+contact	связаться	A2	CEFR-J	contact		20	85.4469	39.6341
+fear	страх	A2	CEFR-J	fear	noun	23.87	76.4013	39.6294
+hardly	едва	A2	CEFR-J	hardly	adverb	50.96	13.0177	39.5773
+apply	подать заявку	A2	CEFR-J	apply	verb	17.74	89.9814	39.4124
+held	держал	A2	CEFR-J	hold	verb	31.93	55.0221	38.8576
+audience	зрители	A2	CEFR-J	audience	noun	8.71	108.5888	38.6736
+image	изображение	A2	CEFR-J	image	noun	9.35	106.5478	38.5093
+fresh	свежий	A2	CEFR-J	fresh	adjective	32.25	53.0622	38.4937
+truly	искренне	A2	CEFR-J	truly	adverb	25.8	67.4368	38.2910
+scale	весы	A2	CEFR-J	scale	noun	22.9	74.1340	38.2702
+developed	разработали	A2	CEFR-J	develop	verb	28.38	61.1918	38.2235
+count	считать	A2	CEFR-J	count	verb	30.32	56.6457	38.2177
+junior	младший	A2	CEFR-J	junior	adjective	47.74	15.9807	38.2122
+evidence	доказательство, улики	A2	CEFR-J	evidence	noun	23.55	72.0002	38.0851
+attitude	отношение	A2	CEFR-J	attitude	noun	45.48	20.4630	37.9749
+apart	друг от друга	A2	CEFR-J	apart	adverb	30.32	55.6600	37.9220
+effects	эффекты	A2	CEFR-J	effect	noun	27.74	60.2350	37.4885
+international	международный	A2	CEFR-J	international	adjective	20	77.7349	37.3205
+schedule	расписание	A2	CEFR-J	schedule	noun	38.06	35.2724	37.2237
+realized	понял	A2	CEFR-J	realize	verb	28.71	56.6051	37.0785
+expected	ожидал	A2	CEFR-J	expect	verb	30.96	51.2241	37.0392
+traffic	дорожное движение	A2	CEFR-J	traffic	noun	34.84	42.1320	37.0276
+favor	услуга (США)	A2	CEFR-J	favor	noun	41.61	26.1629	36.9759
+powerful	мощный	A2	CEFR-J	powerful	adjective	16.13	85.4122	36.9146
+influence	влияние	A2	CEFR-J	influence	noun	35.16	40.1779	36.6654
+software	программное обеспечение	A2	CEFR-J	software	noun	23.55	67.1758	36.6377
+fell	упало	A2	CEFR-J	fall	verb	33.54	43.6396	36.5699
+standing	стоит	A2	CEFR-J	stand	verb	24.84	63.7315	36.5075
+mixed	смешала	A2	CEFR-J	mix	verb	39.35	29.8450	36.4985
+among	среди	A2	CEFR-J	among	preposition	16.77	80.9415	36.0214
+therefore	поэтому	A2	CEFR-J	therefore	adverb	16.45	81.4460	35.9488
+repair	починить	A2	CEFR-J	repair		42.58	19.5816	35.6805
+chain	цепь	A2	CEFR-J	chain	noun	19.68	73.0091	35.6787
+gold	золото	A2	CEFR-J	gold	noun	18.39	75.8562	35.6299
+structure	строение, структура	A2	CEFR-J	structure	noun	19.35	72.9511	35.4303
+pulled	потянул	A2	CEFR-J	pull	verb	34.51	36.4495	35.0918
+holding	держит	A2	CEFR-J	hold	verb	24.84	58.5592	34.9558
+alive	жив	A2	CEFR-J	alive	adjective	28.71	49.3628	34.9058
+storm	буря	A2	CEFR-J	storm	noun	35.8	32.8080	34.9024
+attack	приступ	A2	CEFR-J	attack		14.19	82.8898	34.7999
+include	включать в себя	A2	CEFR-J	include	verb	11.93	87.8939	34.7192
+manager	менеджер	A2	CEFR-J	manager	noun	26.13	54.7206	34.7072
+rates	тарифы	A2	CEFR-J	rate	noun	30.96	43.4251	34.6995
+unit	единица измерения	A2	CEFR-J	unit	noun	21.61	64.7578	34.5544
+significant	значительный	A2	CEFR-J	significant	adjective	19.68	68.9850	34.4715
+herself	сама	A2	CEFR-J	herself	pronoun	33.87	35.5449	34.3725
+concern	беспокойство	A2	CEFR-J	concern	noun	35.48	30.5524	34.0017
+useful	полезный	A2	CEFR-J	useful	adjective	19.68	66.5844	33.7513
+improve	улучшить	A2	CEFR-J	improve	verb	19.68	66.4220	33.7026
+salt	соль	A2	CEFR-J	salt	noun	31.93	37.5338	33.6111
+steps	ступеньки	A2	CEFR-J	step	noun	16.77	72.7018	33.5495
+metal	металл	A2	CEFR-J	metal	noun	26.77	49.2584	33.5165
+success	успех	A2	CEFR-J	success	noun	10.64	86.8502	33.5031
+develop	развивать	A2	CEFR-J	develop	verb	17.74	69.9823	33.4127
+encourage	подбадривать	A2	CEFR-J	encourage	verb	25.48	51.8851	33.4015
+dangerous	опасный	A2	CEFR-J	dangerous	adjective	30	41.1115	33.3334
+automatic	автоматический	A2	CEFR-J	automatic	adjective	40.64	15.5980	33.1274
+nation	нация	A2	CEFR-J	nation	noun	23.87	54.6974	33.1182
+adult	взрослый	A2	CEFR-J	adult		31.61	35.5275	32.7853
+female	женского пола	A2	CEFR-J	female	adjective	26.77	45.9011	32.5093
+daily	ежедневный	A2	CEFR-J	daily		19.68	62.4152	32.5006
+text	текстовое сообщение	A2	CEFR-J	text		2.9	101.5320	32.4896
+clearly	ясно, чётко	A2	CEFR-J	clearly	adverb	16.13	70.2084	32.3535
+senior	старший	A2	CEFR-J	senior		31.61	33.9851	32.3225
+nearly	почти	A2	CEFR-J	nearly	adverb	27.42	43.2685	32.1746
+roof	крыша	A2	CEFR-J	roof	noun	34.19	27.2762	32.1159
+unusual	необычный	A2	CEFR-J	unusual	adjective	37.74	18.5842	31.9933
+lay	лежала	A2	CEFR-J	lie	verb	29.35	37.8875	31.9113
+mistake	ошибка	A2	CEFR-J	mistake	noun	29.35	37.2729	31.7269
+electric	электрический	A2	CEFR-J	electric	adjective	28.06	38.8733	31.3040
+accept	принять	A2	CEFR-J	accept	verb	25.16	45.2922	31.1997
+receive	получать	A2	CEFR-J	receive	verb	14.51	69.7272	31.0752
+freedom	свобода	A2	CEFR-J	freedom	noun	25.16	44.8109	31.0553
+modern	современный	A2	CEFR-J	modern	adjective	17.74	62.0963	31.0469
+details	подробности	A2	CEFR-J	detail	noun	13.22	72.5742	31.0263
+patient	пациент	A2	CEFR-J	patient	noun	12.58	73.3049	30.7975
+direct	прямой, без пересадок	A2	CEFR-J	direct	adjective	18.71	58.9825	30.7918
+scene	сцена	A2	CEFR-J	scene	noun	15.16	67.0251	30.7195
+advice	совет	A2	CEFR-J	advice	noun	18.71	58.5302	30.6561
+meaning	значение	A2	CEFR-J	meaning	noun	11.29	75.5199	30.5590
+pro	профессионал	A2	CEFR-J	pro	noun	27.09	38.2412	30.4354
+prepared	приготовил	A2	CEFR-J	prepare	verb	23.55	46.1040	30.3162
+creating	создаёт	A2	CEFR-J	create	verb	4.52	90.4453	30.2976
+path	тропинка	A2	CEFR-J	path	noun	9.35	78.9700	30.2360
+admit	признать	A2	CEFR-J	admit	verb	34.84	19.0365	30.0990
+conditions	условия	A2	CEFR-J	condition	noun	16.13	62.1601	29.9390
+labor	труд	A2	CEFR-J	labor	noun	28.06	33.9387	29.8236
+fully	полностью	A2	CEFR-J	fully	adverb	11.93	71.2696	29.7319
+suit	костюм	A2	CEFR-J	suit		30.96	26.5398	29.6339
+customer	покупатель	A2	CEFR-J	customer	noun	15.48	60.5249	28.9935
+slowly	медленно	A2	CEFR-J	slowly	adverb	21.93	45.4140	28.9752
+frame	рамка	A2	CEFR-J	frame	noun	18.71	52.8767	28.9600
+journey	путешествие	A2	CEFR-J	journey	noun	2.9	89.5639	28.8992
+discussion	обсуждение	A2	CEFR-J	discussion	noun	14.84	61.4295	28.8168
+recording	записывают	A2	CEFR-J	record	verb	22.9	42.2074	28.6922
+traditional	традиционный	A2	CEFR-J	traditional	adjective	15.48	59.2550	28.6125
+description	описание	A2	CEFR-J	description	noun	3.55	86.9894	28.5818
+additional	дополнительный	A2	CEFR-J	additional	adjective	9.68	72.4293	28.5048
+enter	войти	A2	CEFR-J	enter	verb	8.06	75.7808	28.3762
+served	подал	A2	CEFR-J	serve	verb	27.74	29.7174	28.3332
+accident	авария	A2	CEFR-J	accident	noun	30.64	22.7418	28.2705
+produce	производить	A2	CEFR-J	produce	verb	17.42	53.5203	28.2501
+wise	мудрый	A2	CEFR-J	wise	adjective	26.77	31.6425	28.2318
+native	родной	A2	CEFR-J	native	adjective	22.58	41.1695	28.1568
+addition	сложение	A2	CEFR-J	addition	noun	13.87	61.3889	28.1257
+inch	дюйм	A2	CEFR-J	inch	noun	18.39	50.1920	27.9306
+managed	удалось	A2	CEFR-J	manage	verb	22.58	40.3751	27.9185
+received	получил	A2	CEFR-J	receive	verb	13.22	62.2007	27.9142
+response	ответ, отклик	A2	CEFR-J	response	noun	8.06	74.0355	27.8526
+wet	мокрый	A2	CEFR-J	wet	adjective	27.42	28.5925	27.7717
+avoid	избежать	A2	CEFR-J	avoid	verb	16.45	54.1697	27.7659
+director	режиссёр	A2	CEFR-J	director	noun	11.29	65.6798	27.6069
+title	название	A2	CEFR-J	title	noun	10.64	66.7177	27.4633
+latest	последний по времени	A2	CEFR-J	latest	adjective	23.22	37.3424	27.4567
+chapter	глава книги	A2	CEFR-J	chapter	noun	5.81	77.4160	27.2918
+lack	нехватка	A2	CEFR-J	lack	noun	19.68	45.0023	27.2767
+pleased	доволен	A2	CEFR-J	pleased	adjective	30.96	18.6654	27.2716
+seriously	серьёзно	A2	CEFR-J	seriously	adverb	22.9	37.3193	27.2258
+opposite	напротив	A2	CEFR-J	opposite	preposition	21.29	41.0709	27.2243
+highway	шоссе	A2	CEFR-J	highway	noun	32.58	14.6587	27.2036
+target	мишень	A2	CEFR-J	target	noun	12.58	61.3135	27.2001
+appropriate	уместный, подходящий	A2	CEFR-J	appropriate	adjective	22.58	37.8179	27.1514
+statement	заявление	A2	CEFR-J	statement	noun	16.13	52.4302	27.0201
+production	производство	A2	CEFR-J	production	noun	7.42	72.7018	27.0045
+golden	золотистый	A2	CEFR-J	golden	adjective	22.9	35.2318	26.5995
+condition	состояние	A2	CEFR-J	condition	noun	16.77	49.1598	26.4869
+temperature	температура	A2	CEFR-J	temperature	noun	17.42	47.4667	26.4340
+license	водительские права	A2	CEFR-J	driver's license	noun	29.03	19.6976	26.2303
+compare	сравнить	A2	CEFR-J	compare	verb	21.93	34.3852	25.6666
+soft	мягкий	A2	CEFR-J	soft	adjective	15.16	49.7281	25.5304
+caused	вызвал	A2	CEFR-J	cause	verb	20.32	37.6440	25.5172
+raising	поднимает	A2	CEFR-J	raise	verb	28.06	19.4656	25.4817
+emergency	чрезвычайная ситуация	A2	CEFR-J	emergency	noun	21.29	34.5998	25.2829
+load	груз	A2	CEFR-J	load	noun	17.42	43.3033	25.1850
+considering	подумываю	A2	CEFR-J	consider	verb	22.58	30.7843	25.0413
+impossible	невозможно	A2	CEFR-J	impossible	adjective	20.64	35.1854	25.0036
+century	век	A2	CEFR-J	century	noun	9.68	60.1422	24.8187
+argument	ссора	A2	CEFR-J	argument	noun	21.93	31.1554	24.6976
+method	метод, способ	A2	CEFR-J	method	noun	8.71	61.8528	24.6528
+competition	соревнование	A2	CEFR-J	competition	noun	18.71	38.2296	24.5659
+agency	агентство	A2	CEFR-J	agency	noun	17.74	40.2881	24.5044
+print	распечатать	A2	CEFR-J	print	verb	18.06	39.4125	24.4658
+behavior	поведение (США)	A2	CEFR-J	behavior	noun	14.19	47.7102	24.2461
+falling	падают	A2	CEFR-J	fall	verb	20.32	32.4891	23.9707
+fee	плата	A2	CEFR-J	fee	noun	25.8	19.4192	23.8858
+revealed	открыл	A2	CEFR-J	reveal	verb		23.5420	23.5420
+providing	предоставляет	A2	CEFR-J	provide	verb	12.9	48.3712	23.5414
+driven	водил	A2	CEFR-J	drive	verb	20.97	29.4739	23.5212
+woods	лес	A2	CEFR-J	wood	noun	25.48	18.5031	23.3869
+detail	деталь	A2	CEFR-J	detail	noun	10.64	52.9173	23.3232
+roads	дороги	A2	CEFR-J	road	noun	25.16	19.0365	23.3230
+secret	секрет	A2	CEFR-J	secret	noun	9.68	54.7960	23.2148
+followed	следовал за	A2	CEFR-J	follow	verb	14.84	42.7525	23.2137
+organized	организовали	A2	CEFR-J	organize	verb	23.22	22.7766	23.0870
+exist	существовать	A2	CEFR-J	exist	verb	12.58	47.5188	23.0617
+educational	познавательный	A2	CEFR-J	educational	adjective	22.26	24.7771	23.0151
+strength	сила	A2	CEFR-J	strength	noun	7.1	59.8465	22.9239
+architecture	архитектура	A2	CEFR-J	architecture	noun		22.7766	22.7766
+feature	особенность	A2	CEFR-J	feature	noun	6.13	61.5107	22.7442
+fault	вина	A2	CEFR-J	fault	noun	22.26	23.8551	22.7385
+diet	рацион	A2	CEFR-J	diet	noun	18.06	33.5908	22.7192
+trained	обучила	A2	CEFR-J	train	verb	20	29.0274	22.7082
+perfectly	идеально	A2	CEFR-J	perfectly	adverb	15.16	40.2301	22.6810
+task	задача	A2	CEFR-J	task	noun	11.29	48.9685	22.5935
+silver	серебро	A2	CEFR-J	silver		17.1	35.0636	22.4891
+mobile	мобильный	A2	CEFR-J	mobile	adjective	14.19	41.4188	22.3586
+falls	падает	A2	CEFR-J	fall	verb	19.35	29.2883	22.3315
+stands	стоит	A2	CEFR-J	stand	verb	16.45	35.4637	22.1541
+prevent	предотвращать	A2	CEFR-J	prevent	verb	14.51	39.9054	22.1286
+included	включённый в стоимость	A2	CEFR-J	include	verb	9.68	51.0849	22.1015
+honor	честь	A2	CEFR-J	honor	noun	10	50.3079	22.0924
+discovered	обнаружили	A2	CEFR-J	discover	verb	15.48	37.3598	22.0440
+provided	предоставленный	A2	CEFR-J	provide	verb	9.35	51.1777	21.8983
+increased	увеличился	A2	CEFR-J	increase	verb	14.19	39.5923	21.8107
+drawing	рисунок	A2	CEFR-J	drawing	noun	15.8	34.8723	21.5217
+ring	кольцо	A2	CEFR-J	ring	noun	9.68	49.0265	21.4839
+valley	долина	A2	CEFR-J	valley	noun	17.42	30.8945	21.4623
+context	контекст	A2	CEFR-J	context	noun	3.87	62.2703	21.3901
+reached	достигли, добрались	A2	CEFR-J	reach	verb	14.19	37.5976	21.2123
+prepare	приготовить	A2	CEFR-J	prepare	verb	13.22	39.7082	21.1665
+proper	подходящий, правильный	A2	CEFR-J	proper	adjective	13.87	37.2845	20.8943
+nervous	нервничает	A2	CEFR-J	nervous	adjective	16.77	30.4480	20.8734
+established	основан	A2	CEFR-J	establish	verb	15.48	33.4111	20.8593
+communication	общение	A2	CEFR-J	communication	noun	7.1	52.7607	20.7982
+applied	подал заявку	A2	CEFR-J	apply	verb	14.19	36.1943	20.7913
+claim	утверждать	A2	CEFR-J	claim	verb	14.19	36.1711	20.7843
+wine	вино	A2	CEFR-J	wine	noun	14.84	33.8343	20.5383
+bay	залив	A2	CEFR-J	bay	noun	17.42	27.7807	20.5282
+indeed	действительно	A2	CEFR-J	indeed	adverb	10	45.0777	20.5233
+personality	характер	A2	CEFR-J	personality	noun	18.06	25.6063	20.3239
+offered	предложил	A2	CEFR-J	offer	verb	16.13	29.7116	20.2045
+empty	пустой	A2	CEFR-J	empty	adjective	12.9	36.8960	20.0988
+advanced	продвинутый	A2	CEFR-J	advanced	adjective	10	42.9032	19.8710
+root	корень	A2	CEFR-J	root	noun	10	42.4741	19.7422
+queen	королева	A2	CEFR-J	queen	noun	4.52	55.0221	19.6706
+passing	передаёт	A2	CEFR-J	pass	verb	16.13	27.6763	19.5939
+beauty	красота	A2	CEFR-J	beauty	noun	9.03	44.1441	19.5642
+continued	продолжил	A2	CEFR-J	continue	verb	11.29	38.6703	19.5041
+belong	принадлежать	A2	CEFR-J	belong	verb	20	18.3233	19.4970
+award	награда	A2	CEFR-J	award	noun	10.64	40.1083	19.4805
+flight	рейс	A2	CEFR-J	flight	noun	10.32	40.7172	19.4392
+strongly	настоятельно	A2	CEFR-J	strongly	adverb	20	17.7493	19.3248
+lie	лечь	A2	CEFR-J	lie	verb	11.29	37.7367	19.2240
+developing	разрабатывают	A2	CEFR-J	develop	verb	8.71	43.6106	19.1802
+display	оформление витрины	A2	CEFR-J	display	noun	7.42	45.7793	18.9278
+accepted	приняла	A2	CEFR-J	accept	verb	16.77	23.9421	18.9216
+thrown	брошен	A2	CEFR-J	throw	verb	19.68	16.9433	18.8590
+forest	лес	A2	CEFR-J	forest	noun	10.32	38.0673	18.6442
+plate	тарелка	A2	CEFR-J	plate	noun	12.58	32.7152	18.6206
+association	объединение, ассоциация	A2	CEFR-J	association	noun	13.87	29.4739	18.5512
+perform	выступать	A2	CEFR-J	perform	verb	10.97	35.6551	18.3755
+stood	стояли	A2	CEFR-J	stand	verb	13.55	29.3695	18.2958
+youth	юность	A2	CEFR-J	youth	noun	10.97	35.1042	18.2103
+strategy	стратегия	A2	CEFR-J	strategy	noun	1.94	56.1644	18.2073
+inner	внутренний	A2	CEFR-J	inner	adjective	12.58	31.2366	18.1770
+depend	зависеть	A2	CEFR-J	depend	verb	19.35	15.2037	18.1061
+furniture	мебель	A2	CEFR-J	furniture	noun	20.32	12.7335	18.0441
+guard	охранник	A2	CEFR-J	guard	noun	12.9	30.0247	18.0374
+achieve	достичь	A2	CEFR-J	achieve	verb	4.84	48.7887	18.0246
+joy	радость	A2	CEFR-J	joy	noun	7.42	42.4799	17.9380
+wave	волна	A2	CEFR-J	wave	noun	10.32	35.5971	17.9031
+published	опубликован	A2	CEFR-J	publish	verb	8.06	40.5548	17.8084
+grace	грация	A2	CEFR-J	grace	noun	6.77	43.0018	17.6395
+understood	понял	A2	CEFR-J	understand	verb	11.29	31.3816	17.3175
+fashion	мода	A2	CEFR-J	fashion	noun	10.64	32.7384	17.2695
+zone	зона	A2	CEFR-J	zone	noun	6.45	42.4683	17.2555
+committee	комитет	A2	CEFR-J	committee	noun	6.77	41.6797	17.2429
+village	деревня	A2	CEFR-J	village	noun	7.42	39.9576	17.1813
+promise	обещание	A2	CEFR-J	promise	noun	6.77	41.4536	17.1751
+pilot	пилот	A2	CEFR-J	pilot	noun	14.19	23.8435	17.0861
+appear	появляться	A2	CEFR-J	appear	verb	6.77	41.0361	17.0498
+author	автор	A2	CEFR-J	author	noun	9.68	34.1765	17.0289
+expert	специалист	A2	CEFR-J	expert	noun	11.61	29.2941	16.9152
+suggest	предложить	A2	CEFR-J	suggest	verb	9.35	34.5418	16.9075
+centre	центр	A2	CEFR-J	centre	noun		16.8621	16.8621
+agent	агент	A2	CEFR-J	agent	noun	10	32.8138	16.8441
+failed	провалил	A2	CEFR-J	fail	verb	11.61	28.5983	16.7065
+silence	тишина	A2	CEFR-J	silence	noun	16.13	17.8130	16.6349
+shock	потрясение	A2	CEFR-J	shock	noun	15.16	19.9585	16.5995
+causing	вызывает	A2	CEFR-J	cause	verb	12.9	25.0380	16.5414
+offering	предлагает	A2	CEFR-J	offer	verb	8.06	35.9566	16.4290
+smooth	гладкий	A2	CEFR-J	smooth	adjective	8.71	34.2750	16.3795
+secretary	секретарь	A2	CEFR-J	secretary	noun	14.51	20.3354	16.2576
+operating	управляет, работает с	A2	CEFR-J	operate	verb	9.35	32.1296	16.1839
+request	просьба	A2	CEFR-J	request	noun	5.16	41.7261	16.1298
+ending	концовка	A2	CEFR-J	ending	noun	10.32	29.5666	16.0940
+increasing	растут	A2	CEFR-J	increase	verb	9.35	31.6193	16.0308
+error	ошибка	A2	CEFR-J	error	noun	9.03	32.3499	16.0260
+chemical	химический	A2	CEFR-J	chemical	adjective	13.55	21.7038	15.9962
+whom	кого, кому	A2	CEFR-J	whom	pronoun	7.42	35.8058	15.9358
+scientific	научный	A2	CEFR-J	scientific	adjective	10.32	28.3026	15.7148
+dust	пыль	A2	CEFR-J	dust	noun	13.22	21.4429	15.6869
+danger	опасность	A2	CEFR-J	danger	noun	12.26	23.6579	15.6794
+sample	образец	A2	CEFR-J	sample	noun	6.77	36.3509	15.6443
+commitment	обязательство	A2	CEFR-J	commitment	noun	10.32	27.8909	15.5913
+tradition	традиция	A2	CEFR-J	tradition	noun	12.9	21.7270	15.5481
+importance	важность	A2	CEFR-J	importance	noun	7.42	34.4548	15.5304
+musical	музыкальный	A2	CEFR-J	musical	adjective	14.19	18.5958	15.5118
+intelligence	интеллект	A2	CEFR-J	intelligence	noun	6.45	36.6292	15.5038
+fail	провалить	A2	CEFR-J	fail	verb	10.32	27.5893	15.5008
+kingdom	королевство	A2	CEFR-J	kingdom	noun	3.23	44.0165	15.4660
+returned	вернулись	A2	CEFR-J	return	verb	11.29	24.6901	15.3100
+ancient	древний	A2	CEFR-J	ancient	adjective	4.52	40.1199	15.2000
+advertising	реклама	A2	CEFR-J	advertising	noun	15.16	15.1283	15.1505
+operate	управлять	A2	CEFR-J	operate	verb	11.61	23.1767	15.0800
+host	хозяин	A2	CEFR-J	host	noun	2.9	43.3845	15.0454
+strike	забастовка	A2	CEFR-J	strike	noun	10	26.6210	14.9863
+citizen	гражданин	A2	CEFR-J	citizen	noun	15.16	13.8874	14.7782
+produced	произвели	A2	CEFR-J	produce	verb	6.77	33.0979	14.6684
+tone	тон	A2	CEFR-J	tone	noun	9.68	26.2731	14.6579
+seed	семечко	A2	CEFR-J	seed	noun	9.68	26.0527	14.5918
+museum	музей	A2	CEFR-J	museum	noun	3.55	40.0098	14.4879
+serving	подаёт	A2	CEFR-J	serve	verb	8.71	27.7285	14.4156
+seek	искать	A2	CEFR-J	seek	verb	7.42	30.7031	14.4049
+roots	корни	A2	CEFR-J	root	noun	11.29	21.6169	14.3881
+official	официальный	A2	CEFR-J	official	adjective	5.48	35.1042	14.3673
+allowing	позволяя	A2	CEFR-J	allow	verb	7.1	31.2308	14.3392
+usual	обычный	A2	CEFR-J	usual	adjective	8.71	26.8819	14.1616
+attempt	попытка	A2	CEFR-J	attempt	noun	8.71	26.7544	14.1233
+divided	разделила	A2	CEFR-J	divide	verb	7.1	29.9319	13.9496
+acceptable	приемлемый	A2	CEFR-J	acceptable	adjective	15.48	10.3735	13.9481
+represent	представлять	A2	CEFR-J	represent	verb	5.16	33.8285	13.7606
+raw	сырой	A2	CEFR-J	raw	adjective	9.35	23.5884	13.6215
+recorded	записали	A2	CEFR-J	record	verb	7.74	27.2820	13.6026
+destroyed	разрушил	A2	CEFR-J	destroy	verb	8.71	24.3538	13.4031
+weak	слабый	A2	CEFR-J	weak	adjective	7.74	26.4354	13.3486
+chest	сундук	A2	CEFR-J	chest	noun	5.16	32.4543	13.3483
+column	колонна	A2	CEFR-J	column	noun	4.84	32.9936	13.2861
+debate	дебаты	A2	CEFR-J	debate	noun	9.03	22.7998	13.1609
+captain	капитан	A2	CEFR-J	captain	noun	4.19	34.0895	13.1598
+shell	ракушка	A2	CEFR-J	shell	noun	10.64	18.8510	13.1033
+universities	университеты	A2	CEFR-J	university	noun	10.64	18.8104	13.0911
+ill	больной	A2	CEFR-J	ill	adjective	12.26	14.2933	12.8700
+lying	лежит	A2	CEFR-J	lie	verb	8.39	22.9157	12.7477
+ordered	заказали	A2	CEFR-J	order	verb	9.03	21.0428	12.6338
+instrument	музыкальный инструмент	A2	CEFR-J	instrument	noun	10.64	17.2622	12.6267
+custom	обычай	A2	CEFR-J	custom	noun	4.52	31.5265	12.6220
+wealth	богатство	A2	CEFR-J	wealth	noun	4.84	30.6742	12.5902
+weekly	еженедельный	A2	CEFR-J	weekly		9.35	19.8309	12.4943
+suggested	предложила	A2	CEFR-J	suggest	verb	10.64	16.6997	12.4579
+explained	объяснил	A2	CEFR-J	explain	verb	6.77	25.1018	12.2695
+difficulty	трудность	A2	CEFR-J	difficulty	noun	9.35	19.0713	12.2664
+remain	оставаться	A2	CEFR-J	remain	verb	2.26	35.4579	12.2194
+continuing	продолжаем	A2	CEFR-J	continue	verb	5.81	27.0037	12.1681
+wisdom	мудрость	A2	CEFR-J	wisdom	noun	4.84	29.0506	12.1032
+covering	накрывает	A2	CEFR-J	cover	verb	8.06	21.1414	11.9844
+faced	столкнулись с	A2	CEFR-J	face	verb	8.39	20.3064	11.9649
+producing	производит	A2	CEFR-J	produce	verb	7.74	21.6981	11.9274
+novel	роман	A2	CEFR-J	novel	noun	7.74	21.4661	11.8578
+improved	улучшился	A2	CEFR-J	improve	verb	8.39	19.9353	11.8536
+gender	род	A2	CEFR-J	gender	noun	1.94	34.9709	11.8493
+partly	частично	A2	CEFR-J	partly	adverb	12.58	9.3008	11.5962
+entered	вошла	A2	CEFR-J	enter	verb	5.81	23.8783	11.2305
+appearance	внешний вид	A2	CEFR-J	appearance	noun	5.48	24.4639	11.1752
+manner	манера, способ	A2	CEFR-J	manner	noun	6.13	22.6258	11.0787
+printed	распечатал	A2	CEFR-J	print	verb	9.68	14.2933	11.0640
+gate	ворота	A2	CEFR-J	gate	noun	5.16	24.8293	11.0608
+marks	следы	A2	CEFR-J	mark	noun	7.42	19.3844	11.0093
+lowest	самый низкий	A2	CEFR-J	low	adjective	9.03	15.3371	10.9221
+represented	представляла	A2	CEFR-J	represent	verb	7.42	19.0075	10.8963
+branch	ветка	A2	CEFR-J	branch	noun	6.45	21.1414	10.8574
+shore	берег	A2	CEFR-J	shore	noun	10.97	10.2286	10.7476
+invited	пригласила	A2	CEFR-J	invite	verb	6.13	21.3443	10.6943
+expression	выражение лица	A2	CEFR-J	expression	noun	2.58	29.5203	10.6621
+communications	связь	A2	CEFR-J	communication	noun	8.71	15.1863	10.6529
+sought	искали	A2	CEFR-J	seek	verb		10.6171	10.6171
+remains	остаётся	A2	CEFR-J	remain	verb	1.94	30.8075	10.6003
+receiving	получает	A2	CEFR-J	receive	verb	4.84	23.9653	10.5776
+royal	королевский	A2	CEFR-J	royal	adjective	3.23	27.5546	10.5274
+reaching	тянется	A2	CEFR-J	reach	verb	4.19	25.1772	10.4861
+uniform	форма	A2	CEFR-J	uniform		10.32	10.8490	10.4787
+preparing	готовит	A2	CEFR-J	prepare	verb	6.45	19.7961	10.4538
+establish	основать	A2	CEFR-J	establish	verb	6.77	18.6306	10.3282
+pointed	указала	A2	CEFR-J	point	verb	6.77	18.5669	10.3091
+deeply	глубоко	A2	CEFR-J	deeply	adverb	4.19	24.3364	10.2339
+editor	редактор	A2	CEFR-J	editor	noun	6.13	19.7208	10.2072
+waves	волны	A2	CEFR-J	wave	noun	5.16	21.7560	10.1388
+independence	независимость	A2	CEFR-J	independence	noun	8.06	14.7746	10.0744
+cent	цент	A2	CEFR-J	cent	noun	11.29	7.1960	10.0618
+refer	обратиться	A2	CEFR-J	refer	verb	4.19	23.6811	10.0373
+seeds	семена	A2	CEFR-J	seed	noun	4.84	21.6807	9.8922
+banking	банковские услуги	A2	CEFR-J	banking	noun	9.03	11.8116	9.8645
+castle	замок	A2	CEFR-J	castle	noun	4.52	22.1619	9.8126
+adjusted	поправила	A2	CEFR-J	adjust	verb	10.32	8.4368	9.7551
+ray	луч	A2	CEFR-J	ray	noun	4.52	21.9648	9.7534
+lies	лежит	A2	CEFR-J	lie	verb	4.19	22.6548	9.7294
+entering	входит	A2	CEFR-J	enter	verb	5.81	18.0450	9.4805
+permission	разрешение	A2	CEFR-J	permission	noun	6.77	15.7546	9.4654
+marked	отметила	A2	CEFR-J	mark	verb	6.77	15.2965	9.3279
+unknown	неизвестный	A2	CEFR-J	unknown	adjective	1.61	27.2240	9.2942
+reflect	отражать	A2	CEFR-J	reflect	verb	2.26	25.2989	9.1717
+abroad	за границей	A2	CEFR-J	abroad	adverb	6.13	15.4183	8.9165
+preferred	предпочитала	A2	CEFR-J	prefer	verb	7.74	11.2607	8.7962
+performed	исполнили	A2	CEFR-J	perform	verb	4.84	17.7667	8.7180
+admitted	признал	A2	CEFR-J	admit	verb	8.39	9.3588	8.6806
+reply	ответ	A2	CEFR-J	reply	noun		8.6456	8.6456
+calendar	календарь	A2	CEFR-J	calendar	noun	3.23	21.1646	8.6104
+elsewhere	в другом месте	A2	CEFR-J	elsewhere	adverb	6.77	12.6118	8.5225
+seeking	ищет	A2	CEFR-J	seek	verb	2.9	21.6169	8.5151
+flood	наводнение	A2	CEFR-J	flood	noun	6.13	13.9570	8.4781
+happiness	счастье	A2	CEFR-J	happiness	noun	1.61	24.3828	8.4418
+branches	ветки	A2	CEFR-J	branch	noun	6.13	13.5859	8.3668
+tears	слёзы	A2	CEFR-J	tear	noun	4.52	17.2738	8.3461
+gradually	постепенно	A2	CEFR-J	gradually	adverb	7.1	11.1042	8.3012
+appointment	запись на приём	A2	CEFR-J	appointment	noun	5.81	14.0034	8.2680
+wished	пожелала	A2	CEFR-J	wish	verb	9.68	4.9403	8.2581
+improving	улучшается	A2	CEFR-J	improve	verb	3.87	18.4741	8.2512
+successfully	успешно	A2	CEFR-J	successfully	adverb	2.58	20.8399	8.0580
+consequence	последствие	A2	CEFR-J	consequence	noun		7.9614	7.9614
+heating	отопление	A2	CEFR-J	heating	noun	6.45	10.6519	7.7106
+greatly	очень	A2	CEFR-J	greatly	adverb	4.52	14.4557	7.5007
+liberty	свобода	A2	CEFR-J	liberty	noun	5.81	11.0346	7.3774
+contrast	контраст	A2	CEFR-J	contrast	noun	1.61	20.7935	7.3650
+summary	краткое содержание	A2	CEFR-J	summary	noun	2.26	18.7988	7.2216
+entrance	вход	A2	CEFR-J	entrance	noun	2.26	18.5263	7.1399
+passage	отрывок	A2	CEFR-J	passage	noun	2.26	18.4567	7.1190
+passenger	пассажир	A2	CEFR-J	passenger	noun	6.13	9.2950	7.0795
+claimed	утверждал	A2	CEFR-J	claim	verb	3.87	14.2991	6.9987
+artificial	искусственный	A2	CEFR-J	artificial	adjective	2.58	17.0592	6.9238
+explanation	объяснение	A2	CEFR-J	explanation	noun	2.26	17.5985	6.8615
+lips	губы	A2	CEFR-J	lip	noun	2.9	15.2095	6.5929
+labour	труд	A2	CEFR-J	labour	noun		6.4306	6.4306
+delay	задержка	A2	CEFR-J	delay	noun	2.58	15.3661	6.4158
+belonging	принадлежащий	A2	CEFR-J	belong	verb		6.3610	6.3610
+existed	существовали	A2	CEFR-J	exist	verb	3.23	13.0293	6.1698
+achieved	достигли	A2	CEFR-J	achieve	verb	1.94	15.9401	6.1400
+succeeded	добилась успеха	A2	CEFR-J	succeed	verb		5.9493	5.9493
+difficulties	трудности	A2	CEFR-J	difficulty	noun	3.23	12.2929	5.9489
+qualities	качества	A2	CEFR-J	quality	noun	4.19	10.0024	5.9337
+representing	представляет	A2	CEFR-J	represent	verb	2.58	13.5743	5.8783
+remained	остался	A2	CEFR-J	remain	verb	2.26	14.3049	5.8735
+indicated	указала	A2	CEFR-J	indicate	verb	3.55	10.4605	5.6232
+indicate	указывать	A2	CEFR-J	indicate	verb	1.94	13.9976	5.5573
+centuries	века	A2	CEFR-J	century	noun	2.26	13.0873	5.5082
+reflected	отражались	A2	CEFR-J	reflect	verb	3.55	9.9850	5.4805
+widely	широко	A2	CEFR-J	widely	adverb	2.26	12.6698	5.3829
+complaint	жалоба	A2	CEFR-J	complaint	noun	4.84	6.5233	5.3450
+chairman	председатель	A2	CEFR-J	chairman	noun	2.26	12.3972	5.3012
+societies	общества	A2	CEFR-J	society	noun	3.55	8.5934	5.0630
+behaviour	поведение	A2	CEFR-J	behaviour	noun		5.0331	5.0331
+occupation	род занятий	A2	CEFR-J	occupation	noun	4.52	6.0189	4.9697
+latter	последний из двух	A2	CEFR-J	latter	pronoun	2.9	9.1327	4.7698
+suitable	подходящий	A2	CEFR-J	suitable	adjective	1.61	11.0636	4.4461
+honour	честь	A2	CEFR-J	honour	noun		4.3431	4.3431
+aged	в возрасте	A2	CEFR-J	aged	adjective	1.94	9.3530	4.1639
+clerk	служащий	A2	CEFR-J	clerk	noun	2.58	7.1786	3.9596
+metals	металлы	A2	CEFR-J	metal	noun	2.26	6.6393	3.5738
+establishing	создают	A2	CEFR-J	establish	verb	1.61	7.7062	3.4389
+receipt	чек	A2	CEFR-J	receipt	noun	3.23	3.8908	3.4282
+receipts	чеки	A2	CEFR-J	receipt	noun	3.55	2.0527	3.1008
+favour	услуга	A2	CEFR-J	favour	noun		2.8935	2.8935
+consisting	состоящий	A2	CEFR-J	consist	verb		2.8877	2.8877
+used	раньше, бывало	B1	CEFR-J	used to	modal auxiliary	793.14	449.7040	690.1092
+able	способен	B1	CEFR-J	able	adjective	393.19	591.9996	452.8329
+whatever	всё, что	B1	CEFR-J	whatever	pronoun	496.08	290.6391	434.4477
+sometimes	иногда	B1	CEFR-J	sometimes	adverb	456.4	285.4668	405.1200
+least	наименьший, в выражении «как минимум»	B1	CEFR-J	least	adverb	375.12	234.8167	333.0290
+until	до, пока не	B1	CEFR-J	until	conjunction	301.9	256.3003	288.2201
+whether	ли	B1	CEFR-J	whether	conjunction	293.52	249.1449	280.2075
+second	второй	B1	CEFR-J	second	adverb	163.21	397.4420	233.4796
+public	общественный	B1	CEFR-J	public	adjective	208.37	198.5238	205.4161
+hope	надеяться	B1	CEFR-J	hope	verb	163.53	298.3221	203.9676
+supposed	должен	B1	Yukai			232.88	97.9717	192.4075
+absolutely	совершенно	B1	CEFR-J	absolutely	adverb	195.46	184.6654	192.2216
+tax	налог	B1	CEFR-J	tax	noun	242.23	69.6750	190.4635
+percent	процент	B1	CEFR-J	percent	noun	202.88	136.1724	182.8677
+control	управлять	B1	CEFR-J	control	verb	165.47	197.5613	175.0974
+involved	участвующий	B1	CEFR-J	involved	adjective	197.4	113.4480	172.2144
+amount	количество	B1	CEFR-J	amount	noun	168.05	150.3382	162.7364
+service	обслуживание	B1	CEFR-J	service		153.86	177.0403	160.8141
+instead	вместо	B1	CEFR-J	instead of	preposition	143.21	172.7204	152.0631
+worth	стоит	B1	CEFR-J	worth	adjective	167.4	102.4714	147.9214
+insurance	страховка	B1	CEFR-J	insurance	noun	189.34	50.2442	147.6112
+miles	мили	B1	CEFR-J	mile	noun	184.17	57.4169	146.1441
+support	поддерживать	B1	CEFR-J	support	verb	88.38	267.1609	142.0143
+process	процесс	B1	CEFR-J	process	noun	71.28	284.9623	135.3847
+rest	отдых	B1	CEFR-J	rest		120.31	154.6986	130.6266
+general	общий	B1	CEFR-J	general		115.15	152.7677	126.4353
+obviously	очевидно	B1	CEFR-J	obviously	adverb	83.86	201.9392	119.2837
+tend	обычно	B1	CEFR-J	tend	verb	147.4	53.2710	119.1613
+vote	голосовать	B1	CEFR-J	vote	verb	150.31	44.3703	118.5281
+unless	если не	B1	CEFR-J	unless	conjunction	137.41	64.1664	115.4369
+based	основанный	B1	CEFR-J	base	verb	61.93	237.1304	114.4901
+income	доход	B1	CEFR-J	income	noun	131.28	63.4996	110.9459
+nursing	сестринское дело	B1	Yukai			151.92	15.0935	110.8721
+main	главный	B1	CEFR-J	main	adjective	83.54	163.3616	107.4865
+completely	полностью	B1	CEFR-J	completely	adverb	84.18	146.3488	102.8306
+available	свободный, доступный	B1	CEFR-J	available	adjective	72.57	171.0447	102.1124
+huge	огромный	B1	CEFR-J	huge	adjective	79.02	153.4925	101.3618
+forth	вперёд	B1	CEFR-J	forth	adverb	117.41	62.4384	100.9185
+season	время года	B1	CEFR-J	season	noun	90.96	112.7522	97.4976
+per	за, в расчёте на	B1	CEFR-J	per	preposition	74.83	129.8868	91.3470
+punishment	наказание	B1	CEFR-J	punishment	noun	126.12	9.8169	91.2291
+ought	следует	B1	CEFR-J	ought to	modal auxiliary	121.6	15.2327	89.6898
+charge	заряжать	B1	CEFR-J	charge		97.09	66.0045	87.7644
+channel	канал	B1	CEFR-J	channel	noun	39.35	194.9751	86.0375
+spending	расходы	B1	Yukai			103.54	44.5790	85.8517
+decision	решение	B1	CEFR-J	decision	noun	81.93	91.7673	84.8812
+particularly	особенно	B1	CEFR-J	particularly	adverb	84.83	82.2578	84.0583
+term	учебный семестр	B1	CEFR-J	term	noun	64.51	125.4915	82.8045
+president	президент	B1	CEFR-J	president	noun	66.12	121.3108	82.6772
+concerned	обеспокоенный	B1	CEFR-J	concerned	adjective	99.67	42.0856	82.3947
+whenever	каждый раз, когда	B1	CEFR-J	whenever		90.31	58.9129	80.8909
+lord	лорд	B1	Yukai			35.48	185.4308	80.4652
+plastic	пластик	B1	CEFR-J	plastic	noun	98.38	36.9250	79.9435
+land	земля, суша	B1	CEFR-J	land	noun	58.06	129.8810	79.6063
+suppose	полагать	B1	CEFR-J	suppose	verb	97.73	35.4869	79.0571
+eventually	в конце концов	B1	CEFR-J	eventually	adverb	78.06	77.5784	77.9155
+feet	ступни	B1	CEFR-J	foot	noun	66.12	105.1155	77.8187
+industry	отрасль	B1	CEFR-J	industry	noun	62.57	112.2187	77.4646
+individual	отдельный, индивидуальный	B1	CEFR-J	individual	adjective	67.73	95.0377	75.9223
+noticed	заметила	B1	CEFR-J	notice	verb	85.48	50.3021	74.9266
+afford	позволить себе	B1	CEFR-J	afford	verb	97.09	23.1013	74.8934
+security	контроль безопасности	B1	CEFR-J	security	noun	64.83	98.0819	74.8056
+entire	весь, целый	B1	CEFR-J	entire	adjective	47.41	137.8192	74.5327
+access	доступ	B1	CEFR-J	access	noun	30.96	173.9381	73.8534
+mentioned	упомянул	B1	CEFR-J	mention	verb	42.25	146.3430	73.4779
+current	текущий	B1	CEFR-J	current	adjective	58.38	107.4407	73.0982
+judge	судья	B1	CEFR-J	judge	noun	83.22	45.1299	71.7930
+generally	обычно, как правило	B1	CEFR-J	generally	adverb	75.48	62.2297	71.5049
+property	собственность	B1	CEFR-J	property	noun	64.83	85.8007	71.1212
+services	услуги	B1	CEFR-J	service	noun	44.83	127.2137	69.5451
+county	округ, графство	B1	CEFR-J	county	noun	69.35	69.7040	69.4562
+positive	положительный	B1	CEFR-J	positive	adjective	57.09	97.9543	69.3493
+notice	замечать	B1	CEFR-J	notice	verb	50.96	111.5809	69.1463
+series	сериал	B1	CEFR-J	series	noun	33.22	151.8748	68.8164
+benefit	польза, преимущество	B1	CEFR-J	benefit	noun	70.32	62.6646	68.0234
+fight	драться	B1	CEFR-J	fight	verb	46.12	116.2313	67.1534
+aware	в курсе	B1	CEFR-J	aware	adjective	63.22	72.2727	65.9358
+serious	серьёзный	B1	CEFR-J	serious	adjective	68.7	57.9562	65.4769
+career	карьера	B1	CEFR-J	career	noun	49.67	101.9553	65.3556
+total	итоговая сумма	B1	CEFR-J	total		52.25	92.3762	64.2879
+department	отдел	B1	CEFR-J	department	noun	54.83	84.3800	63.6950
+record	пластинка	B1	CEFR-J	record	noun	52.9	87.0241	63.1372
+fit	подходить по размеру	B1	CEFR-J	fit	verb	49.35	94.1099	62.7780
+normally	нормально	B1	CEFR-J	normally	adverb	66.12	53.4565	62.3210
+foot	ступня	B1	CEFR-J	foot	noun	57.41	73.4904	62.2341
+economy	экономика	B1	CEFR-J	economy	noun	63.86	55.1207	61.2382
+guilty	виноватый	B1	CEFR-J	guilty	adjective	79.02	16.6185	60.2996
+basis	основа	B1	CEFR-J	basis	noun	61.93	53.9378	59.5323
+policy	политика, правила	B1	CEFR-J	policy	noun	48.7	82.7332	58.9100
+financial	финансовый	B1	CEFR-J	financial	adjective	49.03	81.2952	58.7096
+various	различные	B1	CEFR-J	various	adjective	45.16	83.9103	56.7851
+touch	трогать	B1	CEFR-J	touch	verb	40.32	90.7178	55.4393
+waste	отходы	B1	CEFR-J	waste		62.57	38.7167	55.4140
+rights	права	B1	Yukai			49.67	66.9729	54.8609
+respect	уважать	B1	CEFR-J	respect		51.61	60.4727	54.2688
+graduate	выпускник	B1	CEFR-J	graduate	noun	62.25	33.9387	53.7566
+act	играть роль	B1	CEFR-J	act	verb	35.16	96.5221	53.5686
+organization	организация	B1	CEFR-J	organization	noun	40	84.5482	53.3645
+press	нажимать	B1	CEFR-J	press		31.29	103.0976	52.8323
+including	включая	B1	CEFR-J	including	preposition	20.64	127.7761	52.7808
+management	руководство	B1	CEFR-J	management	noun	34.51	95.0667	52.6770
+planning	планируем	B1	CEFR-J	plan	verb	44.51	71.6871	52.6631
+sales	продажи	B1	Yukai			49.67	59.2840	52.5542
+relationship	отношения	B1	CEFR-J	relationship	noun	22.9	118.7362	51.6509
+hearing	слух	B1	CEFR-J	hearing	noun	40.32	76.0302	51.0330
+content	содержание	B1	CEFR-J	content	noun	8.71	148.4188	50.6227
+development	развитие	B1	CEFR-J	development	noun	19.68	122.7140	50.5902
+defense	защита	B1	CEFR-J	defense	noun	52.25	46.0924	50.4027
+union	союз, объединение	B1	CEFR-J	union	noun	55.16	37.6034	49.8930
+lead	вести	B1	CEFR-J	lead	verb	22.9	112.5086	49.7826
+link	звено	B1	CEFR-J	link		4.84	154.3971	49.7071
+central	центральный	B1	CEFR-J	central	adjective	44.83	60.6351	49.5715
+instance	пример	B1	CEFR-J	instance	noun	47.09	54.7206	49.3792
+round	круглый	B1	CEFR-J	round	adjective	30.96	91.6514	49.1674
+network	сеть	B1	CEFR-J	network	noun	31.93	88.5202	48.9070
+safety	безопасность	B1	CEFR-J	safety	noun	37.42	74.9342	48.6743
+option	вариант	B1	CEFR-J	option	noun	28.06	95.9887	48.4386
+active	активный	B1	CEFR-J	active	adjective	40.64	65.2971	48.0371
+pain	боль	B1	CEFR-J	pain	noun	29.03	90.6250	47.5085
+risk	риск	B1	CEFR-J	risk	noun	19.35	112.0795	47.1689
+otherwise	иначе	B1	CEFR-J	otherwise	adverb	41.93	59.0347	47.0614
+prison	тюрьма	B1	CEFR-J	prison	noun	53.54	31.9092	47.0508
+damage	ущерб	B1	CEFR-J	damage		30.96	84.5250	47.0295
+throughout	на протяжении всего	B1	CEFR-J	throughout	preposition	19.35	110.1022	46.5757
+engine	двигатель	B1	CEFR-J	engine	noun	41.29	57.5445	46.1663
+equipment	снаряжение	B1	CEFR-J	equipment	noun	44.51	49.4671	45.9971
+balance	равновесие	B1	CEFR-J	balance	noun	37.42	65.6566	45.8910
+legal	законный	B1	CEFR-J	legal	adjective	43.22	50.7370	45.4751
+majority	большинство	B1	CEFR-J	majority	noun	46.45	42.7177	45.3303
+civil	гражданский	B1	CEFR-J	civil	adjective	50.32	33.1791	45.1777
+complete	закончить	B1	CEFR-J	complete	verb	22.26	97.7108	44.8952
+responsibility	ответственность	B1	CEFR-J	responsibility	noun	47.41	38.8733	44.8490
+debt	долг	B1	CEFR-J	debt	noun	49.67	33.5502	44.8341
+immediately	немедленно	B1	CEFR-J	immediately	adverb	31.61	75.2532	44.7029
+none	никто, ни один	B1	CEFR-J	none	pronoun	38.71	58.4722	44.6387
+edge	край	B1	CEFR-J	edge	noun	32.25	73.1019	44.5056
+economic	экономический	B1	CEFR-J	economic	adjective	37.42	58.0374	43.6052
+required	обязательный, необходимый	B1	CEFR-J	require	verb	34.84	62.8733	43.2500
+variety	разнообразие	B1	CEFR-J	variety	noun	38.71	52.4708	42.8382
+engineering	инженерное дело	B1	CEFR-J	engineering	noun	42.9	41.6913	42.5374
+limited	ограниченный	B1	CEFR-J	limited	adjective	37.74	51.3111	41.8113
+directly	прямо, напрямую	B1	CEFR-J	directly	adverb	22.9	85.4701	41.6710
+equal	равный	B1	CEFR-J	equal	adjective	23.22	83.0464	41.1679
+fixed	починил	B1	CEFR-J	fix	verb	43.22	35.6087	40.9366
+currently	в настоящее время	B1	CEFR-J	currently	adverb	21.61	85.8586	40.8846
+flat	плоский	B1	CEFR-J	flat	adjective	36.77	50.1862	40.7948
+approach	подход, метод	B1	CEFR-J	approach	noun	17.1	93.6461	40.0638
+district	район	B1	CEFR-J	district	noun	35.8	48.3770	39.5731
+responsible	ответственный	B1	CEFR-J	responsible	adjective	38.71	40.4389	39.2287
+named	назвали	B1	CEFR-J	name	verb	29.03	62.9255	39.1987
+politics	политика	B1	CEFR-J	politics	noun	42.25	31.0453	38.8886
+limit	ограничение	B1	CEFR-J	limit		39.03	37.2265	38.4889
+typical	типичный	B1	CEFR-J	typical	adjective	41.93	30.3204	38.4471
+pounds	фунты стерлингов	B1	CEFR-J	pound	noun	39.67	35.5333	38.4290
+comment	комментарий	B1	CEFR-J	comment	noun	11.61	99.8041	38.0682
+fighting	борются	B1	CEFR-J	fight	verb	31.29	53.8508	38.0582
+potential	потенциал	B1	CEFR-J	potential	noun	17.42	85.2962	37.7829
+besides	кроме	B1	CEFR-J	besides	preposition	43.54	24.0986	37.7076
+occasionally	иногда	B1	CEFR-J	occasionally	adverb	49.03	11.1447	37.6644
+dealing	занимается	B1	CEFR-J	deal	verb	33.22	47.6754	37.5566
+taste	попробовать на вкус	B1	CEFR-J	taste		32.25	49.6817	37.4795
+require	требовать	B1	CEFR-J	require	verb	35.48	41.9813	37.4304
+protect	защищать	B1	CEFR-J	protect	verb	26.45	62.5892	37.2918
+via	через	B1	CEFR-J	via	preposition		37.2439	37.2439
+search	искать	B1	CEFR-J	search	verb	9.35	102.0481	37.1594
+constantly	постоянно	B1	CEFR-J	constantly	adverb	34.51	42.9090	37.0297
+spirit	дух, настрой	B1	CEFR-J	spirit	noun	5.81	109.6036	36.9481
+onto	на (направление)	B1	CEFR-J	onto	preposition	19.35	77.9553	36.9316
+unique	уникальный	B1	CEFR-J	unique	adjective	12.9	92.0805	36.6541
+distance	расстояние	B1	CEFR-J	distance	noun	26.77	59.0115	36.4425
+concept	понятие	B1	CEFR-J	concept	noun	24.84	63.1053	36.3196
+army	армия	B1	CEFR-J	army	noun	28.38	54.7148	36.2804
+disease	болезнь	B1	CEFR-J	disease	noun	23.87	63.8765	35.8719
+mental	умственный	B1	CEFR-J	mental	adjective	19.35	74.3544	35.8513
+extent	степень, мера	B1	CEFR-J	extent	noun	40	26.0469	35.8141
+owned	владела	B1	CEFR-J	own	verb	41.29	22.3881	35.6194
+rough	шероховатый	B1	CEFR-J	rough	adjective	40.64	23.6232	35.5349
+southern	южный	B1	CEFR-J	southern	adjective	36.45	33.0515	35.4305
+function	функция, назначение	B1	CEFR-J	function	noun	8.06	99.1778	35.3954
+typically	как правило	B1	CEFR-J	typically	adverb	24.19	61.4701	35.3740
+race	забег	B1	CEFR-J	race		19.68	71.8668	35.3360
+effective	эффективный	B1	CEFR-J	effective	adjective	24.84	58.7216	35.0045
+skin	кожа	B1	CEFR-J	skin	noun	12.9	86.0036	34.8311
+values	ценности	B1	Yukai			20.32	68.3239	34.7212
+according	согласно	B1	CEFR-J	according to	preposition	13.22	84.6526	34.6498
+treat	лакомство	B1	CEFR-J	treat	noun	30	45.0951	34.5285
+application	заявление, заявка	B1	CEFR-J	application	noun	10.97	89.4827	34.5238
+reasonable	разумный	B1	CEFR-J	reasonable	adjective	40.96	19.3728	34.4839
+feed	кормить	B1	CEFR-J	feed	verb	30.64	43.1062	34.3799
+reality	реальность	B1	CEFR-J	reality	noun	15.48	77.8567	34.1930
+movement	движение	B1	CEFR-J	movement	noun	15.16	77.7465	33.9360
+justice	справедливость	B1	CEFR-J	justice	noun	23.87	56.9356	33.7897
+previous	предыдущий	B1	CEFR-J	previous	adjective	13.87	78.8308	33.3583
+location	местоположение	B1	CEFR-J	location	noun	19.35	65.7842	33.2803
+male	мужского пола	B1	CEFR-J	male	adjective	27.42	46.9448	33.2774
+complex	сложный	B1	CEFR-J	complex	adjective	21.93	59.6435	33.2441
+election	выборы	B1	CEFR-J	election	noun	34.84	27.4560	32.6248
+cancer	рак	B1	CEFR-J	cancer	noun	24.19	51.9083	32.5055
+aspect	аспект	B1	CEFR-J	aspect	noun	28.38	41.1231	32.2029
+threat	угроза	B1	CEFR-J	threat	noun	31.93	31.7701	31.8820
+pattern	узор	B1	CEFR-J	pattern	noun	21.93	55.0337	31.8611
+highly	очень	B1	CEFR-J	highly	adverb	20.97	57.2314	31.8484
+northern	северный	B1	CEFR-J	northern	adjective	33.54	26.9225	31.5548
+stress	стресс	B1	CEFR-J	stress	noun	23.55	50.1572	31.5322
+independent	независимый	B1	CEFR-J	independent	adjective	29.35	36.5944	31.5233
+atmosphere	атмосфера	B1	CEFR-J	atmosphere	noun	33.87	25.8788	31.4726
+mention	упоминать	B1	CEFR-J	mention	verb	20	58.1533	31.4460
+mile	миля	B1	CEFR-J	mile	noun	36.13	19.8889	31.2577
+assume	предполагать	B1	CEFR-J	assume	verb	29.03	35.8986	31.0906
+classical	классический	B1	CEFR-J	classical	adjective	38.71	12.5306	30.8562
+appeal	привлекательность	B1	CEFR-J	appeal	noun	37.74	14.0208	30.6242
+alcohol	спирт	B1	CEFR-J	alcohol	noun	32.25	26.5688	30.5456
+designed	спроектировала	B1	CEFR-J	design	verb	16.13	64.0040	30.4922
+fund	фонд	B1	CEFR-J	fund		29.03	33.3879	30.3374
+recognize	узнать	B1	CEFR-J	recognize	verb	20.32	53.2014	30.1844
+professor	профессор	B1	CEFR-J	professor	noun	21.29	50.7834	30.1380
+growth	рост	B1	CEFR-J	growth	noun	9.03	78.2568	29.7980
+aside	в сторону	B1	CEFR-J	aside	adverb	28.38	32.8254	29.7136
+voting	голосование	B1	Yukai			35.8	15.2849	29.6455
+vehicle	транспортное средство	B1	CEFR-J	vehicle	noun	21.93	46.7013	29.3614
+connection	соединение	B1	CEFR-J	connection	noun	12.26	69.0487	29.2966
+minimum	минимальный	B1	CEFR-J	minimum		28.06	31.0511	28.9573
+violence	насилие	B1	CEFR-J	violence	noun	24.51	39.3139	28.9512
+express	выражать	B1	CEFR-J	express	verb	28.71	28.9172	28.7722
+region	регион	B1	CEFR-J	region	noun	14.84	61.0178	28.6933
+foundation	фундамент	B1	CEFR-J	foundation	noun	17.74	54.2451	28.6915
+relatively	относительно	B1	CEFR-J	relatively	adverb	26.77	33.0168	28.6440
+release	выпустить	B1	CEFR-J	release	verb	11.93	67.3904	28.5681
+duty	обязанность	B1	CEFR-J	duty	noun	29.03	27.2878	28.5073
+led	вёл	B1	CEFR-J	lead	verb	8.71	74.2964	28.3859
+maintain	поддерживать	B1	CEFR-J	maintain	verb	24.19	37.9977	28.3323
+border	граница	B1	CEFR-J	border	noun	28.06	28.9230	28.3189
+global	мировой	B1	CEFR-J	global	adjective	7.1	77.6479	28.2644
+treatment	лечение	B1	CEFR-J	treatment	noun	12.9	63.7199	28.1460
+flow	течь	B1	CEFR-J	flow		11.61	66.7003	28.1371
+solid	твёрдый	B1	CEFR-J	solid	adjective	20.97	44.1673	27.9292
+remove	снять	B1	CEFR-J	remove	verb	9.03	70.7477	27.5453
+participate	участвовать	B1	CEFR-J	participate	verb	27.42	27.6647	27.4934
+loss	потеря	B1	CEFR-J	loss	noun	13.22	60.6235	27.4410
+critical	критически важный	B1	CEFR-J	critical	adjective	13.22	60.5771	27.4271
+primarily	в основном	B1	CEFR-J	primarily	adverb	29.03	23.6753	27.4236
+upper	верхний	B1	CEFR-J	upper	adjective	21.29	41.3144	27.2973
+monthly	ежемесячный	B1	CEFR-J	monthly		30.32	19.9875	27.2202
+fuel	топливо	B1	CEFR-J	fuel	noun	21.61	39.1052	26.8586
+suddenly	внезапно	B1	CEFR-J	suddenly	adverb	16.45	51.0327	26.8248
+connected	подключён	B1	CEFR-J	connect	verb	9.35	67.5701	26.8160
+protection	защита	B1	CEFR-J	protection	noun	20	42.1146	26.6344
+banks	берега	B1	Yukai			26.45	26.9863	26.6109
+obvious	очевидный	B1	CEFR-J	obvious	adjective	22.26	36.7278	26.6003
+theory	теория	B1	CEFR-J	theory	noun	16.45	50.2442	26.5882
+aid	помощь	B1	CEFR-J	aid		25.8	28.1866	26.5160
+exact	точный	B1	CEFR-J	exact	adjective	16.45	49.5541	26.3812
+affect	влиять на	B1	CEFR-J	affect	verb	20.32	39.8648	26.1834
+properly	правильно	B1	CEFR-J	properly	adverb	20.64	38.7225	26.0647
+ocean	океан	B1	CEFR-J	ocean	noun	20	39.9170	25.9751
+pound	фунт стерлингов	B1	CEFR-J	pound	noun	29.67	17.1694	25.9198
+measure	измерять	B1	CEFR-J	measure		13.22	55.0975	25.7833
+reduce	сократить	B1	CEFR-J	reduce	verb	15.48	49.7339	25.7562
+crisis	кризис	B1	CEFR-J	crisis	noun	18.39	42.7177	25.6883
+prove	доказать	B1	CEFR-J	prove	verb	22.26	33.6546	25.6784
+fellow	парень	B1	CEFR-J	fellow	noun	24.51	28.1808	25.6112
+consumer	потребитель	B1	CEFR-J	consumer	noun	26.77	22.8404	25.5911
+facility	центр	B1	CEFR-J	facility	noun	23.22	30.5814	25.4284
+combination	сочетание	B1	CEFR-J	combination	noun	20	37.0525	25.1158
+battle	битва	B1	CEFR-J	battle	noun	8.39	64.0156	25.0777
+minor	незначительный	B1	CEFR-J	minor	adjective	25.48	24.0175	25.0412
+supply	запас	B1	CEFR-J	supply	noun	13.22	52.6215	25.0405
+length	длина	B1	CEFR-J	length	noun	15.8	46.0924	24.8877
+climate	климат	B1	CEFR-J	climate	noun	10.32	58.8376	24.8753
+slightly	слегка	B1	CEFR-J	slightly	adverb	10.64	57.9388	24.8296
+oxygen	кислород	B1	CEFR-J	oxygen	noun		24.7075	24.7075
+surface	поверхность	B1	CEFR-J	surface	noun	5.16	70.1968	24.6711
+mission	задача	B1	CEFR-J	mission	noun	6.45	66.8859	24.5808
+analysis	анализ	B1	CEFR-J	analysis	noun	11.29	55.5904	24.5801
+guide	экскурсовод	B1	CEFR-J	guide		10.32	57.7706	24.5552
+digital	цифровой	B1	CEFR-J	digital	adjective	2.9	75.0270	24.5381
+iron	утюг	B1	CEFR-J	iron		19.03	36.7684	24.3515
+progress	прогресс	B1	CEFR-J	progress	noun	12.26	51.9373	24.1632
+vision	зрение	B1	CEFR-J	vision	noun	7.74	62.1311	24.0573
+eastern	восточный	B1	CEFR-J	eastern	adjective	24.19	23.7333	24.0530
+divine	божественный	B1	CEFR-J	divine	adjective		24.0233	24.0233
+extreme	сильный	B1	CEFR-J	extreme	adjective	22.58	27.3226	24.0028
+enemy	враг	B1	CEFR-J	enemy	noun	13.22	48.7597	23.8819
+journal	личный дневник	B1	CEFR-J	journal	noun	23.87	23.3042	23.7003
+laid	положила	B1	CEFR-J	lay	verb	23.22	24.6263	23.6419
+maintenance	техническое обслуживание	B1	CEFR-J	maintenance	noun	24.51	21.4951	23.6055
+possibility	возможность	B1	CEFR-J	possibility	noun	22.26	26.6558	23.5787
+layer	слой	B1	CEFR-J	layer	noun	9.35	56.7385	23.5665
+firm	фирма	B1	CEFR-J	firm	noun	21.93	27.0849	23.4765
+religious	религиозный	B1	CEFR-J	religious	adjective	19.68	32.0774	23.3992
+located	расположен	B1	CEFR-J	locate	verb	12.9	47.6812	23.3344
+recall	вспомнить	B1	CEFR-J	recall	verb	25.8	17.5579	23.3274
+leadership	руководство	B1	CEFR-J	leadership	noun	8.39	58.1649	23.3225
+experienced	опытный	B1	CEFR-J	experienced	adjective	15.8	40.6650	23.2595
+nuclear	ядерный	B1	CEFR-J	nuclear	adjective	20.97	28.4997	23.2289
+leading	ведёт	B1	CEFR-J	lead	verb	10.32	53.3464	23.2279
+mode	режим	B1	Yukai			7.1	60.7511	23.1953
+planned	запланировали	B1	CEFR-J	plan	verb	21.93	26.1455	23.1947
+marriage	брак	B1	CEFR-J	marriage	noun	17.42	36.4147	23.1184
+element	элемент	B1	CEFR-J	element	noun	13.22	45.6053	22.9356
+committed	совершил	B1	CEFR-J	commit	verb	20	29.6942	22.9083
+sequence	последовательность	B1	CEFR-J	sequence	noun		22.8925	22.8925
+presentation	презентация	B1	CEFR-J	presentation	noun	6.13	61.8702	22.8521
+emotional	эмоциональный	B1	CEFR-J	emotional	adjective	13.22	45.2806	22.8382
+sand	песок	B1	CEFR-J	sand	noun	20.64	27.4908	22.6952
+released	выпустил	B1	CEFR-J	release	verb	10.32	51.2241	22.5912
+naturally	от природы	B1	CEFR-J	naturally	adverb	20	28.3258	22.4977
+funds	средства, деньги	B1	CEFR-J	fund	noun	18.06	32.2456	22.3157
+signed	подписал	B1	CEFR-J	sign	verb	19.35	29.2303	22.3141
+session	занятие	B1	CEFR-J	session	noun	5.48	61.4585	22.2735
+construction	строительство	B1	CEFR-J	construction	noun	14.19	40.8911	22.2003
+charged	взяли плату	B1	CEFR-J	charge	verb	24.51	16.7403	22.1791
+enable	позволять	B1	CEFR-J	enable	verb		22.1387	22.1387
+motor	мотор	B1	CEFR-J	motor	noun	20	26.6094	21.9828
+attached	прикрепил	B1	CEFR-J	attach	verb	19.68	27.2820	21.9606
+cell	клетка организма	B1	CEFR-J	cell	noun	3.23	65.5116	21.9145
+demand	спрос	B1	CEFR-J	demand		13.22	42.1900	21.9110
+stream	ручей	B1	CEFR-J	stream		10.32	48.7713	21.8554
+administration	администрация	B1	CEFR-J	administration	noun	16.13	35.1216	21.8275
+device	устройство	B1	CEFR-J	device	noun	3.55	64.4157	21.8097
+gain	набрать	B1	CEFR-J	gain		13.87	40.3055	21.8006
+tank	резервуар	B1	CEFR-J	tank	noun	16.13	34.6983	21.7005
+object	предмет	B1	CEFR-J	object	noun	8.06	53.2710	21.6233
+former	бывший	B1	CEFR-J	former	adjective	12.9	41.5638	21.4991
+council	совет, орган управления	B1	CEFR-J	council	noun	8.06	52.0881	21.2684
+judges	судьи	B1	CEFR-J	judge	noun	25.8	10.6461	21.2538
+associated	связанный	B1	CEFR-J	associate	verb	11.93	42.9264	21.2289
+category	категория	B1	CEFR-J	category	noun	15.16	35.2724	21.1937
+artist	художник	B1	CEFR-J	artist	noun	12.26	41.6623	21.0807
+environmental	экологический	B1	CEFR-J	environmental	adjective	14.84	35.5333	21.0480
+status	статус	B1	CEFR-J	status	noun	10.64	44.3471	20.7521
+supporting	поддерживают	B1	CEFR-J	support	verb	13.87	36.6350	20.6995
+alternative	альтернатива	B1	CEFR-J	alternative		18.06	26.8413	20.6944
+volume	громкость	B1	CEFR-J	volume	noun	10	45.3560	20.6068
+transfer	переводить деньги	B1	CEFR-J	transfer	verb	11.61	41.5174	20.5822
+trend	тенденция	B1	CEFR-J	trend	noun	20	21.3038	20.3911
+entirely	полностью	B1	CEFR-J	entirely	adverb	16.13	30.0247	20.2984
+extended	продлили	B1	CEFR-J	extend	verb	20	20.9616	20.2885
+depth	глубина	B1	CEFR-J	depth	noun	12.9	37.4584	20.2675
+determine	определять	B1	CEFR-J	determine	verb	13.22	36.7046	20.2654
+grant	грант	B1	CEFR-J	grant		10	43.7266	20.1180
+absolute	полный	B1	CEFR-J	absolute	adjective	15.16	31.1960	19.9708
+rise	подниматься	B1	CEFR-J	rise		8.71	46.0344	19.9073
+severe	сильный	B1	CEFR-J	severe	adjective	18.71	22.5330	19.8569
+academic	учебный	B1	CEFR-J	academic	adjective	11.29	39.7662	19.8329
+burning	горит	B1	CEFR-J	burn	verb	17.42	25.4497	19.8289
+soul	душа	B1	CEFR-J	soul	noun	3.87	56.7965	19.7479
+transformation	преображение	B1	CEFR-J	transformation	noun		19.7324	19.7324
+surgery	операция	B1	CEFR-J	surgery	noun	14.51	31.8918	19.7246
+immediate	немедленный	B1	CEFR-J	immediate	adjective	20.32	18.2595	19.7019
+governor	губернатор	B1	CEFR-J	governor	noun	18.39	22.6606	19.6712
+annual	ежегодный	B1	CEFR-J	annual	adjective	16.45	27.0965	19.6439
+behalf	от имени (в обороте on … of)	B1	CEFR-J	behalf	noun		19.6222	19.6222
+expense	расход	B1	CEFR-J	expense	noun	23.22	11.2027	19.6148
+practical	практический	B1	CEFR-J	practical	adjective	16.45	26.9341	19.5952
+net	сеть для ловли	B1	CEFR-J	net	noun	12.58	35.8290	19.5547
+elements	элементы	B1	CEFR-J	element	noun	2.9	57.9272	19.4082
+score	счёт	B1	CEFR-J	score		9.35	42.8568	19.4021
+affected	повлиял на	B1	CEFR-J	affect	verb	15.48	28.4301	19.3650
+desire	желание	B1	CEFR-J	desire	noun	11.61	37.4062	19.3489
+rare	редкий	B1	CEFR-J	rare	adjective	13.22	33.4227	19.2808
+heaven	рай	B1	CEFR-J	heaven	noun	7.42	46.8636	19.2531
+assist	помочь	B1	CEFR-J	assist	verb		19.2337	19.2337
+steel	сталь	B1	CEFR-J	steel	noun	13.87	31.6541	19.2052
+philosophy	философия	B1	CEFR-J	philosophy	noun	17.74	21.6401	18.9100
+assistant	помощник	B1	CEFR-J	assistant	noun	16.45	24.4292	18.8437
+electronic	электронный	B1	CEFR-J	electronic	adjective	18.71	18.9322	18.7766
+mid	в середине (приставка)	B1	Yukai			19.03	17.9232	18.6980
+frequently	часто	B1	CEFR-J	frequently	adverb	17.42	21.5589	18.6617
+despite	несмотря на	B1	CEFR-J	despite	preposition	4.52	51.6010	18.6443
+cycle	цикл	B1	CEFR-J	cycle		8.71	41.8073	18.6392
+fed	покормила	B1	CEFR-J	feed	verb	16.77	22.9215	18.6155
+capacity	вместимость	B1	CEFR-J	capacity	noun	7.1	45.0777	18.4933
+cultural	культурный	B1	CEFR-J	cultural	adjective	8.39	41.8537	18.4291
+relative	родственник	B1	CEFR-J	relative		17.1	21.2748	18.3524
+demonstrate	показать	B1	CEFR-J	demonstrate	verb		18.3407	18.3407
+historical	исторический	B1	CEFR-J	historical	adjective	12.9	30.6336	18.2201
+broad	широкий	B1	CEFR-J	broad	adjective	15.48	24.1102	18.0691
+acting	играет роль	B1	CEFR-J	act	verb	10.97	34.6229	18.0659
+accurate	точный	B1	CEFR-J	accurate	adjective	13.55	28.5461	18.0488
+channels	каналы	B1	CEFR-J	channel	noun	15.8	23.1651	18.0095
+medium	средний	B1	CEFR-J	medium		10.97	34.2924	17.9667
+satisfied	доволен	B1	CEFR-J	satisfied	adjective	20	13.1742	17.9523
+profession	профессия	B1	CEFR-J	profession	noun	20.32	12.4204	17.9501
+agreement	соглашение	B1	CEFR-J	agreement	noun	12.9	29.4159	17.8548
+goods	товары	B1	CEFR-J	goods	noun	16.13	21.7444	17.8143
+regarding	по поводу	B1	CEFR-J	regarding	preposition	12.58	29.9203	17.7821
+command	команда	B1	CEFR-J	command	noun	5.81	45.5821	17.7416
+transportation	транспорт	B1	CEFR-J	transportation	noun	15.48	22.8462	17.6898
+authority	полномочия	B1	CEFR-J	authority	noun	11.93	31.1148	17.6855
+valuable	ценный	B1	CEFR-J	valuable	adjective	10.97	33.3067	17.6710
+pure	чистый	B1	CEFR-J	pure	adjective	12.58	29.2071	17.5681
+presence	присутствие	B1	CEFR-J	presence	noun	6.45	43.3961	17.5338
+resource	ресурс	B1	CEFR-J	resource	noun	7.74	40.0793	17.4418
+placed	положил	B1	CEFR-J	place	verb	10	34.7969	17.4391
+sheet	лист	B1	CEFR-J	sheet	noun	11.29	31.6947	17.4114
+contribute	внести вклад	B1	CEFR-J	contribute	verb	15.8	21.1588	17.4076
+origin	происхождение	B1	CEFR-J	origin	noun		17.4071	17.4071
+tissue	бумажная салфетка	B1	CEFR-J	tissue	noun		17.3840	17.3840
+respond	ответить	B1	CEFR-J	respond	verb	7.42	40.3983	17.3135
+afterwards	после этого	B1	CEFR-J	afterwards	adverb	14.84	22.7244	17.2053
+impression	впечатление	B1	CEFR-J	impression	noun	18.06	15.0587	17.1596
+escape	сбежать	B1	CEFR-J	escape	verb	10.64	31.7643	16.9773
+operation	операция	B1	CEFR-J	operation	noun	9.35	34.6751	16.9475
+era	эпоха	B1	CEFR-J	era	noun	12.26	27.6009	16.8623
+silent	безмолвный	B1	CEFR-J	silent	adjective		16.8215	16.8215
+bond	связь	B1	CEFR-J	bond	noun	11.29	29.3927	16.7208
+ensure	обеспечить	B1	CEFR-J	ensure	verb	1.94	51.1719	16.7096
+efficient	эффективный	B1	CEFR-J	efficient	adjective	11.61	28.5345	16.6874
+spiritual	духовный	B1	CEFR-J	spiritual	adjective	5.48	42.5263	16.5939
+observe	наблюдать	B1	CEFR-J	observe	verb		16.5780	16.5780
+confidence	уверенность	B1	CEFR-J	confidence	noun	5.81	41.4072	16.4892
+infection	инфекция	B1	CEFR-J	infection	noun		16.4214	16.4214
+burden	бремя	B1	CEFR-J	burden	noun	17.74	13.2728	16.3998
+wire	проволока	B1	CEFR-J	wire	noun	11.29	27.8793	16.2668
+document	документ	B1	CEFR-J	document	noun	3.23	46.5563	16.2279
+employment	работа, занятость	B1	CEFR-J	employment	noun	14.51	20.0629	16.1759
+internal	внутренний	B1	CEFR-J	internal	adjective	8.06	35.0984	16.1715
+assignment	задание	B1	CEFR-J	assignment	noun		16.1547	16.1547
+religion	религия	B1	CEFR-J	religion	noun	10.32	29.6884	16.1305
+conflict	конфликт	B1	CEFR-J	conflict	noun	9.35	31.7643	16.0743
+capable	способный	B1	CEFR-J	capable	adjective	11.93	25.3569	15.9581
+reporting	ведёт репортаж	B1	CEFR-J	report	verb	11.93	25.1656	15.9007
+formal	официальный	B1	CEFR-J	formal	adjective	15.48	16.8273	15.8842
+closely	внимательно	B1	CEFR-J	closely	adverb	11.29	26.4064	15.8249
+confirmed	подтвердил	B1	CEFR-J	confirm	verb		15.7836	15.7836
+depression	спад	B1	CEFR-J	depression	noun	12.26	23.9827	15.7768
+muscle	мышца	B1	CEFR-J	muscle	noun	10	29.1665	15.7500
+suffering	страдает	B1	CEFR-J	suffer	verb	9.68	29.5898	15.6529
+commonly	часто	B1	CEFR-J	commonly	adverb		15.6502	15.6502
+supported	поддержали	B1	CEFR-J	support	verb	10.64	27.3226	15.6448
+disability	инвалидность	B1	CEFR-J	disability	noun	7.1	35.5623	15.6387
+occasion	повод	B1	CEFR-J	occasion		17.42	11.2955	15.5827
+registered	зарегистрировался	B1	CEFR-J	register	verb	16.13	14.2991	15.5807
+devices	устройства	B1	CEFR-J	device	noun	4.19	42.1204	15.5691
+comfort	комфорт	B1	CEFR-J	comfort	noun	9.03	30.7843	15.5563
+breath	вдох	B1	CEFR-J	breath	noun	5.48	38.9950	15.5345
+chief	главный	B1	CEFR-J	chief	adjective	6.77	35.6203	15.4251
+settled	поселились	B1	CEFR-J	settle	verb	17.1	11.5043	15.4213
+storage	хранение	B1	CEFR-J	storage	noun	5.16	39.3429	15.4149
+democratic	демократический	B1	CEFR-J	democratic	adjective	15.48	15.2443	15.4093
+tendency	склонность	B1	CEFR-J	tendency	noun	18.06	9.1849	15.3975
+secure	надёжный	B1	CEFR-J	secure	adjective	7.74	33.1095	15.3509
+regard	считать, относиться	B1	CEFR-J	regard	verb	14.51	17.1288	15.2956
+angle	угол	B1	CEFR-J	angle	noun	5.16	38.8095	15.2548
+signal	сигнал	B1	CEFR-J	signal	noun	6.77	34.8375	15.1902
+removed	сняла	B1	CEFR-J	remove	verb	8.71	30.2045	15.1583
+moral	мораль	B1	CEFR-J	moral	noun	13.55	18.8162	15.1299
+informed	сообщил	B1	CEFR-J	inform	verb	13.22	19.4598	15.0919
+vice	вице-	B1	CEFR-J	vice	adjective	10.64	25.3569	15.0551
+granted	предоставили	B1	CEFR-J	grant	verb	14.51	16.3054	15.0486
+definition	определение	B1	CEFR-J	definition	noun	7.42	32.8486	15.0486
+household	домохозяйство	B1	CEFR-J	household	noun	14.51	16.0619	14.9756
+electricity	электричество	B1	CEFR-J	electricity	noun	12.9	19.7729	14.9619
+selection	выбор	B1	CEFR-J	selection	noun	10.64	24.9626	14.9368
+policies	правила	B1	CEFR-J	policy	noun	7.42	32.4485	14.9286
+engaged	помолвлены	B1	CEFR-J	engaged	adjective	8.39	30.0363	14.8839
+exchange	обменивать	B1	CEFR-J	exchange	verb	6.13	34.7447	14.7144
+improvement	улучшение	B1	CEFR-J	improvement	noun	10.97	23.2231	14.6459
+register	зарегистрироваться	B1	CEFR-J	register		11.93	20.9674	14.6412
+maximum	максимальный	B1	CEFR-J	maximum		7.1	31.7759	14.5028
+surely	наверняка	B1	CEFR-J	surely	adverb	12.9	17.8652	14.3896
+controlled	управлял	B1	CEFR-J	control	verb	11.61	20.8747	14.3894
+categories	категории	B1	CEFR-J	category	noun	10.64	23.0607	14.3662
+gap	щель	B1	CEFR-J	gap	noun	6.13	33.1965	14.2500
+qualified	квалифицированный	B1	CEFR-J	qualified	adjective	15.48	11.3245	14.2334
+nor	ни, в паре с neither	B1	CEFR-J	nor	conjunction	6.45	32.2108	14.1782
+occur	происходить	B1	CEFR-J	occur	verb	10.32	23.0839	14.1492
+experiment	эксперимент	B1	CEFR-J	experiment	noun	8.39	27.5430	14.1359
+deposit	залог	B1	CEFR-J	deposit	noun	15.8	10.1822	14.1147
+formula	формула	B1	CEFR-J	formula	noun	7.74	28.9752	14.1106
+consideration	рассмотрение	B1	CEFR-J	consideration	noun	13.55	15.3139	14.0792
+promote	продвигать	B1	CEFR-J	promote	verb	10	23.1941	13.9582
+competitive	конкурентный	B1	CEFR-J	competitive	adjective	10.97	20.6833	13.8840
+democracy	демократия	B1	CEFR-J	democracy	noun	12.58	16.7751	13.8385
+temporary	временный	B1	CEFR-J	temporary	adjective	13.55	14.1484	13.7295
+industries	отрасли	B1	CEFR-J	industry	noun	12.26	17.1462	13.7259
+rarely	редко	B1	CEFR-J	rarely	adverb	14.19	12.5654	13.7026
+failure	неудача	B1	CEFR-J	failure	noun	6.77	29.8682	13.6994
+wing	крыло	B1	CEFR-J	wing	noun	10.32	21.5821	13.6986
+completed	закончили	B1	CEFR-J	complete	verb	4.19	35.8000	13.6730
+protected	защитил	B1	CEFR-J	protect	verb	10.97	19.6512	13.5744
+accuracy	точность	B1	CEFR-J	accuracy	noun		13.5511	13.5511
+prayer	молитва	B1	CEFR-J	prayer	noun	4.19	35.3883	13.5495
+operations	операции	B1	CEFR-J	operation	noun	5.16	32.9530	13.4979
+sharp	остро заточенный	B1	CEFR-J	sharp	adjective	7.1	28.3142	13.4642
+proof	доказательство	B1	CEFR-J	proof	noun	7.74	26.7602	13.4460
+consumption	потребление	B1	CEFR-J	consumption	noun		13.4178	13.4178
+define	дать определение	B1	CEFR-J	define	verb	5.16	32.6167	13.3970
+literature	литература	B1	CEFR-J	literature	noun	9.68	21.9126	13.3498
+port	порт	B1	CEFR-J	port	noun	5.48	31.4686	13.2766
+thus	таким образом	B1	CEFR-J	thus	adverb	3.23	36.6640	13.2602
+reported	сообщил	B1	CEFR-J	report	verb	6.13	29.8392	13.2428
+essential	необходимый	B1	CEFR-J	essential	adjective	3.23	36.3683	13.1715
+sacred	священный	B1	CEFR-J	sacred	adjective		13.1626	13.1626
+permanent	постоянный	B1	CEFR-J	permanent	adjective	10.64	19.0133	13.1520
+comparison	сравнение	B1	CEFR-J	comparison	noun	9.35	21.8024	13.0857
+proceed	проследовать	B1	CEFR-J	proceed	verb		13.0699	13.0699
+assistance	помощь	B1	CEFR-J	assistance	noun	7.42	26.2035	13.0550
+visual	наглядный	B1	CEFR-J	visual	adjective	1.94	38.9254	13.0356
+entry	вход	B1	CEFR-J	entry	noun	6.13	28.6563	12.8879
+announced	объявила	B1	CEFR-J	announce	verb	7.42	25.3105	12.7872
+identity	личность	B1	CEFR-J	identity	noun	2.26	37.3135	12.7760
+institute	институт	B1	CEFR-J	institute	noun	7.74	24.4755	12.7607
+industrial	промышленный	B1	CEFR-J	industrial	adjective	9.03	21.4081	12.7434
+minority	меньшинство	B1	CEFR-J	minority	noun	13.87	9.8865	12.6749
+definite	определённый	B1	CEFR-J	definite	adjective	15.8	5.3346	12.6604
+joint	совместный	B1	CEFR-J	joint	adjective	6.13	27.7923	12.6287
+liver	печень	B1	CEFR-J	liver	noun		12.5654	12.5654
+remote	пульт	B1	CEFR-J	remote control	noun	4.84	30.2915	12.4754
+feeding	кормит	B1	CEFR-J	feed	verb	10.97	15.7024	12.3897
+reduced	снизили	B1	CEFR-J	reduce	verb	8.71	20.9037	12.3681
+requirement	обязательное условие	B1	CEFR-J	requirement	noun	10.32	16.8911	12.2913
+brief	краткий	B1	CEFR-J	brief	adjective	6.13	26.1687	12.1416
+attend	присутствовать на	B1	CEFR-J	attend	verb	8.71	20.0803	12.1211
+dependent	зависимый	B1	CEFR-J	dependent	adjective	10.64	15.3661	12.0578
+compound	соединение	B1	CEFR-J	compound	noun		12.0551	12.0551
+injury	травма	B1	CEFR-J	injury	noun	6.77	24.3654	12.0486
+radiation	излучение	B1	CEFR-J	radiation	noun		12.0261	12.0261
+glory	слава	B1	CEFR-J	glory	noun	3.87	30.9815	12.0034
+acts	играет роль	B1	CEFR-J	act	verb	6.13	25.6932	11.9990
+obtain	получить	B1	CEFR-J	obtain	verb		11.9913	11.9913
+emphasis	акцент	B1	CEFR-J	emphasis	noun	12.26	11.0520	11.8976
+suffer	страдать	B1	CEFR-J	suffer	verb	9.35	17.7956	11.8837
+height	рост	B1	CEFR-J	height	noun	1.94	35.0520	11.8736
+approved	одобрил	B1	CEFR-J	approve	verb	7.42	22.2431	11.8669
+technique	техника	B1	CEFR-J	technique	noun	2.9	32.7732	11.8620
+constitution	конституция	B1	CEFR-J	constitution	noun	10.97	13.5975	11.7583
+transferred	перевёл	B1	CEFR-J	transfer	verb	12.9	9.0921	11.7576
+beneath	под	B1	CEFR-J	beneath	preposition		11.5970	11.5970
+electrical	электрический	B1	CEFR-J	electrical	adjective	9.68	16.0271	11.5841
+liquid	жидкость	B1	CEFR-J	liquid		6.13	24.0696	11.5119
+shortly	вскоре	B1	CEFR-J	shortly	adverb	9.03	17.2854	11.5066
+recognized	узнал	B1	CEFR-J	recognize	verb	6.45	23.2173	11.4802
+recommended	порекомендовала	B1	CEFR-J	recommend	verb	6.45	23.1593	11.4628
+bonds	связи	B1	CEFR-J	bond	noun	10.32	14.0730	11.4459
+delivered	доставил	B1	CEFR-J	deliver	verb	6.45	23.0549	11.4315
+interaction	взаимодействие	B1	CEFR-J	interaction	noun	7.74	20.0281	11.4264
+permit	разрешение	B1	Yukai			11.61	10.9708	11.4182
+formed	сформировали	B1	CEFR-J	form	verb	5.48	25.1946	11.3944
+bound	направляющийся	B1	CEFR-J	bound	adjective	8.71	17.6275	11.3852
+defined	определил, дал определение	B1	CEFR-J	define	verb	4.52	27.3110	11.3573
+boards	доски	B1	Yukai			9.68	15.2617	11.3545
+cotton	хлопок	B1	CEFR-J	cotton	noun	10.64	12.8495	11.3029
+determination	решимость	B1	CEFR-J	determination	noun		11.2897	11.2897
+pipe	труба	B1	CEFR-J	pipe	noun	7.74	19.4424	11.2507
+blind	незрячий	B1	CEFR-J	blind	adjective	4.19	27.2994	11.1228
+curve	поворот	B1	CEFR-J	curve	noun	4.19	27.0443	11.0463
+intended	предназначена	B1	CEFR-J	intend	verb	6.13	22.0112	10.8944
+belief	убеждение	B1	CEFR-J	belief	noun	4.84	25.0032	10.8890
+rising	восходит	B1	CEFR-J	rise	verb	6.45	21.2168	10.8800
+narrow	узкий	B1	CEFR-J	narrow	adjective	7.1	19.6512	10.8654
+injuries	травмы	B1	CEFR-J	injury	noun	10	12.8031	10.8409
+abstract	абстрактный	B1	CEFR-J	abstract	adjective		10.8316	10.8316
+proposal	предложение	B1	CEFR-J	proposal	noun	9.35	14.2586	10.8226
+assumed	предположил	B1	CEFR-J	assume	verb	11.29	9.7299	10.8220
+accused	обвинили	B1	CEFR-J	accuse	verb	11.61	8.7616	10.7555
+regional	региональный	B1	CEFR-J	regional	adjective	5.48	23.0317	10.7455
+judgment	суждение, оценка	B1	CEFR-J	judgment	noun	7.1	19.0655	10.6897
+extend	протянуть	B1	CEFR-J	extend	verb	6.45	20.4746	10.6574
+recovery	выздоровление	B1	CEFR-J	recovery	noun	3.23	27.8967	10.6300
+principle	принцип	B1	CEFR-J	principle	noun	4.19	25.5541	10.5992
+supplies	принадлежности	B1	CEFR-J	supply	noun	6.77	19.5236	10.5961
+edition	издание	B1	CEFR-J	edition	noun	5.81	21.7154	10.5816
+vessel	судно	B1	CEFR-J	vessel	noun		10.5069	10.5069
+rapidly	быстро	B1	CEFR-J	rapidly	adverb	8.71	14.5833	10.4720
+instructions	инструкции	B1	CEFR-J	instruction	noun	4.84	23.6116	10.4715
+poverty	бедность	B1	CEFR-J	poverty	noun	6.77	18.9438	10.4221
+adopted	взял из приюта	B1	CEFR-J	adopt	verb	8.71	14.3049	10.3885
+surrounding	окрестный	B1	CEFR-J	surrounding	adjective	6.13	20.3064	10.3829
+delivery	доставка	B1	CEFR-J	delivery	noun	3.23	26.9979	10.3604
+contents	содержимое	B1	CEFR-J	content	noun		10.2924	10.2924
+logic	логика	B1	CEFR-J	logic	noun	6.45	19.2511	10.2903
+equally	поровну	B1	CEFR-J	equally	adverb	7.42	16.6649	10.1935
+protein	белок	B1	Yukai			2.26	28.7027	10.1928
+guidance	руководство	B1	CEFR-J	guidance	noun	3.87	24.5683	10.0795
+armed	вооружившись (перен.)	B1	CEFR-J	arm	verb	8.71	13.2554	10.0736
+combined	смешала	B1	CEFR-J	combine	verb	4.52	22.9737	10.0561
+introduction	введение	B1	CEFR-J	introduction	noun	2.58	27.2936	9.9941
+conclusion	вывод	B1	CEFR-J	conclusion	noun	5.48	20.3470	9.9401
+visible	виден	B1	CEFR-J	visible	adjective	4.52	22.5272	9.9222
+replied	ответила	B1	CEFR-J	reply	verb		9.9213	9.9213
+diameter	диаметр	B1	CEFR-J	diameter	noun		9.9155	9.9155
+mechanical	механический	B1	CEFR-J	mechanical	adjective	8.06	14.0440	9.8552
+electron	электрон	B1	CEFR-J	electron	noun		9.8343	9.8343
+incident	происшествие	B1	CEFR-J	incident	noun	5.48	19.9469	9.8201
+remarkable	выдающийся	B1	CEFR-J	remarkable	adjective	7.1	16.1315	9.8094
+sufficient	достаточный	B1	CEFR-J	sufficient	adjective	8.39	12.9597	9.7609
+inspection	осмотр	B1	CEFR-J	inspection	noun	10.32	8.3963	9.7429
+rank	место в рейтинге	B1	CEFR-J	rank	noun	7.1	15.8647	9.7294
+distinction	различие	B1	CEFR-J	distinction	noun		9.7125	9.7125
+existence	существование	B1	CEFR-J	existence	noun	4.19	22.5504	9.6981
+preference	предпочтение	B1	CEFR-J	preference	noun	9.35	10.2924	9.6327
+coal	уголь	B1	CEFR-J	coal	noun	8.06	13.2670	9.6221
+vary	различаться	B1	CEFR-J	vary	verb	8.39	12.4610	9.6113
+outstanding	выдающийся	B1	CEFR-J	outstanding	adjective	7.42	14.6355	9.5846
+examine	осмотреть	B1	CEFR-J	examine	verb		9.5560	9.5560
+fallen	опавшие	B1	CEFR-J	fallen	adjective	6.45	16.7635	9.5441
+approximately	примерно	B1	CEFR-J	approximately	adverb	5.16	19.7150	9.5265
+calculated	подсчитала	B1	CEFR-J	calculate	verb		9.4864	9.4864
+discovery	открытие	B1	CEFR-J	discovery	noun	5.48	18.8104	9.4791
+organic	органический	B1	CEFR-J	organic	adjective	4.19	21.7966	9.4720
+strategic	стратегический	B1	CEFR-J	strategic	adjective	3.55	23.1129	9.4189
+gene	ген	B1	CEFR-J	gene	noun	4.52	20.8399	9.4160
+distribution	распределение	B1	CEFR-J	distribution	noun	1.94	26.8065	9.4000
+involve	включать в себя	B1	CEFR-J	involve	verb	7.74	13.1684	9.3685
+promised	пообещал	B1	CEFR-J	promise	verb	5.81	17.6507	9.3622
+steam	пар	B1	CEFR-J	steam	noun	5.48	18.2247	9.3034
+frequency	частота	B1	CEFR-J	frequency	noun	2.26	25.4961	9.2308
+vast	огромный	B1	CEFR-J	vast	adjective	4.19	20.8747	9.1954
+illness	болезнь	B1	CEFR-J	illness	noun	5.81	17.0824	9.1917
+membership	членство	B1	CEFR-J	membership	noun	7.1	13.9744	9.1623
+proposed	предложил	B1	CEFR-J	propose	verb	5.48	17.3086	9.0286
+tongue	язык	B1	CEFR-J	tongue	noun	4.84	18.6422	8.9807
+relations	отношения	B1	CEFR-J	relation	noun	6.13	15.4704	8.9321
+crop	урожай	B1	CEFR-J	crop	noun	5.81	16.1547	8.9134
+concentration	сосредоточенность	B1	CEFR-J	concentration	noun	5.81	16.1489	8.9117
+rapid	быстрый	B1	CEFR-J	rapid	adjective	6.13	15.3313	8.8904
+generated	вырабатывается	B1	CEFR-J	generate	verb	4.84	18.1204	8.8241
+regulation	правило	B1	CEFR-J	regulation	noun	7.1	12.8089	8.8127
+gentleman	джентльмен	B1	CEFR-J	gentleman	noun	7.42	12.0029	8.7949
+extraordinary	необыкновенный	B1	CEFR-J	extraordinary	adjective	4.52	18.6248	8.7515
+notion	представление	B1	CEFR-J	notion	noun	5.48	16.2532	8.7120
+monitoring	следит	B1	CEFR-J	monitor	verb	2.9	22.0402	8.6420
+ordinary	обычный	B1	CEFR-J	ordinary	adjective	5.48	16.0155	8.6407
+representative	представитель	B1	CEFR-J	representative	noun	4.84	17.4883	8.6345
+surfaces	поверхности	B1	CEFR-J	surface	noun		8.6282	8.6282
+instruction	указание	B1	CEFR-J	instruction	noun	4.84	17.2912	8.5754
+arrival	прибытие	B1	CEFR-J	arrival	noun		8.5470	8.5470
+terminal	терминал	B1	CEFR-J	terminal	noun	6.13	14.1078	8.5233
+spoken	разговорный	B1	Yukai			2.9	21.5589	8.4977
+directed	режиссировал	B1	CEFR-J	direct	verb	5.16	16.2590	8.4897
+assigned	поручила	B1	CEFR-J	assign	verb	5.16	16.2069	8.4741
+possess	обладать	B1	CEFR-J	possess	verb		8.2687	8.2687
+unable	не в состоянии	B1	CEFR-J	unable	adjective	3.87	18.3929	8.2269
+interval	перерыв	B1	CEFR-J	interval	noun		8.2049	8.2049
+proved	доказала	B1	CEFR-J	prove	verb	7.1	10.6345	8.1603
+railroad	железная дорога	B1	CEFR-J	railroad	noun	8.71	6.8654	8.1566
+containing	в которой были	B1	CEFR-J	contain	verb		8.1527	8.1527
+steady	устойчивый	B1	CEFR-J	steady	adjective	6.77	11.1853	8.0946
+tension	напряжение	B1	CEFR-J	tension	noun	2.58	20.8689	8.0667
+aim	цель	B1	CEFR-J	aim	noun	2.58	20.6775	8.0093
+objective	цель	B1	CEFR-J	objective	noun	2.9	19.8773	7.9932
+partial	частичный	B1	CEFR-J	partial	adjective	7.42	9.2486	7.9686
+mere	всего лишь	B1	CEFR-J	mere	adjective		7.9324	7.9324
+struck	ударила	B1	CEFR-J	strike	verb	4.52	15.8531	7.9199
+poetry	поэзия	B1	CEFR-J	poetry	noun	5.16	14.2991	7.9017
+tobacco	табак	B1	CEFR-J	tobacco	noun	8.06	7.4917	7.8895
+victory	победа	B1	CEFR-J	victory	noun	1.61	22.4345	7.8573
+continuous	непрерывный	B1	CEFR-J	continuous	adjective	4.19	16.3982	7.8525
+substantial	значительный	B1	CEFR-J	substantial	adjective	6.77	10.3040	7.8302
+reducing	сокращаем	B1	CEFR-J	reduce	verb	4.19	16.2648	7.8125
+agriculture	сельское хозяйство	B1	CEFR-J	agriculture	noun	4.19	16.2474	7.8072
+recover	восстановиться	B1	CEFR-J	recover	verb	4.84	14.5079	7.7404
+contribution	вклад	B1	CEFR-J	contribution	noun	5.48	12.9307	7.7152
+rubber	резина	B1	CEFR-J	rubber	noun	4.52	15.1631	7.7129
+refused	отказалась	B1	CEFR-J	refuse	verb	6.13	11.2201	7.6570
+republic	республика	B1	CEFR-J	republic	noun	3.87	16.2706	7.5902
+gained	набрал	B1	CEFR-J	gain	verb	4.52	14.5775	7.5372
+efficiency	эффективность	B1	CEFR-J	efficiency	noun	2.58	19.0887	7.5326
+pale	бледный	B1	CEFR-J	pale	adjective		7.5207	7.5207
+adapted	адаптировали	B1	CEFR-J	adapt	verb		7.5149	7.5149
+scope	масштаб	B1	CEFR-J	scope	noun	3.23	17.4825	7.5058
+quantity	количество	B1	CEFR-J	quantity	noun	4.84	13.4989	7.4377
+estimate	оценить	B1	CEFR-J	estimate	verb	4.84	13.4178	7.4133
+decrease	снижение	B1	CEFR-J	decrease		2.9	17.8304	7.3791
+registration	регистрация	B1	CEFR-J	registration	noun	5.48	11.7072	7.3482
+composed	сочинил	B1	CEFR-J	compose	verb		7.3467	7.3467
+moreover	более того	B1	CEFR-J	moreover	adverb		7.3235	7.3235
+retail	розничный	B1	CEFR-J	retail	noun	3.23	16.8331	7.3109
+satisfaction	удовлетворение	B1	CEFR-J	satisfaction	noun	6.45	9.3124	7.3087
+accomplished	выполнили	B1	CEFR-J	accomplish	verb	5.48	11.5101	7.2890
+reserve	забронировать	B1	CEFR-J	reserve		3.23	16.7461	7.2848
+mutual	взаимный	B1	CEFR-J	mutual	adjective	6.45	9.2138	7.2792
+adopt	взять из приюта	B1	CEFR-J	adopt	verb	6.13	9.8575	7.2482
+worthy	достойный	B1	CEFR-J	worthy	adjective	4.52	13.6091	7.2467
+maintaining	ухаживает за	B1	CEFR-J	maintain	verb	4.52	13.5221	7.2206
+largely	в основном	B1	CEFR-J	largely	adverb	2.9	17.1926	7.1878
+agricultural	сельскохозяйственный	B1	CEFR-J	agricultural	adjective	5.81	10.1706	7.1182
+basin	таз	B1	CEFR-J	basin	noun		7.1148	7.1148
+counties	округа	B1	CEFR-J	county	noun	6.45	8.5122	7.0687
+decline	снижение	B1	CEFR-J	decline	noun	5.16	11.5217	7.0685
+reduction	снижение	B1	CEFR-J	reduction	noun	2.58	17.4651	7.0455
+unemployment	безработица	B1	CEFR-J	unemployment	noun	6.77	7.6540	7.0352
+numerous	многочисленные	B1	CEFR-J	numerous	adjective	2.26	18.1552	7.0285
+transport	транспорт	B1	CEFR-J	transport	noun	2.58	17.3724	7.0177
+suffered	получил	B1	CEFR-J	suffer	verb	4.19	13.5743	7.0053
+investigation	расследование	B1	CEFR-J	investigation	noun	1.61	19.5120	6.9806
+poet	поэт	B1	CEFR-J	poet	noun		6.9756	6.9756
+exclusive	эксклюзивный	B1	CEFR-J	exclusive	adjective	3.55	14.9196	6.9609
+contain	содержать	B1	CEFR-J	contain	verb	1.61	19.4076	6.9493
+laboratory	лаборатория	B1	CEFR-J	laboratory	noun	5.16	11.0752	6.9346
+psychological	психологический	B1	CEFR-J	psychological	adjective	4.19	13.2960	6.9218
+proportion	доля	B1	CEFR-J	proportion	noun	7.1	6.4711	6.9113
+shaped	имеющий форму	B1	CEFR-J	shape	verb	1.94	18.4103	6.8811
+derived	происходит	B1	CEFR-J	derive	verb		6.8770	6.8770
+authorities	власти	B1	CEFR-J	authority	noun	3.87	13.8237	6.8561
+preserved	сохранился	B1	CEFR-J	preserve	verb		6.8538	6.8538
+smiled	улыбнулась	B1	CEFR-J	smile	verb		6.8423	6.8423
+approval	одобрение	B1	CEFR-J	approval	noun	2.58	16.7345	6.8264
+addressed	адресовано	B1	CEFR-J	address	verb	3.87	13.4931	6.7569
+declaration	декларация	B1	CEFR-J	declaration	noun		6.7553	6.7553
+ex	бывший партнёр	B1	Yukai			5.16	10.4547	6.7484
+altogether	всего	B1	CEFR-J	altogether	adverb	6.13	8.1585	6.7386
+acted	играл	B1	CEFR-J	act	verb	6.77	6.6335	6.7291
+outer	внешний	B1	CEFR-J	outer	adjective	2.58	16.3692	6.7168
+breast	грудка	B1	CEFR-J	breast	noun	4.19	12.4784	6.6765
+affecting	влияет на	B1	CEFR-J	affect	verb	4.84	10.6983	6.5975
+intention	намерение	B1	CEFR-J	intention	noun	2.26	16.6533	6.5780
+characteristic	характерная черта	B1	CEFR-J	characteristic	noun		6.5175	6.5175
+arrangement	композиция	B1	CEFR-J	arrangement	noun	6.13	7.3177	6.4863
+cattle	крупный рогатый скот	B1	CEFR-J	cattle	noun	4.52	10.9882	6.4605
+examination	осмотр	B1	CEFR-J	examination	noun		6.4132	6.4132
+admission	плата за вход	B1	CEFR-J	admission	noun		6.4074	6.4074
+mineral	минерал	B1	CEFR-J	mineral	noun		6.3378	6.3378
+measured	измерила	B1	CEFR-J	measure	verb	2.9	14.3281	6.3284
+gentlemen	джентльмены	B1	CEFR-J	gentleman	noun	1.61	17.2332	6.2970
+firms	фирмы	B1	CEFR-J	firm	noun	5.16	8.8485	6.2666
+conservation	охрана	B1	CEFR-J	conservation	noun	3.55	12.5886	6.2616
+restricted	ограничен	B1	CEFR-J	restrict	verb	5.81	7.2423	6.2397
+preparation	подготовка	B1	CEFR-J	preparation	noun	2.26	15.4183	6.2075
+measurement	измерение	B1	CEFR-J	measurement	noun	2.9	13.8469	6.1841
+observed	наблюдал	B1	CEFR-J	observe	verb	3.23	12.9655	6.1506
+currency	валюта	B1	CEFR-J	currency	noun	2.58	14.4093	6.1288
+increasingly	всё более	B1	CEFR-J	increasingly	adverb	2.58	14.4093	6.1288
+relation	отношение, связь	B1	CEFR-J	relation	noun	2.26	14.9776	6.0753
+expressed	выразил	B1	CEFR-J	express	verb	3.23	12.5944	6.0393
+rail	поручень	B1	CEFR-J	rail	noun	3.87	11.0288	6.0176
+measuring	измеряет	B1	CEFR-J	measure	verb	2.26	14.6818	5.9866
+frequent	частый	B1	CEFR-J	frequent	adjective	4.84	8.5354	5.9486
+printing	печать	B1	Yukai			2.58	13.5859	5.8818
+canal	канал	B1	CEFR-J	canal	noun	5.16	7.5439	5.8752
+accompanied	сопровождал	B1	CEFR-J	accompany	verb		5.8623	5.8623
+probability	вероятность	B1	CEFR-J	probability	noun	1.61	15.7198	5.8429
+theories	теории	B1	CEFR-J	theory	noun	2.9	12.4726	5.7718
+appointed	назначили	B1	CEFR-J	appoint	verb	4.19	9.3298	5.7319
+extending	удлиняют	B1	CEFR-J	extend	verb		5.7289	5.7289
+inquiry	запрос	B1	CEFR-J	inquiry	noun		5.7115	5.7115
+composition	сочинение	B1	CEFR-J	composition	noun	2.58	12.9945	5.7043
+destruction	разрушение	B1	CEFR-J	destruction	noun	1.61	14.9486	5.6116
+observation	наблюдение	B1	CEFR-J	observation	noun	2.9	11.9333	5.6100
+resolved	решили	B1	CEFR-J	resolve	verb	4.52	8.1527	5.6098
+maintained	поддерживал	B1	CEFR-J	maintain	verb	4.19	8.8601	5.5910
+noted	отметил	B1	Yukai			2.26	13.3540	5.5882
+discrimination	дискриминация	B1	CEFR-J	discrimination	noun	3.55	10.1880	5.5414
+customs	таможня	B1	CEFR-J	customs	noun		5.4622	5.4622
+contributed	внесла вклад	B1	CEFR-J	contribute	verb	4.19	8.3093	5.4258
+mathematics	математика	B1	CEFR-J	mathematics	noun	3.87	9.0457	5.4227
+acquired	приобрёл	B1	CEFR-J	acquire	verb	3.55	9.7763	5.4179
+losses	убытки	B1	CEFR-J	loss	noun	2.58	12.0203	5.4121
+classified	разделены на группы	B1	CEFR-J	classify	verb	4.84	6.4537	5.3241
+railway	железная дорога	B1	CEFR-J	railway	noun		5.2882	5.2882
+concluded	пришли к выводу	B1	CEFR-J	conclude	verb		5.2824	5.2824
+annually	ежегодно	B1	CEFR-J	annually	adverb		5.2593	5.2593
+considerable	значительный	B1	CEFR-J	considerable	adjective	5.16	5.4274	5.2402
+separation	разлука	B1	CEFR-J	separation	noun	2.58	11.2317	5.1755
+regarded	считали	B1	CEFR-J	regard	verb		5.1723	5.1723
+superior	превосходящий	B1	CEFR-J	superior	adjective	2.26	11.9565	5.1690
+involving	с участием	B1	CEFR-J	involve	verb	3.55	8.9007	5.1552
+distributed	раздали	B1	CEFR-J	distribute	verb	1.94	12.5422	5.1207
+opposition	противодействие	B1	CEFR-J	opposition	noun	2.9	10.2866	5.1160
+declared	объявил	B1	CEFR-J	declare	verb	2.58	10.8142	5.0503
+newly	недавно	B1	CEFR-J	newly	adverb	2.9	10.0662	5.0499
+findings	результаты	B1	CEFR-J	finding	noun	1.61	13.0641	5.0462
+arranged	расставила	B1	CEFR-J	arrange	verb	4.19	7.0336	5.0431
+occupied	занято	B1	Yukai			3.87	7.6772	5.0122
+attended	посетили	B1	CEFR-J	attend	verb	2.26	11.4231	5.0089
+dated	датировано	B1	CEFR-J	date	verb	4.52	6.1406	5.0062
+apparent	очевидный	B1	CEFR-J	apparent	adjective	3.55	8.3963	5.0039
+moderate	умеренный	B1	CEFR-J	moderate	adjective	3.23	9.0515	4.9764
+circular	круглый	B1	CEFR-J	circular	adjective	3.23	8.9297	4.9399
+acceptance	принятие	B1	CEFR-J	acceptance	noun	2.9	9.6951	4.9385
+promotion	повышение в должности	B1	CEFR-J	promotion	noun	2.26	10.9128	4.8558
+allowance	карманные деньги	B1	CEFR-J	allowance	noun	5.16	4.0822	4.8366
+strain	нагрузка	B1	CEFR-J	strain	noun	3.55	7.7932	4.8230
+defence	защита	B1	CEFR-J	defence	noun		4.7548	4.7548
+denied	отрицал	B1	CEFR-J	deny	verb	2.9	9.0051	4.7315
+significance	значение	B1	CEFR-J	significance	noun	2.26	10.0372	4.5932
+absent	отсутствовал	B1	CEFR-J	absent	adjective		4.5112	4.5112
+possession	владение	B1	CEFR-J	possession	noun	2.26	9.4980	4.4314
+merely	всего лишь	B1	CEFR-J	merely	adverb	1.94	10.1068	4.3900
+prominent	видный	B1	CEFR-J	prominent	adjective	1.94	10.0604	4.3761
+distant	далёкий	B1	CEFR-J	distant	adjective	1.94	9.8981	4.3274
+requested	попросила	B1	CEFR-J	request	verb	1.94	9.8517	4.3135
+forming	образуются	B1	CEFR-J	form	verb	1.61	10.5649	4.2965
+objection	возражение	B1	CEFR-J	objection	noun	4.84	2.8355	4.2386
+rejected	отклонили	B1	CEFR-J	reject	verb	1.61	10.2982	4.2164
+attempted	попытался	B1	CEFR-J	attempt	verb	2.58	7.9962	4.2048
+grave	могила	B1	CEFR-J	grave	noun	1.61	10.2402	4.1991
+evident	очевидный	B1	CEFR-J	evident	adjective	2.9	7.2250	4.1975
+anti	против	B1	CEFR-J	anti	adjective	3.55	5.6883	4.1915
+quantities	количества	B1	CEFR-J	quantity	noun	3.87	4.9403	4.1911
+contained	содержала	B1	CEFR-J	contain	verb	1.61	10.2112	4.1904
+relating	касающиеся	B1	CEFR-J	relate	verb	3.55	5.6536	4.1811
+wells	колодцы	B1	Yukai			3.23	6.3146	4.1554
+remedy	средство	B1	CEFR-J	remedy	noun		4.1285	4.1285
+phenomena	явления	B1	CEFR-J	phenomenon	noun	3.55	5.4680	4.1254
+characterized	характеризуется	B1	CEFR-J	characterize	verb		4.0996	4.0996
+settlement	поселение	B1	CEFR-J	settlement	noun	1.94	8.8079	4.0004
+reserved	забронирован	B1	CEFR-J	reserve	verb	3.23	5.7347	3.9814
+differ	отличаться	B1	CEFR-J	differ	verb	3.23	5.7173	3.9762
+establishment	основание	B1	CEFR-J	establishment	noun	2.9	6.4306	3.9592
+permitted	разрешено	B1	CEFR-J	permit	verb	3.87	4.0532	3.9249
+requiring	требующий	B1	CEFR-J	require	verb	3.23	5.5434	3.9240
+examined	осмотрел	B1	CEFR-J	examine	verb		3.9082	3.9082
+modified	переделал	B1	CEFR-J	modify	verb	1.61	9.2486	3.9016
+demonstrated	показал	B1	CEFR-J	demonstrate	verb	1.94	8.4658	3.8978
+constructed	построили	B1	CEFR-J	construct	verb	1.61	9.1733	3.8790
+hoped	надеялась	B1	CEFR-J	hope	verb	2.26	7.4859	3.8278
+absence	отсутствие	B1	CEFR-J	absence	noun	1.61	8.9413	3.8094
+varieties	сорта	B1	CEFR-J	variety	noun	2.26	7.3699	3.7930
+resulted	привела	B1	CEFR-J	result	verb	1.94	7.9382	3.7395
+consequently	в результате	B1	CEFR-J	consequently	adverb	3.87	3.0326	3.6188
+revised	переработала	B1	CEFR-J	revise	verb		3.6009	3.6009
+arise	возникнуть	B1	CEFR-J	arise	verb	1.61	8.2049	3.5885
+deed	поступок	B1	CEFR-J	deed	noun		3.5603	3.5603
+reserves	запасы	B1	CEFR-J	reserve	noun	2.58	5.8159	3.5508
+intermediate	средний	B1	CEFR-J	intermediate	adjective	1.94	7.1496	3.5029
+duties	обязанности	B1	CEFR-J	duty	noun	1.94	6.8017	3.3985
+obtaining	получение	B1	CEFR-J	obtain	verb		3.2820	3.2820
+determining	определение	B1	CEFR-J	determine	verb	1.94	6.2682	3.2385
+peculiar	странный	B1	CEFR-J	peculiar	adjective	2.9	3.6879	3.1364
+atomic	атомный	B1	CEFR-J	atomic	adjective	1.94	5.9145	3.1323
+literary	литературный	B1	CEFR-J	literary	adjective	1.94	5.8159	3.1028
+decreased	снизилось	B1	CEFR-J	decrease	verb	1.61	5.7521	2.8526
+limitation	ограничение	B1	CEFR-J	limitation	noun	2.26	4.1633	2.8310
+situated	расположен	B1	Yukai			1.61	5.3230	2.7239
+proceeding	продвигается	B1	CEFR-J	proceed	verb		2.5455	2.5455
+governing	регулирующие	B1	CEFR-J	govern	verb	1.61	4.3083	2.4195
+arising	возникающие	B1	CEFR-J	arise	verb		2.1628	2.1628
+constitute	составлять	B1	CEFR-J	constitute	verb		2.0469	2.0469
+retained	сохранила	B1	CEFR-J	retain	verb	1.61	2.9630	2.0159
+furnished	меблированный	B1	Yukai				1.4844	1.4844
+furnish	обставить мебелью	B1	CEFR-J	furnish	verb	1.61	0.7190	1.3427
+tion	суффикс существительного со значением действия	B1	Yukai				0.1450	0.1450
+sort	сортировать	B2	CEFR-J	sort	verb	705.09	388.9877	610.2593
+community	местное сообщество	B2	CEFR-J	community	noun	114.5	312.1574	173.7972
+particular	конкретный	B2	CEFR-J	particular	adjective	147.4	175.2950	155.7685
+terms	условия соглашения	B2	Yukai			130.95	209.5236	154.5221
+data	данные	B2	CEFR-J	data	noun	24.19	370.5716	128.1045
+jury	присяжные	B2	CEFR-J	jury	noun	177.4	7.2076	126.3423
+cause	причина	B2	CEFR-J	cause	noun	83.54	172.5523	110.2437
+united	объединённый	B2	CEFR-J	united	adjective	98.05	125.7061	106.3468
+project	проект	B2	CEFR-J	project		49.67	219.6188	100.6547
+testing	проверяет	B2	CEFR-J	test	verb	110.96	59.0405	95.3842
+necessarily	обязательно	B2	CEFR-J	necessarily	adverb	89.99	75.2648	85.5724
+known	известный	B2	CEFR-J	known	adjective	48.7	166.0521	83.9056
+energy	энергия	B2	CEFR-J	energy	noun	29.35	194.7548	78.9714
+environment	окружающая среда	B2	CEFR-J	environment	noun	62.57	110.4675	76.9393
+federal	федеральный	B2	CEFR-J	federal	adjective	70.32	55.1903	65.7811
+willing	готов	B2	CEFR-J	willing	adjective	63.54	54.1350	60.7185
+trial	судебный процесс	B2	CEFR-J	trial	noun	69.99	36.0900	59.8200
+originally	изначально	B2	CEFR-J	originally	adverb	69.67	33.1675	58.7193
+savings	сбережения	B2	CEFR-J	savings	noun	76.44	16.2938	58.3961
+deep	глубокий	B2	CEFR-J	deep	adjective	34.51	111.6388	57.6487
+media	средства массовой информации	B2	CEFR-J	media	noun	25.8	129.2837	56.8451
+standard	стандартный	B2	CEFR-J	standard	adjective	45.8	81.3648	56.4694
+related	связанный	B2	CEFR-J	related	adjective	39.03	88.2998	53.8109
+actual	фактический, реальный	B2	CEFR-J	actual	adjective	33.87	94.5912	52.0864
+understanding	понимание	B2	CEFR-J	understanding		25.48	110.2182	50.9015
+penalty	пенальти	B2	CEFR-J	penalty	noun	68.06	8.9587	50.3296
+original	оригинал, подлинник	B2	CEFR-J	original	noun	30	91.5702	48.4711
+criminal	уголовный	B2	CEFR-J	criminal	adjective	57.74	21.4371	46.8491
+random	случайный	B2	Yukai			46.77	37.8237	44.0861
+version	версия	B2	CEFR-J	version	noun	16.77	107.1682	43.8895
+cable	кабель	B2	CEFR-J	cable	noun	51.29	25.2583	43.4805
+salary	зарплата	B2	CEFR-J	salary	noun	56.77	11.2549	43.1155
+tested	проверил	B2	CEFR-J	test	verb	50.96	24.4060	42.9938
+opposed	против	B2	Yukai			49.67	26.3601	42.6770
+retirement	выход на пенсию	B2	CEFR-J	retirement	noun	54.19	15.3023	42.5237
+somewhat	несколько	B2	CEFR-J	somewhat	adverb	48.38	27.6067	42.1480
+whereas	тогда как	B2	CEFR-J	whereas	conjunction	44.19	36.1538	41.7791
+overall	общий	B2	CEFR-J	overall		26.45	75.4155	41.1397
+perspective	точка зрения	B2	CEFR-J	perspective	noun	24.84	76.6622	40.3867
+western	западный	B2	CEFR-J	western	adjective	36.77	40.8969	38.0081
+spread	намазать	B2	CEFR-J	spread	verb	32.25	51.3517	37.9805
+multiple	несколько	B2	CEFR-J	multiple	adjective	10.97	99.4678	37.5193
+essentially	по сути	B2	CEFR-J	essentially	adverb	22.26	72.1220	37.2186
+select	выбрать	B2	CEFR-J	select	verb	9.68	100.5115	36.9294
+assessment	оценка	B2	CEFR-J	assessment	noun		36.5423	36.5423
+master	овладеть	B2	Yukai			20.32	74.0355	36.4346
+component	компонент	B2	CEFR-J	component	noun		36.4263	36.4263
+specifically	специально	B2	CEFR-J	specifically	adverb	18.71	76.9057	36.1687
+factor	фактор	B2	CEFR-J	factor	noun	33.54	39.4937	35.3261
+percentage	процент	B2	CEFR-J	percentage	noun	39.03	25.0612	34.8394
+communities	сообщества	B2	CEFR-J	community	noun	16.77	74.3080	34.0314
+creation	создание	B2	CEFR-J	creation	noun		33.1153	33.1153
+loan	кредит	B2	CEFR-J	loan	noun	36.45	24.7713	32.9464
+forced	вынудил	B2	CEFR-J	force	verb	33.54	30.4828	32.6228
+purchase	покупка	B2	CEFR-J	purchase		30.64	36.8438	32.5011
+housing	жильё	B2	Yukai			26.77	44.7761	32.1718
+investment	вложение, инвестиция	B2	CEFR-J	investment	noun	24.51	49.0613	31.8754
+user	пользователь	B2	CEFR-J	user	noun	12.58	76.3955	31.7246
+neither	ни один из двух	B2	CEFR-J	neither		33.22	25.7686	30.9846
+technical	технический	B2	CEFR-J	technical	adjective	23.55	47.0086	30.5876
+payment	оплата, платёж	B2	CEFR-J	payment	noun	31.93	27.4096	30.5739
+funding	финансирование	B2	Yukai			20	53.8044	30.1413
+grand	величественный	B2	CEFR-J	grand	adjective	25.8	38.2412	29.5324
+facilities	удобства	B2	CEFR-J	facilities	noun	30.96	25.2467	29.2460
+shift	смена	B2	CEFR-J	shift	noun	20	50.7022	29.2107
+contract	договор	B2	CEFR-J	contract	noun	23.22	40.8679	28.5144
+faith	вера	B2	CEFR-J	faith	noun	6.45	79.9500	28.5000
+stock	наличие товара	B2	CEFR-J	stock	noun	18.39	51.2995	28.2628
+equation	уравнение	B2	CEFR-J	equation	noun		28.0242	28.0242
+circumstances	обстоятельства	B2	CEFR-J	circumstance	noun	28.71	25.2931	27.6849
+employee	сотрудник	B2	CEFR-J	employee	noun	28.06	26.3601	27.5500
+fat	жир	B2	CEFR-J	fat	noun	22.58	38.7631	27.4349
+prior	предыдущий	B2	CEFR-J	prior	adjective	22.9	37.0815	27.1545
+commercial	рекламный ролик	B2	CEFR-J	commercial	noun	24.51	32.7790	26.9907
+clothing	одежда	B2	CEFR-J	clothing	noun	30.96	17.6681	26.9724
+framework	каркас	B2	Yukai				26.9109	26.9109
+dynamic	динамичный	B2	CEFR-J	dynamic	adjective		26.6500	26.6500
+estate	недвижимость	B2	CEFR-J	estate	noun	20.32	40.5664	26.3939
+profit	прибыль	B2	CEFR-J	profit	noun	25.16	27.5835	25.8871
+treated	лечил	B2	CEFR-J	treat	verb	25.48	26.3601	25.7440
+primary	начальный	B2	CEFR-J	primary	adjective	16.45	47.3855	25.7306
+core	сердцевина	B2	CEFR-J	core	noun	9.35	63.8823	25.7097
+billion	миллиард	B2	CEFR-J	billion	noun	15.48	49.2642	25.6153
+worship	поклонение	B2	CEFR-J	worship	noun		25.4265	25.4265
+ultimately	в конечном счёте	B2	CEFR-J	ultimately	adverb	14.51	50.6384	25.3485
+prime	основной	B2	CEFR-J	prime	adjective	20.97	34.8375	25.1302
+rural	сельский	B2	CEFR-J	rural	adjective	26.77	20.5036	24.8901
+campaign	кампания	B2	CEFR-J	campaign	noun	18.06	39.8184	24.5875
+index	предметный указатель	B2	CEFR-J	index	noun		24.4234	24.4234
+discipline	дисциплина	B2	CEFR-J	discipline	noun	28.06	15.6966	24.3510
+cast	актёрский состав	B2	CEFR-J	cast	noun	15.48	44.9385	24.3176
+liberal	либеральный	B2	CEFR-J	liberal	adjective	29.67	10.3619	23.8776
+marketing	маркетинг	B2	CEFR-J	marketing	noun	9.03	57.1792	23.4748
+abuse	злоупотребление	B2	CEFR-J	abuse	noun	23.87	20.5499	22.8740
+mass	масса	B2	CEFR-J	mass	noun	10.64	50.6558	22.6448
+narrative	повествование	B2	Yukai				22.5562	22.5562
+portion	порция	B2	CEFR-J	portion	noun	18.71	31.5265	22.5550
+welfare	благополучие	B2	CEFR-J	welfare	noun	27.74	9.8981	22.3874
+domain	домен	B2	Yukai				21.9938	21.9938
+identify	опознать	B2	CEFR-J	identify	verb	8.39	52.8013	21.7134
+corporate	корпоративный	B2	CEFR-J	corporate	adjective	20.97	21.8488	21.2336
+draft	черновик	B2	CEFR-J	draft	noun	22.26	17.2042	20.7433
+processing	обработка	B2	Yukai			19.35	23.6058	20.6267
+route	маршрут	B2	CEFR-J	route	noun	16.77	29.5666	20.6090
+division	деление	B2	CEFR-J	division	noun	15.8	31.2656	20.4397
+phase	этап	B2	CEFR-J	phase	noun	10.32	43.9702	20.4150
+soil	почва	B2	CEFR-J	soil	noun	12.58	38.3862	20.3219
+reaction	реакция	B2	CEFR-J	reaction	noun	10.64	41.9755	20.0406
+mortgage	ипотека	B2	CEFR-J	mortgage	noun	22.9	12.9365	19.9109
+elected	избрали	B2	CEFR-J	elect	verb	22.58	13.5627	19.8748
+panel	панель	B2	CEFR-J	panel	noun	5.81	51.9257	19.6447
+friendly	дружелюбный	B2	CEFR-J	friendly	adjective	13.22	34.1417	19.4965
+finance	финансы	B2	CEFR-J	finance	noun	15.48	27.2240	19.0032
+consistent	стабильный	B2	CEFR-J	consistent	adjective	14.19	29.6304	18.8221
+constant	постоянный	B2	CEFR-J	constant	adjective	11.93	34.4606	18.6892
+evil	зло	B2	CEFR-J	evil		5.16	49.0323	18.3217
+axis	ось	B2	CEFR-J	axis	noun		18.2015	18.2015
+input	ввод	B2	CEFR-J	input	noun	7.74	42.5669	18.1881
+corporation	корпорация	B2	CEFR-J	corporation	noun	20.97	11.2607	18.0572
+faculty	факультет	B2	CEFR-J	faculty	noun	5.16	47.6754	17.9146
+initial	первый	B2	CEFR-J	initial	adjective	9.03	38.3514	17.8264
+shares	акции	B2	Yukai				17.6971	17.6971
+selected	выбрала	B2	CEFR-J	select	verb	11.93	30.3378	17.4524
+exposed	незащищённый	B2	Yukai			15.48	21.8952	17.4046
+ton	тонна	B2	CEFR-J	ton	noun	10.32	33.9097	17.3969
+universal	универсальный	B2	CEFR-J	universal	adjective	15.16	21.5995	17.0918
+carbon	углерод	B2	CEFR-J	carbon	noun	5.16	44.9153	17.0866
+advance	заранее	B2	CEFR-J	advance	noun	11.93	28.5171	16.9061
+transition	переход	B2	CEFR-J	transition	noun	6.45	41.0361	16.8258
+sector	сектор	B2	CEFR-J	sector	noun	8.71	35.7073	16.8092
+motion	движение	B2	CEFR-J	motion	noun	3.23	48.3306	16.7602
+client	клиент	B2	CEFR-J	client	noun	4.19	45.8199	16.6790
+presented	вручил	B2	CEFR-J	present	verb	10.97	29.5840	16.5542
+collective	коллективный	B2	Yukai				16.4504	16.4504
+species	биологический вид	B2	CEFR-J	species	noun	1.94	50.2847	16.4434
+statistics	статистика	B2	CEFR-J	statistics	noun	16.45	16.4156	16.4397
+struggle	с трудом справляться	B2	CEFR-J	struggle	verb	8.71	34.2866	16.3830
+concrete	бетон	B2	CEFR-J	concrete		13.87	21.6981	16.2184
+tons	тонны	B2	CEFR-J	ton	noun	11.93	26.2151	16.2155
+purchased	купила	B2	CEFR-J	purchase	verb	16.77	14.7862	16.1749
+reference	рекомендация	B2	CEFR-J	reference	noun	5.81	40.2475	16.1413
+solar	солнечный	B2	CEFR-J	solar	adjective	8.71	33.3821	16.1116
+export	экспортировать	B2	CEFR-J	export			16.0039	16.0039
+counter	прилавок	B2	CEFR-J	counter	noun	10.32	28.8824	15.8887
+stable	конюшня	B2	Yukai			11.61	25.4381	15.7584
+hydrogen	водород	B2	Yukai				15.6676	15.6676
+acid	кислота	B2	CEFR-J	acid	noun	11.61	24.5277	15.4853
+voltage	напряжение	B2	Yukai				15.4762	15.4762
+aircraft	воздушное судно	B2	CEFR-J	aircraft	noun	10.64	26.5746	15.4204
+principal	директор школы	B2	CEFR-J	principal	noun	15.8	14.5253	15.4176
+practically	практически	B2	CEFR-J	practically	adverb	17.74	9.5734	15.2900
+yield	урожай	B2	Yukai				15.2617	15.2617
+institution	учреждение	B2	CEFR-J	institution	noun	11.61	23.5246	15.1844
+transmission	передача	B2	CEFR-J	transmission	noun	15.48	14.3455	15.1397
+diagnosis	диагноз	B2	Yukai				14.9254	14.9254
+sin	грех	B2	Yukai			4.52	38.7805	14.7981
+ratio	соотношение	B2	Yukai			11.29	22.6780	14.7064
+employer	работодатель	B2	CEFR-J	employer	noun	15.16	13.6207	14.6982
+exposure	воздействие	B2	Yukai			11.29	22.6258	14.6907
+comprehensive	полный	B2	CEFR-J	comprehensive	adjective		14.6007	14.6007
+scheme	программа	B2	CEFR-J	scheme	noun		14.5601	14.5601
+necessity	необходимость	B2	CEFR-J	necessity	noun	18.06	6.2334	14.5120
+velocity	скорость	B2	Yukai				14.4499	14.4499
+trading	торговля	B2	Yukai			6.77	32.3209	14.4353
+revenue	доход	B2	CEFR-J	revenue	noun	8.39	28.2852	14.3585
+commission	комиссия за услугу	B2	CEFR-J	commission	noun	6.45	32.7094	14.3278
+candidate	кандидат	B2	CEFR-J	candidate	noun	12.9	17.3318	14.2295
+relevant	относящийся к делу	B2	CEFR-J	relevant	adjective	5.16	35.0230	14.1189
+existing	существующий	B2	CEFR-J	existing	adjective	3.55	38.7167	14.1000
+commander	командир	B2	CEFR-J	commander	noun		14.0324	14.0324
+interior	интерьер	B2	CEFR-J	interior	noun	11.61	19.6628	14.0258
+ultimate	конечный	B2	CEFR-J	ultimate	adjective	9.35	24.6553	13.9416
+executive	руководитель	B2	CEFR-J	executive		7.74	27.9025	13.7887
+manufacturing	производство	B2	CEFR-J	manufacturing	noun	10.97	20.2658	13.7587
+conducted	дирижировал	B2	CEFR-J	conduct	verb		13.6787	13.6787
+formation	образование	B2	CEFR-J	formation	noun		13.6787	13.6787
+priority	приоритет	B2	CEFR-J	priority	noun	9.35	23.7565	13.6720
+territory	территория	B2	CEFR-J	territory	noun	11.29	19.2047	13.6644
+submitted	отправил	B2	CEFR-J	submit	verb		13.6265	13.6265
+handling	обращение	B2	Yukai			13.22	13.8701	13.4150
+domestic	внутренний	B2	CEFR-J	domestic	adjective	11.93	16.7345	13.3714
+accounting	бухгалтерский учёт	B2	Yukai			13.22	13.6265	13.3420
+therapy	терапия	B2	CEFR-J	therapy	noun	5.81	30.9003	13.3371
+arc	дуга	B2	Yukai				13.2380	13.2380
+urban	городской	B2	CEFR-J	urban	adjective	9.35	22.1503	13.1901
+thoroughly	тщательно	B2	CEFR-J	thoroughly	adverb	15.16	8.4136	13.1361
+unity	единство	B2	Yukai				12.8959	12.8959
+troops	войска	B2	CEFR-J	troop	noun	10	19.4540	12.8362
+output	объём производства	B2	CEFR-J	output	noun	3.23	35.1970	12.8201
+determined	решительно настроен	B2	CEFR-J	determined	adjective	8.39	22.8694	12.7338
+plain	равнина	B2	Yukai			10.97	16.6128	12.6628
+profile	профиль	B2	CEFR-J	profile	noun	2.9	34.9013	12.5004
+properties	свойства	B2	Yukai			1.94	36.9713	12.4494
+extension	пристройка	B2	CEFR-J	extension	noun	6.45	26.1571	12.3621
+listed	перечислены	B2	CEFR-J	list	verb	5.48	28.3026	12.3268
+effectively	эффективно	B2	CEFR-J	effectively	adverb	5.48	28.2040	12.2972
+executed	выполнила	B2	CEFR-J	execute	verb	13.55	9.0689	12.2057
+recognition	признание	B2	CEFR-J	recognition	noun	9.35	18.6654	12.1446
+rear	задний	B2	CEFR-J	rear	adjective	6.77	24.6321	12.1286
+eligible	имеющий право	B2	CEFR-J	eligible	adjective	10.32	15.9227	12.0008
+distinct	отчётливый	B2	Yukai				11.9913	11.9913
+resistance	сопротивление	B2	CEFR-J	resistance	noun	3.55	31.4686	11.9256
+previously	ранее	B2	CEFR-J	previously	adverb	3.23	32.1760	11.9138
+employed	работающий	B2	CEFR-J	employ	verb	12.9	9.5444	11.8933
+unto	к (устар.)	B2	CEFR-J	unto	preposition	2.9	32.6514	11.8254
+applying	наносит	B2	Yukai			6.45	24.2320	11.7846
+horizontal	горизонтальный	B2	Yukai				11.7014	11.7014
+dose	доза	B2	CEFR-J	dose	noun		11.6956	11.6956
+estimated	приблизительный	B2	CEFR-J	estimated	adjective		11.4869	11.4869
+gross	валовой	B2	CEFR-J	gross	adjective	10.32	14.1252	11.4616
+wage	оплата труда	B2	CEFR-J	wage	noun	11.93	10.2634	11.4300
+sensitive	чувствительный	B2	CEFR-J	sensitive	adjective	7.1	21.1530	11.3159
+servant	слуга	B2	CEFR-J	servant	noun		11.3013	11.3013
+identified	опознала	B2	CEFR-J	identify	verb	5.16	25.2467	11.1860
+unlike	в отличие от	B2	CEFR-J	unlike	preposition	5.16	24.7481	11.0364
+submit	подать	B2	CEFR-J	submit	verb	3.23	29.2419	11.0336
+consciousness	сознание	B2	CEFR-J	consciousness	noun	4.84	25.3395	10.9899
+legislation	законодательство	B2	CEFR-J	legislation	noun	9.03	15.3661	10.9308
+personnel	персонал	B2	CEFR-J	personnel	noun	10.97	10.1590	10.7267
+salaries	зарплаты	B2	CEFR-J	salary	noun	13.87	3.3805	10.7232
+crystal	кристалл	B2	Yukai			5.16	23.6753	10.7146
+equivalent	равный	B2	Yukai			7.42	18.1030	10.6249
+manual	руководство	B2	CEFR-J	manual		5.81	21.8198	10.6129
+equity	доля в капитале	B2	CEFR-J	equity	noun	2.58	29.1375	10.5473
+contemporary	современный	B2	CEFR-J	contemporary	adjective	9.35	13.0873	10.4712
+province	провинция	B2	CEFR-J	province	noun		10.4489	10.4489
+mill	мельница	B2	CEFR-J	mill	noun	11.29	8.4658	10.4428
+minister	министр	B2	CEFR-J	minister	noun	2.9	27.9025	10.4007
+separated	разделены	B2	CEFR-J	separate	verb	8.06	15.4936	10.2901
+external	внешний	B2	CEFR-J	external	adjective	2.9	27.2066	10.1920
+guidelines	рекомендации	B2	CEFR-J	guideline	noun	6.45	18.6886	10.1216
+pension	пенсия	B2	CEFR-J	pension	noun	12.26	5.1201	10.1180
+variable	переменная	B2	Yukai			1.61	29.9493	10.1118
+detailed	подробный	B2	CEFR-J	detailed	adjective	5.16	21.5299	10.0710
+conversion	преобразование	B2	CEFR-J	conversion	noun	9.03	12.3103	10.0141
+sodium	натрий	B2	Yukai				9.9503	9.9503
+resulting	возникший в результате	B2	Yukai				9.9329	9.9329
+relief	облегчение	B2	CEFR-J	relief	noun	6.77	17.2970	9.9281
+oral	устный	B2	CEFR-J	oral	adjective		9.9213	9.9213
+precisely	ровно	B2	CEFR-J	precisely	adverb		9.8401	9.8401
+procedure	процедура	B2	CEFR-J	procedure	noun	6.13	18.3755	9.8037
+substance	вещество	B2	CEFR-J	substance	noun	6.45	17.4071	9.7371
+mixture	смесь	B2	CEFR-J	mixture	noun	7.74	14.3919	9.7356
+resolution	новогоднее обещание	B2	CEFR-J	resolution	noun	3.55	23.9885	9.6815
+senate	сенат	B2	Yukai			6.77	16.4388	9.6706
+privilege	привилегия	B2	CEFR-J	privilege	noun	6.77	16.3576	9.6463
+revolution	революция	B2	CEFR-J	revolution	noun	5.81	18.3233	9.5640
+corresponding	соответствующий	B2	CEFR-J	corresponding	adjective		9.5560	9.5560
+exception	исключение	B2	CEFR-J	exception	noun	7.74	13.6323	9.5077
+fundamental	основной	B2	CEFR-J	fundamental	adjective	3.87	22.5968	9.4880
+removal	удаление	B2	Yukai				9.3936	9.3936
+noble	благородный	B2	CEFR-J	noble	adjective		9.3878	9.3878
+witness	свидетель	B2	CEFR-J	witness	noun	5.81	17.7203	9.3831
+fluid	жидкость	B2	Yukai			5.81	17.6739	9.3692
+assembly	собрание	B2	CEFR-J	assembly	noun	5.48	18.2943	9.3243
+import	импортировать	B2	CEFR-J	import	verb	5.48	18.1726	9.2878
+partnership	партнёрство	B2	CEFR-J	partnership	noun	1.94	26.2847	9.2434
+enterprise	предприятие	B2	CEFR-J	enterprise	noun	6.13	16.2706	9.1722
+reform	реформа	B2	CEFR-J	reform	noun	8.39	10.9882	9.1695
+mounted	закреплён	B2	CEFR-J	mount	verb		9.1211	9.1211
+significantly	значительно	B2	CEFR-J	significantly	adverb	4.19	20.6137	9.1171
+criticism	критика	B2	CEFR-J	criticism	noun		9.0573	9.0573
+secondary	средний	B2	CEFR-J	secondary	adjective	4.19	20.3412	9.0354
+boundary	граница	B2	Yukai				9.0225	9.0225
+peak	вершина	B2	CEFR-J	peak	noun	3.55	21.7618	9.0136
+participation	участие	B2	CEFR-J	participation	noun	6.45	14.8094	8.9578
+radical	коренной	B2	Yukai			7.74	11.4637	8.8571
+fiscal	финансовый	B2	CEFR-J	fiscal	adjective		8.8253	8.8253
+acquisition	приобретение	B2	CEFR-J	acquisition	noun		8.8079	8.8079
+nerve	нерв	B2	CEFR-J	nerve	noun	6.13	14.8964	8.7599
+striking	поразительный	B2	CEFR-J	striking	adjective		8.7094	8.7094
+intent	намерение	B2	Yukai			6.77	13.1104	8.6721
+completion	завершение	B2	CEFR-J	completion	noun		8.5412	8.5412
+resident	житель	B2	CEFR-J	resident	noun	5.81	14.7862	8.5029
+slight	небольшой	B2	CEFR-J	slight	adjective	6.13	13.9628	8.4798
+senator	сенатор	B2	CEFR-J	senator	noun	6.13	13.6555	8.3877
+adequate	достаточный	B2	CEFR-J	adequate	adjective	8.71	7.4627	8.3358
+thermal	термальный	B2	Yukai				8.3035	8.3035
+circuit	электрическая цепь	B2	CEFR-J	circuit	noun	4.84	16.1431	8.2309
+boundaries	границы	B2	Yukai			4.84	16.0155	8.1927
+valid	действительный	B2	CEFR-J	valid	adjective	5.48	14.2354	8.1066
+reasonably	умеренно, приемлемо	B2	CEFR-J	reasonably	adverb	9.03	5.7927	8.0588
+legislature	законодательный орган	B2	CEFR-J	legislature	noun	8.71	6.3958	8.0157
+subsequent	последующий	B2	Yukai				8.0020	8.0020
+lease	договор аренды	B2	CEFR-J	lease	noun	7.1	9.8807	7.9342
+clay	глина	B2	Yukai			4.52	15.8184	7.9095
+stated	заявил	B2	CEFR-J	state	verb	3.87	17.0186	7.8146
+referred	направил	B2	Yukai			2.9	19.2627	7.8088
+remaining	оставшийся	B2	CEFR-J	remaining	adjective	1.61	21.8894	7.6938
+waters	воды	B2	Yukai			3.55	16.8041	7.5262
+functional	исправный	B2	CEFR-J	functional	adjective	3.55	16.7983	7.5245
+thickness	толщина	B2	CEFR-J	thickness	noun		7.4917	7.4917
+conduct	проводить	B2	CEFR-J	conduct	verb	3.23	17.1926	7.4188
+attendance	посещаемость	B2	CEFR-J	attendance	noun		7.3641	7.3641
+ownership	право собственности	B2	Yukai			5.16	12.4958	7.3607
+integrated	встроенный	B2	Yukai			2.58	18.5031	7.3569
+physician	врач	B2	CEFR-J	physician	noun	5.81	10.9186	7.3426
+grain	зёрнышко	B2	CEFR-J	grain	noun	3.87	15.3081	7.3014
+intellectual	умственный	B2	CEFR-J	intellectual		4.19	14.5253	7.2906
+stability	стабильность	B2	CEFR-J	stability	noun	3.87	15.1863	7.2649
+evolution	эволюция	B2	CEFR-J	evolution	noun	2.26	18.8858	7.2477
+evaluation	оценка	B2	CEFR-J	evaluation	noun	2.9	17.3028	7.2208
+extensive	обширный	B2	CEFR-J	extensive	adjective	5.48	11.2085	7.1986
+administrative	административный	B2	CEFR-J	administrative	adjective	5.81	10.1068	7.0990
+distinguished	выдающийся	B2	CEFR-J	distinguished	adjective		7.0916	7.0916
+beam	луч	B2	CEFR-J	beam	noun	5.16	11.5680	7.0824
+founded	основали	B2	CEFR-J	found	verb	3.87	14.3571	7.0161
+acute	острый	B2	CEFR-J	acute	adjective		7.0046	7.0046
+recommendation	рекомендация	B2	CEFR-J	recommendation	noun	3.23	15.7430	6.9839
+execution	выполнение	B2	CEFR-J	execution	noun	5.16	11.0984	6.9415
+affairs	дела	B2	Yukai			4.19	13.3540	6.9392
+applicant	соискатель	B2	CEFR-J	applicant	noun		6.8712	6.8712
+convention	съезд	B2	CEFR-J	convention	noun	4.84	11.4811	6.8323
+sustained	получил	B2	CEFR-J	sustain	verb		6.7901	6.7901
+inventory	опись	B2	Yukai			1.94	17.8246	6.7054
+vital	жизненно важный	B2	CEFR-J	vital	adjective	2.9	15.2791	6.6137
+operator	оператор	B2	CEFR-J	operator	noun	3.23	14.4789	6.6047
+namely	а именно	B2	Yukai				6.5291	6.5291
+translation	перевод	B2	CEFR-J	translation	noun	2.58	15.5110	6.4593
+concerning	касательно	B2	CEFR-J	concerning	preposition	3.87	12.4726	6.4508
+transaction	операция	B2	Yukai			3.23	13.9338	6.4412
+financing	финансирование	B2	Yukai			5.48	8.6630	6.4349
+treaty	договор	B2	CEFR-J	treaty	noun		6.3900	6.3900
+width	ширина	B2	CEFR-J	width	noun	1.94	16.7577	6.3853
+supervision	присмотр	B2	CEFR-J	supervision	noun	7.42	3.8270	6.3421
+provision	предоставление	B2	CEFR-J	provision	noun		6.3146	6.3146
+parallel	параллельный	B2	Yukai			1.94	16.4504	6.2931
+legislative	законодательный	B2	CEFR-J	legislative	adjective		6.2914	6.2914
+considerably	значительно	B2	CEFR-J	considerably	adverb	7.42	3.6531	6.2899
+trace	обвести	B2	CEFR-J	trace	verb	3.87	11.9333	6.2890
+abandoned	заброшенный	B2	CEFR-J	abandoned	adjective	3.23	13.2554	6.2376
+profits	прибыли	B2	CEFR-J	profit	noun	4.52	10.1416	6.2065
+excess	лишний	B2	Yukai			2.58	14.6239	6.1932
+compensation	компенсация	B2	CEFR-J	compensation	noun	4.84	9.3008	6.1782
+stocks	акции	B2	CEFR-J	stock	noun	2.26	15.2907	6.1692
+machinery	оборудование	B2	Yukai			6.45	5.4970	6.1641
+bearing	отношение	B2	CEFR-J	bearing	noun	3.87	11.3825	6.1237
+expansion	расширение	B2	CEFR-J	expansion	noun	1.94	15.8242	6.1052
+theoretical	теоретический	B2	Yukai				6.0884	6.0884
+productivity	производительность	B2	Yukai			3.87	11.2433	6.0820
+molecular	молекулярный	B2	Yukai				6.0652	6.0652
+clause	пункт договора	B2	CEFR-J	clause	noun		6.0363	6.0363
+discharge	выписать	B2	Yukai				6.0363	6.0363
+edited	отредактировала	B2	CEFR-J	edit	verb		6.0363	6.0363
+mining	добыча полезных ископаемых	B2	Yukai			2.9	13.1220	5.9666
+assumption	предположение	B2	CEFR-J	assumption	noun	4.19	10.0778	5.9563
+entitled	имеющий право	B2	Yukai			4.52	9.2718	5.9455
+certificate	сертификат	B2	CEFR-J	certificate	noun	2.26	14.4383	5.9135
+adjustment	изменение	B2	CEFR-J	adjustment	noun	3.87	10.5939	5.8872
+manufacturer	производитель	B2	CEFR-J	manufacturer	noun	4.52	9.0457	5.8777
+variation	вариант	B2	CEFR-J	variation	noun	3.55	11.0230	5.7919
+specified	указанный	B2	CEFR-J	specify	verb		5.7637	5.7637
+interpretation	толкование	B2	CEFR-J	interpretation	noun	3.23	11.6724	5.7627
+colonial	колониальный	B2	CEFR-J	colonial	adjective	5.16	7.1380	5.7534
+classification	классификация	B2	CEFR-J	classification	noun		5.7057	5.7057
+copper	медь	B2	CEFR-J	copper	noun	2.58	12.9945	5.7043
+identification	удостоверение личности	B2	CEFR-J	identification	noun	4.84	7.7062	5.6999
+biological	биологический	B2	CEFR-J	biological	adjective	2.9	12.1885	5.6865
+prevention	профилактика	B2	CEFR-J	prevention	noun	1.61	15.1515	5.6725
+wages	зарплата	B2	CEFR-J	wage	noun	4.84	7.6135	5.6720
+varied	разнообразный	B2	CEFR-J	varied	adjective	5.81	5.1259	5.6048
+shipping	доставка	B2	CEFR-J	shipping	noun	1.94	13.9164	5.5329
+varying	разный	B2	Yukai				5.4158	5.4158
+issued	выдали	B2	CEFR-J	issue	verb	1.94	13.3540	5.3642
+exceed	превышать	B2	CEFR-J	exceed	verb		5.3578	5.3578
+adoption	усыновление	B2	CEFR-J	adoption	noun	3.55	9.5270	5.3431
+identical	одинаковые	B2	CEFR-J	identical	adjective	3.23	10.2576	5.3383
+headquarters	главный офис	B2	CEFR-J	headquarters	noun	3.87	8.7268	5.3270
+mills	мельницы	B2	CEFR-J	mill	noun	4.84	6.3900	5.3050
+cooperation	сотрудничество	B2	CEFR-J	cooperation	noun	2.9	10.5359	5.1908
+fleet	флот	B2	CEFR-J	fleet	noun	2.26	11.8232	5.1290
+obligation	обязательство	B2	CEFR-J	obligation	noun	4.19	7.1380	5.0744
+wheat	пшеница	B2	CEFR-J	wheat	noun	2.58	10.6693	5.0068
+utility	коммунальный	B2	CEFR-J	utility	noun	1.61	12.6930	4.9349
+margin	поле страницы	B2	CEFR-J	margin	noun	2.58	10.3388	4.9076
+desired	желаемый	B2	Yukai			1.94	11.7478	4.8823
+transactions	операции	B2	Yukai			2.26	10.9650	4.8715
+residence	место жительства	B2	CEFR-J	residence	noun	2.58	10.2054	4.8676
+sole	подошва	B2	Yukai			3.87	6.9176	4.7843
+petition	петиция	B2	Yukai				4.7664	4.7664
+violation	нарушение	B2	Yukai			4.52	5.2535	4.7400
+timber	древесина	B2	Yukai				4.7026	4.7026
+readily	охотно	B2	CEFR-J	readily	adverb	4.19	5.5724	4.6047
+likewise	так же	B2	CEFR-J	likewise	adverb	3.23	7.7120	4.5746
+disposal	утилизация	B2	CEFR-J	disposal	noun	4.19	5.4100	4.5560
+deemed	сочли	B2	CEFR-J	deem	verb		4.5402	4.5402
+availability	наличие	B2	CEFR-J	availability	noun	2.26	9.7937	4.5201
+filed	подал	B2	CEFR-J	file	verb	3.23	7.3815	4.4755
+testimony	показания	B2	CEFR-J	testimony	noun	1.94	10.3677	4.4683
+tender	нежный	B2	CEFR-J	tender	adjective	2.58	8.6630	4.4049
+consent	согласие	B2	CEFR-J	consent	noun	1.61	10.8722	4.3887
+publication	публикация	B2	CEFR-J	publication	noun	2.26	9.3472	4.3862
+preliminary	предварительный	B2	CEFR-J	preliminary	adjective		4.3547	4.3547
+taxation	налогообложение	B2	Yukai			5.16	2.2498	4.2869
+earnings	заработок	B2	CEFR-J	earnings	noun	1.94	9.7415	4.2805
+spite	несмотря (в обороте in … of)	B2	CEFR-J	spite	noun	3.55	5.8739	4.2472
+respectively	соответственно	B2	Yukai				4.2445	4.2445
+experimental	экспериментальный	B2	Yukai			2.58	8.0715	4.2275
+conventional	обычный	B2	CEFR-J	conventional	adjective	1.61	10.1010	4.1573
+accordingly	соответственно	B2	CEFR-J	accordingly	adverb	2.9	7.0800	4.1540
+supplied	снабдили	B2	CEFR-J	supply	verb		4.1054	4.1054
+dispute	спор	B2	CEFR-J	dispute	noun	3.23	5.7231	3.9779
+parliament	парламент	B2	CEFR-J	parliament	noun	1.61	9.3704	3.9381
+exhibit	экспонат	B2	Yukai			1.61	9.3646	3.9364
+formerly	прежде	B2	CEFR-J	formerly	adverb		3.8966	3.8966
+illustrated	иллюстрированный	B2	Yukai			3.55	4.6040	3.8662
+desirable	желательный	B2	CEFR-J	desirable	adjective	3.87	3.8386	3.8606
+commerce	торговля	B2	CEFR-J	commerce	noun	1.94	8.3209	3.8543
+freight	груз	B2	Yukai				3.8502	3.8502
+nitrogen	азот	B2	Yukai			1.61	9.0399	3.8390
+devoted	посвятил	B2	CEFR-J	devote	verb	2.58	6.4480	3.7404
+excessive	чрезмерный	B2	CEFR-J	excessive	adjective	2.58	6.4364	3.7369
+colony	колония	B2	Yukai			1.94	7.4047	3.5794
+cooperative	готовый сотрудничать	B2	CEFR-J	cooperative	adjective	2.58	5.6072	3.4881
+statistical	статистический	B2	Yukai			2.26	6.2044	3.4433
+virtue	добродетель	B2	CEFR-J	virtue	noun	1.94	6.8828	3.4229
+effectiveness	эффективность	B2	CEFR-J	effectiveness	noun	1.94	6.8423	3.4107
+quoted	процитировала	B2	CEFR-J	quote	verb	2.9	4.4069	3.3521
+filing	подшивает	B2	CEFR-J	file	verb	1.94	6.2856	3.2437
+contrary	наоборот	B2	Yukai			1.61	7.0104	3.2301
+confined	ограничен	B2	CEFR-J	confine	verb	2.9	3.3457	3.0337
+petroleum	нефть	B2	Yukai			3.23	2.5340	3.0212
+naval	военно-морской	B2	CEFR-J	naval	adjective	1.94	5.4564	2.9949
+prescribed	выписал	B2	CEFR-J	prescribe	verb	1.94	5.3404	2.9601
+authorized	разрешил	B2	CEFR-J	authorize	verb	2.26	4.5866	2.9580
+comparative	сравнительный	B2	Yukai				2.8355	2.8355
+occurrence	явление	B2	Yukai			2.58	3.1254	2.7436
+optical	оптический	B2	Yukai			1.94	4.5982	2.7375
+inter	меж- (приставка)	B2	Yukai				2.7021	2.7021
+probable	вероятный	B2	CEFR-J	probable	adjective		2.5803	2.5803
+sufficiently	достаточно	B2	CEFR-J	sufficiently	adverb	2.26	3.0732	2.5040
+disposition	нрав	B2	CEFR-J	disposition	noun	2.58	2.2846	2.4914
+manufacture	производить	B2	CEFR-J	manufacture		1.61	4.4417	2.4595
+imposed	ввели	B2	CEFR-J	impose	verb	1.61	4.3431	2.4299
+thereafter	после этого (книжн.)	B2	CEFR-J	thereafter	adverb	1.94	3.2008	2.3182
+correspondence	переписка	B2	CEFR-J	correspondence	noun	1.94	2.7311	2.1773
+preceding	предыдущий	B2	Yukai			1.61	1.6990	1.6367
+satisfactory	удовлетворительный	B2	CEFR-J	satisfactory	adjective	1.61	1.6120	1.6106
+owing	из-за	B2	CEFR-J	owing to	preposition	1.61	1.3395	1.5288
+scarcely	едва	B2	CEFR-J	scarcely	adverb		1.3627	1.3627
+coverage	освещение событий	C1	Octanove	coverage	noun	47.74	21.6343	39.9083
+vertical	вертикальный	C1	Octanove	vertical	adjective		19.0655	19.0655
+attorney	адвокат	C1	Yukai			17.42	19.5178	18.0493
+implementation	внедрение	C1	Yukai				17.4999	17.4999
+linear	линейный	C1	Octanove	linear	adjective		16.2706	16.2706
+intervention	вмешательство	C1	Yukai				15.7488	15.7488
+compliance	соблюдение	C1	Octanove	compliance	noun		15.3023	15.3023
+commissioner	комиссар	C1	Yukai				14.5833	14.5833
+criteria	критерии	C1	Octanove	criteria	noun	11.61	20.9153	14.4016
+voluntary	добровольный	C1	Octanove	voluntary	adjective	15.48	5.1433	12.3790
+hence	отсюда	C1	Octanove	hence	adverb		12.2175	12.2175
+supreme	высший	C1	Yukai			9.35	18.8974	12.2142
+acres	акры	C1	Octanove	acre	noun	12.26	10.3446	11.6854
+acre	акр	C1	Octanove	acre	noun	13.55	6.3378	11.3863
+assets	активы	C1	Yukai			3.87	28.8418	11.3615
+structural	структурный	C1	Octanove	structural	adjective		10.7794	10.7794
+contractor	подрядчик	C1	Octanove	contractor	noun	12.26	6.3088	10.4746
+duration	продолжительность	C1	Octanove	duration	noun		10.3040	10.3040
+enforcement	обеспечение соблюдения	C1	Yukai			7.42	16.5316	10.1535
+doctrine	учение	C1	Yukai				10.1068	10.1068
+clinical	клинический	C1	Octanove	clinical	adjective	1.61	29.7986	10.0666
+spectrum	спектр	C1	Yukai			6.13	17.8536	9.6471
+chamber	зал заседаний	C1	Yukai			6.45	15.0298	9.0239
+binding	переплёт	C1	Yukai				8.8659	8.8659
+isolated	уединённый	C1	Octanove	isolated	adjective	7.1	11.7652	8.4996
+representation	представительство	C1	Yukai			3.23	20.2542	8.3373
+judicial	судебный	C1	Yukai			10	3.2124	7.9637
+bulk	оптом	C1	Octanove	bulk	noun	7.42	8.7616	7.8225
+grounds	территория	C1	Octanove	grounds	noun	7.1	8.8021	7.6106
+mechanism	механизм	C1	Octanove	mechanism	noun	1.94	19.0249	7.0655
+membrane	оболочка	C1	Yukai				7.0104	7.0104
+ion	ион	C1	Yukai				6.8017	6.8017
+chronic	хронический	C1	Yukai			2.26	16.7867	6.6180
+matrix	матрица	C1	Yukai			1.61	17.4187	6.3526
+adjacent	соседний	C1	Yukai				6.2972	6.2972
+valve	вентиль	C1	Yukai			3.87	11.6086	6.1916
+mortality	смертность	C1	Yukai				6.1116	6.1116
+plasma	плазма	C1	Yukai				6.0884	6.0884
+constitutional	конституционный	C1	Yukai			5.81	6.4943	6.0153
+density	плотность	C1	Yukai			1.94	15.2675	5.9382
+lateral	боковой	C1	Yukai				5.9377	5.9377
+underlying	основной	C1	Yukai			2.9	13.0061	5.9318
+designated	специально отведённый	C1	Yukai			5.16	7.4163	5.8369
+par	норма	C1	Yukai			6.13	5.0389	5.8027
+respective	соответствующие	C1	Yukai				5.7347	5.7347
+magnetic	магнитный	C1	Octanove	magnetic	adjective	2.9	12.2291	5.6987
+amendment	поправка	C1	Yukai			2.9	12.1131	5.6639
+intensity	интенсивность	C1	Yukai			1.94	13.3076	5.3503
+carrier	переноска для животных	C1	Octanove	carrier	noun	3.55	8.9703	5.1761
+liability	ответственность	C1	Yukai			3.87	6.9176	4.7843
+alleged	предполагаемый	C1	Yukai				4.7664	4.7664
+liable	ответственный	C1	Yukai			5.81	1.9889	4.6637
+provisions	провизия, припасы	C1	Octanove	provisions	noun		4.5924	4.5924
+aggregate	совокупный	C1	Yukai				4.5518	4.5518
+conviction	убеждённость	C1	Octanove	conviction	noun	3.87	5.8101	4.4520
+thereby	тем самым	C1	Octanove	thereby	adverb		4.2329	4.2329
+defendant	ответчик, обвиняемый	C1	Yukai			4.84	2.5629	4.1569
+statute	закон	C1	Yukai				4.1401	4.1401
+thereof	его (в документах)	C1	Yukai				4.1343	4.1343
+cited	процитировал	C1	Octanove	cite	verb		4.0880	4.0880
+incorporated	включили	C1	Yukai			2.26	8.1701	4.0330
+absorption	поглощение	C1	Yukai				4.0300	4.0300
+rendered	сделал	C1	Octanove	render	verb		4.0126	4.0126
+render	сделать	C1	Octanove	render	verb	1.61	9.0341	3.8372
+surplus	излишек	C1	Yukai				3.8270	3.8270
+proceeds	выручка	C1	Yukai				3.8096	3.8096
+securities	ценные бумаги	C1	Yukai				3.7806	3.7806
+circulation	кровообращение	C1	Octanove	circulation	noun	2.26	7.3177	3.7773
+damages	возмещение ущерба	C1	Yukai			3.55	4.0242	3.6923
+applicable	применимый	C1	Yukai			1.94	7.7236	3.6751
+accordance	соответствие	C1	Yukai				3.6299	3.6299
+municipal	муниципальный	C1	Yukai			2.9	4.4359	3.3608
+shaft	стержень	C1	Yukai			1.94	6.1232	3.1950
+patent	патент	C1	Yukai			1.94	5.9435	3.1410
+jurisdiction	юрисдикция	C1	Octanove	jurisdiction	noun	1.94	5.7811	3.0923
+proceedings	судебное разбирательство	C1	Yukai				2.9920	2.9920
+warrant	ордер	C1	Yukai			2.58	3.6879	2.9124
+substantially	существенно	C1	Octanove	substantially	adverb	2.58	3.6299	2.8950
+apparatus	аппарат	C1	Yukai				2.8877	2.8877
+charter	устав	C1	Octanove	charter		1.61	5.8159	2.8718
+discretion	усмотрение	C1	Yukai				2.6673	2.6673
+subsequently	впоследствии	C1	Yukai			1.61	4.9287	2.6056
+specimen	образец	C1	Octanove	specimen	noun		2.5571	2.5571
+expenditure	расходы	C1	Yukai			2.58	2.4528	2.5418
+premises	территория	C1	Octanove	premises	noun	1.94	3.8212	2.5044
+parish	приход	C1	Yukai				2.4702	2.4702
+decree	указ	C1	Yukai				2.2846	2.2846
+enacted	принял	C1	Yukai				2.2440	2.2440
+amend	внести изменения в	C1	Yukai				1.8961	1.8961
+therein	в нём (офиц.)	C1	Yukai				1.8845	1.8845
+statutory	установленный законом	C1	Yukai				1.8497	1.8497
+amended	изменили	C1	Yukai				1.7570	1.7570
+payable	подлежит оплате	C1	Yukai				1.6410	1.6410
+tariff	таможенная пошлина	C1	Yukai				1.4438	1.4438
+hereby	настоящим (офиц.)	C1	Yukai				1.3105	1.3105
+notwithstanding	несмотря на	C1	Octanove	notwithstanding	preposition		1.2351	1.2351
+plaintiff	истец	C1	Yukai				1.1655	1.1655
+respondent	участник опроса	C1	Yukai				0.8118	0.8118
+chiefly	главным образом	C1	Yukai				0.5683	0.5683
+subsection	подраздел	C1	Yukai				0.5451	0.5451
+thou	ты (устар.)	C2	Yukai				28.4707	28.4707
+thee	тебя (устар.)	C2	Yukai				18.7466	18.7466
+integration	интеграция	C2	Octanove	integration	noun		16.0967	16.0967
+regulatory	регулирующий	C2	Octanove	regulatory	adjective		10.2228	10.2228
+hath	имеет (устаревшая форма has)	C2	Yukai				8.8079	8.8079
+differential	разница	C2	Yukai				8.1237	8.1237
+secured	закрепил	C2	Octanove	secure	verb		6.6567	6.6567
+equilibrium	равновесие	C2	Octanove	equilibrium	noun		4.8418	4.8418
+proposition	предложение	C2	Octanove	proposition	noun	3.55	5.0737	4.0071
+correlation	взаимосвязь	C2	Octanove	correlation	noun	2.26	7.3699	3.7930
+induced	вызванный	C2	Octanove	induce	verb		3.5835	3.5835
+counsel	совет	C2	Octanove	counsel	noun	1.61	7.2771	3.3101
+wholly	полностью	C2	Octanove	wholly	adverb		2.4934	2.4934
+ore	руда	C2	Octanove	ore	noun		2.4238	2.4238
+appropriation	выделение средств	C2	Yukai				1.2525	1.2525
+pursuant	в соответствии с	C2	Yukai				0.7016	0.7016
+supra	выше (в юридической ссылке)	C2	Yukai				0.6784	0.6784
+herein	в настоящем документе (офиц.)	C2	Yukai				0.6378	0.6378
+appellant	податель апелляции	C2	Yukai				0.0870	0.0870

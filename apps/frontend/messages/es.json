@@ -74,7 +74,28 @@
     "empty": "Aún no hay nada aquí."
   },
   "english": {
-    "stats": "total · {known} sabidas · {learning} aprendiendo · {newish} nuevas",
+    "adaptive": {
+      "known": "Ya lo sé",
+      "review": "Repasar",
+      "reviewHelp": "Añadir al repaso",
+      "queued": "Pendiente de repaso",
+      "harder": "Más difícil",
+      "easier": "Más fácil",
+      "start": "Evaluar mi vocabulario",
+      "skip": "Omitir prueba",
+      "level": "Léxico {level}",
+      "test": "Prueba"
+    },
+    "modes": {"ask": "ASK", "pictures": "Imágenes", "dialogue": "Diálogo", "listening": "Escucha", "grammar": "Gramática", "auto": "Elige por mí"},
+    "chat": "Chat",
+    "vocabulary": "Vocabulario",
+    "hint": "Pista",
+    "finish": "Terminar",
+    "latest": "Último mensaje",
+    "failed": "No se pudo obtener una respuesta. Inténtalo de nuevo.",
+    "start": "Nueva lección",
+    "choose": "Elige un ejercicio",
+    "intro": "En ASK, escucha la palabra en inglés y tradúcela al español. Pide una pista si la necesitas. En Imágenes, verás el dibujo desde el principio.",
     "tab": {
       "all": "Todas",
       "new": "Nuevas",
@@ -82,10 +103,17 @@
       "known": "Sabidas"
     },
     "empty": {
-      "hint": "Dile a Yukai: \"vamos a estudiar inglés\" o \"vamos a practicar\" — las palabras aprendidas aparecerán aquí"
+      "hint": "Aquí aparecerán las palabras de tus lecciones. Abre el chat para empezar."
     },
     "bottom": {
-      "hint": "Di \"vamos a practicar\" — Yukai mostrará palabras nuevas en modo adivinanza"
+      "hint": "Responde en voz alta. Yukai añadirá las palabras a tu vocabulario."
+    },
+    "progress": {
+      "title": "Progreso",
+      "sessions": "Clases {count}",
+      "reviews": "Repasos {count}",
+      "accuracy": "Aciertos {percent} %",
+      "details": "Nuevas {added} · Repasos {reviewed}"
     }
   },
   "plugin": {
@@ -126,9 +154,9 @@
       "transcribing": "TRANSCRIBIENDO"
     },
     "english": {
-      "title": "Historial de inglés",
+      "title": "Clases de inglés",
       "name": "Aprender inglés",
-      "desc": "Tarjetas con repetición espaciada SRS. [img: palabra] → imagen + Yukai pregunta."
+      "desc": "Practica con Yukai, pide pistas visuales y repasa palabras."
     },
     "screenshot": {
       "title": "Capturas + visión",

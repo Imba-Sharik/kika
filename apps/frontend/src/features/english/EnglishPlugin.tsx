@@ -1,20 +1,111 @@
 'use client'
 
-import { createContext, useContext, useLayoutEffect, type ReactNode } from 'react'
-import type { YukaiPlugin, YukaiContext } from '@/features/plugin-system/types'
+import { createContext, useContext, useLayoutEffect, useSyncExternalStore, type ReactNode } from 'react'
+import { useTranslations } from 'next-intl'
+import { adaptiveKey, afterAnswer, parseProfile, practiceCommand, type PracticeAction, type WordAction } from './adaptive'
+import { practiceTurn, preparePractice } from './practice'
+import type { YukaiPlugin, YukaiContext, ChatTurn } from '@/features/plugin-system/types'
 import { useEnglishVocabulary } from './useEnglishVocabulary'
 import { EnglishPanel } from './EnglishPanel'
 import { statusOf, INTERVALS_DAYS, type EnglishItem, type CurriculumEntry, type ProgressEntry } from './english-md'
-import { extractMediaRequests } from '@/shared/yukai/persona'
+import { loadCourse, readyCourse } from './course/load'
+import first100 from './first100.json'
+import { assess, instructions, preferenceKey, preferences, transition, type Lesson } from './lesson'
 
-let currentItems: EnglishItem[] = []
-let currentCurriculum: CurriculumEntry[] = []
-let currentAddWords: ((words: string[]) => void) = () => {}
-let currentApplyTags: ((text: string) => void) = () => {}
-let currentOpenPanel: (() => void) = () => {}
-let currentFlushSession: (() => void) = () => {}
+// Встроенный курс не подменяет язык ученика русскими переводами из галереи.
+const firstWords: CurriculumEntry[] = first100.map(({ word }) => ({ word }))
 
-type EnglishPluginState = { items: EnglishItem[]; progress: ProgressEntry[] }
+// Вызовы из микрофона происходят вне React. Панель подписывается только
+// на изменения занятия, а сообщения берёт из общей истории useChat.
+let lesson: Lesson | undefined
+let thread = ''
+const shown = new Set<string>()
+const reviewDelay = new Map<string, number>()
+let vocabulary: ReturnType<typeof useEnglishVocabulary> | undefined
+const listeners = new Set<() => void>()
+function subscribe(listener: () => void) {
+  listeners.add(listener)
+  return () => { listeners.delete(listener) }
+}
+function snapshot() { return lesson }
+function publish(next?: Lesson) {
+  lesson = next
+  for (const listener of listeners) listener()
+}
+
+function readProfile() {
+  let raw = null
+  try { raw = localStorage.getItem(adaptiveKey) } catch {}
+  return parseProfile(raw)
+}
+
+function setWordStatus(word: string, action: WordAction) {
+  vocabulary?.setWordStatus(word, action)
+  if (action === 'review' && lesson && shown.has(word)) reviewDelay.set(word, 3)
+  else reviewDelay.delete(word)
+}
+
+function isPractice(s?: Lesson) {
+  return s?.mode === 'ask' || s?.mode === 'pictures'
+}
+
+function handleLesson(input: string, ctx: YukaiContext, label = input, button?: PracticeAction) {
+  // Команды с именем сервиса сохраняют приоритет даже во время урока.
+  if (lesson && /(?:spotify|спотифай|включи музыку|выключи музыку)/i.test(input)) return false
+  if (lesson && /^(?:кхе|кхм|эм+|мм+|эхм)[.!?…]*$/i.test(input.trim())) return true
+  const builtIn = ctx.language === 'ru' && !vocabulary?.getSnapshot().curriculum.length
+  const action = builtIn ? button ?? practiceCommand(input, lesson) : undefined
+  let saved = null
+  try { saved = localStorage.getItem(preferenceKey) } catch {}
+  const change = action && isPractice(lesson)
+    ? { lesson: { ...lesson } }
+    : transition(lesson, preferences(saved), action === 'start' ? 'English lesson: ask' : input)
+  if (!change) return false
+  if (!lesson && change.lesson) {
+    thread = 'english-' + crypto.randomUUID()
+    shown.clear()
+    reviewDelay.clear()
+    ctx.ui.openPanel('english')
+  }
+  if (change.save) {
+    try { localStorage.setItem(preferenceKey, JSON.stringify(change.save)) } catch {}
+  }
+  if (!change.lesson) {
+    publish()
+    vocabulary?.flushSession()
+    const exercise = ctx.language === 'ru' ? 'Урок закончен.' : ctx.language === 'en' ? 'Lesson complete.' : undefined
+    void ctx.chat.send(label, undefined, { thread, exercise })
+    return true
+  }
+
+  const practice = builtIn && isPractice(change.lesson)
+    ? preparePractice(change.lesson, lesson?.profile ?? readProfile(), action, lesson?.word ? readyCourse()?.levelOf(lesson.word) : undefined)
+    : undefined
+  if (practice && lesson?.word && (action === 'known' || action === 'review')) {
+    setWordStatus(lesson.word, action)
+  }
+  const current: Lesson = practice?.session ?? { ...change.lesson, profile: undefined }
+  publish(current)
+  const respond = () => {
+    if (lesson !== current) return
+    const course = readyCourse()
+    let exercise: ChatTurn['exercise']
+    if (ctx.language === 'ru' && current.choose) {
+      exercise = 'Стартуем с ASK? Я назову слово по-английски, а ты переведёшь его на русский. Можешь выбрать другой режим.'
+    } else if (practice && course) {
+      exercise = practiceTurn(
+        practice.session, input, course, vocabulary?.getSnapshot().items ?? [], shown, reviewDelay,
+        ctx.chat.thread(thread).messages, practice.notice, action,
+      )
+    }
+    void ctx.chat.send(label, undefined, { thread, exercise })
+  }
+  if (!current.choose && !readyCourse()) void loadCourse().then(respond)
+  else respond()
+  return true
+}
+
+type EnglishPluginState = { items: EnglishItem[]; progress: ProgressEntry[]; builtIn: boolean }
 
 const EngCtx = createContext<EnglishPluginState | null>(null)
 function useEngPlugin(): EnglishPluginState {
@@ -27,27 +118,50 @@ function EnglishProvider({ ctx, children }: { ctx: YukaiContext; children: React
   const english = useEnglishVocabulary()
 
   useLayoutEffect(() => {
-    currentItems = english.items
-    currentCurriculum = english.curriculum
-    currentAddWords = english.addWords
-    currentApplyTags = english.applyTags
-    currentOpenPanel = () => ctx.ui.openPanel('english')
-    currentFlushSession = english.flushSession
-  }, [english, ctx])
+    vocabulary = english
+  }, [english])
 
-  return <EngCtx.Provider value={{ items: english.items, progress: english.progress }}>{children}</EngCtx.Provider>
+  useLayoutEffect(() => () => {
+    vocabulary = undefined
+    lesson = undefined
+    thread = ''
+    shown.clear()
+    reviewDelay.clear()
+  }, [])
+
+  return <EngCtx.Provider value={{ items: english.items, progress: english.progress, builtIn: !english.curriculum.length && ctx.language === 'ru' }}>{children}</EngCtx.Provider>
 }
 
 function EnglishPanelSlot({ ctx }: { ctx: YukaiContext }) {
   const eng = useEngPlugin()
+  const state = useSyncExternalStore(subscribe, snapshot, snapshot)
+  const t = useTranslations('english')
+  const runAction = (action: PracticeAction) => {
+    const label = t('adaptive.' + action)
+    handleLesson(label, ctx, label, action)
+  }
   return (
     <EnglishPanel
+      key={thread}
+      {...ctx.chat.thread(thread)}
+      active={!!state}
+      mode={state?.mode}
+      adaptive={eng.builtIn ? {
+        level: state?.profile?.level ?? 2,
+        placement: state?.profile?.placement?.length ?? null,
+        hasWord: !!state?.word,
+        onAction: runAction,
+      } : undefined}
+      onWordStatus={(word, action) => {
+        if (state?.profile && state.word === word) runAction(action)
+        else setWordStatus(word, action)
+      }}
+      onLesson={mode => handleLesson('English lesson: ' + mode, ctx, t('modes.' + mode))}
+      onHint={state?.word ? () => handleLesson('Подскажи', ctx, t('hint')) : undefined}
+      onFinish={() => handleLesson('Закончим урок', ctx, t('finish'))}
       items={eng.items}
       progress={eng.progress}
-      onClose={() => {
-        currentFlushSession()
-        ctx.ui.closePanel()
-      }}
+      onClose={ctx.ui.closePanel}
     />
   )
 }
@@ -57,7 +171,7 @@ export const englishPlugin: YukaiPlugin = {
   name: 'Изучение английского',
   icon: '🔤',
   description: 'Карточки + SRS-трекер с интервалами 1d→60d. Курс через english/curriculum.md.',
-  permissions: ['chat', 'memory'],
+  permissions: ['chat', 'memory', 'speaker'],
   Provider: EnglishProvider,
   slots: {
     radial: {
@@ -67,9 +181,11 @@ export const englishPlugin: YukaiPlugin = {
     },
     panel: EnglishPanelSlot,
   },
-  injectSystemContext() {
-    if (currentItems.length === 0 && currentCurriculum.length === 0) return null
+  handleCommand: handleLesson,
+  injectSystemContext(id) {
+    if (!lesson || id !== thread) return null
 
+    const { items: currentItems, curriculum: currentCurriculum } = vocabulary?.getSnapshot() ?? { items: [], curriculum: [] }
     const now = Date.now()
     const due = currentItems
       .filter((it) => statusOf(it) === 'learning' && it.nextReview <= now)
@@ -86,7 +202,10 @@ export const englishPlugin: YukaiPlugin = {
 
     // Следующие из curriculum (которых нет в items) — приоритет источника новых слов
     const knownWordsSet = new Set(currentItems.map((it) => it.word))
-    const curriculumNext = currentCurriculum
+    const builtIn = readyCourse()
+    const defaults = lesson.mode === 'pictures' ? builtIn?.pictures : builtIn?.curriculum
+    const course: CurriculumEntry[] = currentCurriculum.length ? currentCurriculum : (defaults ?? firstWords)
+    const curriculumNext = course
       .filter((c) => !knownWordsSet.has(c.word))
       .slice(0, 10)
 
@@ -126,63 +245,52 @@ export const englishPlugin: YukaiPlugin = {
       lines.push(`\nNot yet due (skip): ${upcoming.map((it) => `${it.word}(in ${daysDiff(it.nextReview)}d)`).join(', ')}`)
     }
 
+    // Передаём только подсказки к текущему блоку, без описаний иллюстраций и всего каталога.
+    const targets = new Set([
+      ...curriculumNext.map(c => c.word),
+      ...due.slice(0, 15).map(c => c.word),
+      ...(lesson.word ? [lesson.word] : []),
+    ])
+    if (builtIn) lines.push(...builtIn.cardInstructions(targets))
+    lines.push('For open and forget ask for the verb, with a short sentence gap. For cold ask how she feels. For because and however use a sentence gap only, no images.')
     if (known.length > 0) {
-      lines.push(`\nKnown — do NOT practice unless user requests блиц-тест: ${known.map((it) => it.word).join(', ')}`)
+      lines.push(`\nKnown — do NOT practice unless user requests блиц-тест: ${known.slice(0, 25).map((it) => it.word).join(', ')}`)
     }
 
     lines.push(`
-LANGUAGE POLICY (CRITICAL — overrides default UI-language behavior):
-- Default: speak ONLY in English using simple A2-B1 vocabulary, short sentences (5-10 words)
-- This is "comprehensible input" immersion — user learns by hearing English in context
-- NEVER mix Russian and English in the same response (one response = one language)
-- Lifeline: if user explicitly says "по-русски" / "не понял" / "что значит" / "translate" /
-  "переведи" → respond with ONE short Russian sentence (translation/explanation),
-  then your NEXT response continues in English
-- Russian responses are emergency only — keep them ≤2 sentences
-- Subtitles in chat panel = user's safety net for hearing comprehension; trust them
-
-Session methodology (proven SRS approach, follow strictly):
-1. Cap session at 15 reviews + max 7 new words. Session lasts 10-20 min.
-2. Review "due" words first (most overdue first), then introduce new
-3. New words: take from "Next from curriculum" first, then from "available"
-4. For each word presentation:
-   a. Show: **word** + one example sentence in English (use [img: word] for visual flashcard)
-   b. Ask "Что значит это слово?" — DO NOT give translation yet
-   c. Wait for user's recall attempt
-5. Grading:
-   - Correct → [correct: word], brief praise, then ask user to compose their own sentence
-   - Wrong/unknown → [wrong: word], give Russian translation, explain briefly, ask for sentence
-   - User says hard → [hard: word]
-6. NEVER practice "Known" words unless user asks for блиц-тест (rapid review of known words)
-
-Translation tracking:
-- When introducing a NEW word, ALWAYS use [tr: word=перевод] tag to record the translation
-- This is critical: Yukai needs the translation to verify user answers across sessions
-- Format: [tr: decision=решение]
-
+Use the following format, even on a user's first lesson.
+${instructions(lesson)}
+Review due words first, then up to 7 new words. Up to 15 reviews. Respect the user's choice of topic.
 Manual control tags (use ONLY when user explicitly says):
 - [reset: word] — "забыл совсем" → restart from 1d
 - [easy: word] — "слишком легко" → jump to 30d
 - [skip: word] — "уже знаю" → mark as known
 - [delete: word] — "убери это слово" → remove from list
 
-Memory tools — use proactively:
-- english/notes.md: read at session start (read_memory_file). Contains user-specific patterns: confusions, mnemonics, recurring mistakes. Update via write_memory_file when you spot new patterns.
-- english/curriculum.md: optional seed-курс. If user asks for a structured course (e.g. Oxford 3000), help them populate this file.
-- english/progress.md: auto-managed by plugin. Don't write here directly.
-
 Tone: friendly, brief, voice-first conversation. No lectures. Praise progress, never scold mistakes.`)
 
     return lines.join('\n')
   },
-  onChatResponse(fullText) {
-    const words = extractMediaRequests(fullText)
-      .filter((r) => r.type === 'img')
-      .map((r) => r.query)
-    if (words.length > 0) {
-      currentAddWords(words)
-      currentOpenPanel()
+  onChatResponse(fullText, id) {
+    if (!lesson || id !== thread) return
+    const course = readyCourse()
+    const { next, tags, words, grade } = assess(lesson, fullText, word =>
+      course?.lessonCard(word)?.picture ?? firstWords.some(card => card.word === word))
+    if (course && lesson.profile) {
+      if (grade && lesson.word) {
+        next.profile = afterAnswer(lesson.profile, lesson.word, course.levelOf(lesson.word), grade)
+      }
+      if (next.word && words.length && !shown.has(next.word)) {
+        for (const [word, left] of reviewDelay) {
+          if (left <= 1) reviewDelay.delete(word)
+          else reviewDelay.set(word, left - 1)
+        }
+      }
+      try { localStorage.setItem(adaptiveKey, JSON.stringify(next.profile)) } catch {}
     }
-    currentApplyTags(fullText)
+    for (const word of words) shown.add(word)
+    if (words.length) vocabulary?.addWords(words)
+    vocabulary?.applyTags(tags)
+    publish(next)
   },
 }

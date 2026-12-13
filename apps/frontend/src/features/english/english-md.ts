@@ -9,10 +9,12 @@ export type EnglishItem = {
   word: string
   translation?: string  // русский перевод (Claude устанавливает через [tr: word=перевод])
   correct: number
+  assisted?: number
   wrong: number
   streak: number
   lastSeen: number
   hard?: boolean
+  reviewRequested?: boolean  // ученик вернул слово на повтор до следующего ответа
   intervalIdx: number   // 0-5 = INTERVALS_DAYS, 6 = known
   nextReview: number
 }
@@ -25,8 +27,8 @@ export const ENGLISH_NOTES_PATH = 'english/notes.md'
 export const ENGLISH_PROGRESS_PATH = 'english/progress.md'
 
 export function statusOf(it: EnglishItem): EnglishStatus {
-  if (it.correct + it.wrong === 0) return 'new'
   if (!it.hard && it.intervalIdx >= KNOWN_IDX) return 'known'
+  if (!it.hard && !it.reviewRequested && !it.intervalIdx && it.correct + it.wrong + (it.assisted || 0) === 0) return 'new'
   return 'learning'
 }
 
@@ -38,13 +40,15 @@ export function intervalLabel(it: EnglishItem): string {
 }
 
 function fmtDate(ts: number): string {
-  return new Date(ts).toISOString().slice(0, 10) // YYYY-MM-DD
+  // Без времени повторение после перезапуска сдвигалось на полночь UTC.
+  return new Date(ts).toISOString()
 }
 
 function progressCell(it: EnglishItem): string {
-  if (it.correct + it.wrong === 0) return 'new'
+  if (statusOf(it) === 'new') return 'new'
   const base = `${it.correct}✓/${it.wrong}✗/s:${it.streak}`
-  return it.hard ? `${base} HARD` : base
+  const assisted = it.assisted ? base + "/h:" + it.assisted : base
+  return assisted + (it.hard ? ' HARD' : '') + (it.reviewRequested ? ' REVIEW' : '')
 }
 
 export function serializeEnglishToMd(items: EnglishItem[]): string {
@@ -69,7 +73,7 @@ export function serializeEnglishToMd(items: EnglishItem[]): string {
     const s = statusOf(it)
     const interval = intervalLabel(it)
     const nextRev = s === 'new' || s === 'known' ? '-' : fmtDate(it.nextReview)
-    const tr = it.translation || '-'
+    const tr = it.translation?.replace(/\|/g, '&#124;').replace(/[\r\n]+/g, ' ') || '-'
     lines.push(`| ${it.word} | ${tr} | ${interval} | ${nextRev} | ${progressCell(it)} | ${fmtDate(it.lastSeen ?? it.ts)} |`)
   }
   lines.push('')
@@ -92,11 +96,14 @@ export function parseEnglishMd(md: string): EnglishItem[] {
     if (cols.length !== 6) continue
 
     const [word, translationRaw, intervalStr, nextReviewStr, progressStr, lastSeenStr] = cols
-    const w = word.toLowerCase().trim()
-    if (!w || w === 'word' || seen.has(w)) continue
+    const rawWord = word.toLowerCase().trim()
+    if (rawWord === 'word' && intervalStr === 'interval') continue
+    // Старый урок мог записать шаблон [tr: word=время] вместо time.
+    const w = rawWord === 'word' && /^время$/i.test(translationRaw) ? 'time' : rawWord
+    if (!w || seen.has(w)) continue
     seen.add(w)
 
-    const translation = translationRaw && translationRaw !== '-' ? translationRaw : undefined
+    const translation = translationRaw && translationRaw !== '-' ? translationRaw.replace(/&#124;/g, '|') : undefined
 
     // Парсим progress: "3✓/1✗/s:2" или "3✓/1✗/s:2 HARD" или "new"
     let correct = 0, wrong = 0, streak = 0, hard = false
@@ -123,14 +130,14 @@ export function parseEnglishMd(md: string): EnglishItem[] {
       }
     }
 
-    // Парсим next_review: "YYYY-MM-DD" или "-"
+    // Старые даты YYYY-MM-DD и новые метки ISO поддерживаются одновременно.
     let nextReview = now
     if (nextReviewStr && nextReviewStr !== '-') {
       const t = new Date(nextReviewStr).getTime()
       if (!Number.isNaN(t)) nextReview = t
     }
 
-    // Парсим last_seen: "YYYY-MM-DD"
+    // Парсим last_seen.
     let ts = now
     if (lastSeenStr) {
       const t = new Date(lastSeenStr).getTime()
@@ -141,11 +148,13 @@ export function parseEnglishMd(md: string): EnglishItem[] {
       ts,
       word: w,
       translation,
+      assisted: Number(progressStr.match(/\/h:(\d+)/)?.[1] || 0),
       correct,
       wrong,
       streak,
       lastSeen: ts,
       hard,
+      reviewRequested: /\bREVIEW\b/i.test(progressStr),
       intervalIdx,
       nextReview,
     })

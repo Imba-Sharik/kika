@@ -74,7 +74,28 @@
     "empty": "Hier ist noch nichts."
   },
   "english": {
-    "stats": "gesamt · {known} bekannt · {learning} lernen · {newish} neu",
+    "adaptive": {
+      "known": "Kenne ich",
+      "review": "Wiederholen",
+      "reviewHelp": "Zum Wiederholen vormerken",
+      "queued": "Zum Wiederholen vorgemerkt",
+      "harder": "Schwerer",
+      "easier": "Leichter",
+      "start": "Wortschatz testen",
+      "skip": "Test überspringen",
+      "level": "Wörter {level}",
+      "test": "Test"
+    },
+    "modes": {"ask": "ASK", "pictures": "Bilder", "dialogue": "Dialog", "listening": "Hören", "grammar": "Grammatik", "auto": "Automatisch"},
+    "chat": "Chat",
+    "vocabulary": "Wortschatz",
+    "hint": "Tipp",
+    "finish": "Beenden",
+    "latest": "Zur letzten Nachricht",
+    "failed": "Die Antwort konnte nicht geladen werden. Versuch es noch einmal.",
+    "start": "Neue Lektion",
+    "choose": "Wähle eine Übung",
+    "intro": "Hör dir bei ASK das englische Wort an und sag es auf Deutsch. Du kannst um einen Tipp bitten. Bei „Bilder“ siehst du das Bild sofort.",
     "tab": {
       "all": "Alle",
       "new": "Neu",
@@ -82,10 +103,17 @@
       "known": "Bekannt"
     },
     "empty": {
-      "hint": "Sag zu Yukai: \"Lass uns Englisch lernen\" oder \"Lass uns üben\" — gelernte Wörter erscheinen hier"
+      "hint": "Hier erscheinen die Wörter aus deinen Lektionen. Öffne den Chat, um zu beginnen."
     },
     "bottom": {
-      "hint": "Sag \"Lass uns üben\" — Yukai zeigt neue Wörter im Rate-Modus"
+      "hint": "Antworte laut. Yukai fügt neue Wörter zu deinem Wortschatz hinzu."
+    },
+    "progress": {
+      "title": "Fortschritt",
+      "sessions": "Lektionen {count}",
+      "reviews": "Wiederholungen {count}",
+      "accuracy": "Richtig {percent} %",
+      "details": "Neu {added} · Wiederholungen {reviewed}"
     }
   },
   "plugin": {
@@ -126,9 +154,9 @@
       "transcribing": "TRANSKRIPTION"
     },
     "english": {
-      "title": "Englisch-Verlauf",
+      "title": "Englisch lernen",
       "name": "Englisch lernen",
-      "desc": "Karteikarten mit SRS-Wiederholung. [img: word] → Bild + Yukai fragt."
+      "desc": "Übe mit Yukai, hol dir Bildtipps und wiederhole Wörter."
     },
     "screenshot": {
       "title": "Screenshots + Vision",

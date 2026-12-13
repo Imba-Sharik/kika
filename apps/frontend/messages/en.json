@@ -74,7 +74,28 @@
     "empty": "Nothing here yet."
   },
   "english": {
-    "stats": "total · {known} known · {learning} learning · {newish} new",
+    "adaptive": {
+      "known": "I know it",
+      "review": "Review",
+      "reviewHelp": "Add to review queue",
+      "queued": "Queued for review",
+      "harder": "Harder",
+      "easier": "Easier",
+      "start": "Check my vocabulary",
+      "skip": "Skip test",
+      "level": "{level} words",
+      "test": "Test"
+    },
+    "modes": {"ask": "ASK", "pictures": "Pictures", "dialogue": "Dialogue", "listening": "Listening", "grammar": "Grammar", "auto": "Choose for me"},
+    "chat": "Chat",
+    "vocabulary": "Vocabulary",
+    "hint": "Hint",
+    "finish": "Finish",
+    "latest": "Jump to latest",
+    "failed": "Couldn’t get a reply. Try again.",
+    "start": "New lesson",
+    "choose": "Choose a lesson",
+    "intro": "In ASK, listen to the English word and say what it means. Ask for a hint if you need one. In Pictures, you’ll see the illustration right away.",
     "tab": {
       "all": "All",
       "new": "New",
@@ -82,10 +103,17 @@
       "known": "Known"
     },
     "empty": {
-      "hint": "Say to Yukai: \"let's study English\" or \"let's practice\" — learned words will appear here"
+      "hint": "Words from your lessons will appear here. Open Chat to start."
     },
     "bottom": {
-      "hint": "Say \"let's practice\" — Yukai will show new words in guess mode"
+      "hint": "Answer out loud. Yukai will add words to your vocabulary."
+    },
+    "progress": {
+      "title": "Progress",
+      "sessions": "Lessons {count}",
+      "reviews": "Reviews {count}",
+      "accuracy": "Accuracy {percent}%",
+      "details": "New {added} · Reviews {reviewed}"
     }
   },
   "plugin": {
@@ -126,9 +154,9 @@
       "transcribing": "TRANSCRIBING"
     },
     "english": {
-      "title": "English history",
+      "title": "English lessons",
       "name": "English learning",
-      "desc": "Flashcards with SRS spaced repetition. [img: word] → image + Yukai asks."
+      "desc": "Practice with Yukai, get picture hints and review words."
     },
     "screenshot": {
       "title": "Screenshots + vision",

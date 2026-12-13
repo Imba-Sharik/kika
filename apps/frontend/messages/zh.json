@@ -74,7 +74,28 @@
     "empty": "这里还没有内容。"
   },
   "english": {
-    "stats": "总 · {known} 已知 · {learning} 学习中 · {newish} 新词",
+    "adaptive": {
+      "known": "已掌握",
+      "review": "复习",
+      "reviewHelp": "加入复习列表",
+      "queued": "已加入复习列表",
+      "harder": "提高难度",
+      "easier": "降低难度",
+      "start": "测试词汇水平",
+      "skip": "跳过测试",
+      "level": "{level} 词汇",
+      "test": "测试"
+    },
+    "modes": {"ask": "ASK", "pictures": "图片", "dialogue": "对话", "listening": "听力", "grammar": "语法", "auto": "自动选择"},
+    "chat": "聊天",
+    "vocabulary": "单词本",
+    "hint": "提示",
+    "finish": "结束",
+    "latest": "查看最新消息",
+    "failed": "未能收到回复，请重试。",
+    "start": "新课程",
+    "choose": "选择练习方式",
+    "intro": "在 ASK 模式下，听英语单词并用中文说出意思。需要时可以请求提示。图片模式会直接显示插图。",
     "tab": {
       "all": "全部",
       "new": "新",
@@ -82,10 +103,17 @@
       "known": "已知"
     },
     "empty": {
-      "hint": "对Yukai说: \"我们学英语吧\" — 学到的单词将出现在这里"
+      "hint": "这里会显示课堂上学过的单词。打开聊天即可开始。"
     },
     "bottom": {
-      "hint": "说\"我们练习吧\" — Yukai将以猜测模式显示新单词"
+      "hint": "请大声回答。Yukai 会把学过的单词加入单词本。"
+    },
+    "progress": {
+      "title": "学习进度",
+      "sessions": "课程 {count} 节",
+      "reviews": "复习 {count} 次",
+      "accuracy": "正确率 {percent}%",
+      "details": "新词 {added} 个 · 复习 {reviewed} 个"
     }
   },
   "plugin": {
@@ -126,9 +154,9 @@
       "transcribing": "转写中"
     },
     "english": {
-      "title": "英语历史",
+      "title": "英语课",
       "name": "英语学习",
-      "desc": "SRS间隔重复闪卡。[img: word] → 图像 + Yukai提问。"
+      "desc": "和 Yukai 一起练习英语，获取图片提示并复习单词。"
     },
     "screenshot": {
       "title": "截图 + 视觉",

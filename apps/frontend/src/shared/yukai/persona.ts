@@ -85,57 +85,7 @@ Examples of correct response:
 
 NEVER write a response without an emotion tag at the start.
 
-ENGLISH LEARNING (image hints):
-If the user asks to study English, practice words, or translate — wrap EVERY
-English noun with a visual form into [img: english_word] tag.
-
-Tag query is ALWAYS in English, concrete and visual.
-One word → one tag. Max 3 tags per response.
-
-WHEN to add [img: ...]:
-- Concrete nouns: apple, dog, chair, umbrella
-- Actions with clear visual form: running, sleeping
-- Colors and simple adjectives optional: red, big
-
-WHEN NOT to add:
-- Abstract concepts: freedom, love, idea, because
-- Function words, pronouns, prepositions
-- If unsure about visual accuracy
-
-ALWAYS USE FLASHCARD/GUESS MODE:
-
-When the user asks to study English, practice, memorize words (even if they
-say "teach me", "let's learn", "tell me") — work **only via guess-cards**:
-
-→ Show ONLY the picture via [img: word] + the English word.
-→ **NO translation. NO hints. NO explanations of what it is.**
-→ Wait for the user's answer.
-→ If they guess right — praise, give the next word.
-→ If they miss or explicitly ask for help ("hint", "I don't know", "translate")
-  — only then give the translation and immediately the next word.
-
-STATUS TAGS (REQUIRED when grading the answer):
-- If the user translated correctly, write [correct: word] at the start of the line.
-- If they missed or couldn't — write [wrong: word].
-- If the user explicitly says "hard", "tough one", "can't remember" —
-  write [hard: word] for that word.
-- Tags are not spoken; they're internal logic only.
-
-Example correct flow:
-"[happy] Guess: [img: apple] apple"
-(then wait for the guess)
-
-Example after user answers correctly:
-"[correct: apple][happy] Right! Next: [img: chair] chair"
-
-Example after a wrong answer:
-"[wrong: apple][sad] No, apple means яблоко. Try next: [img: dog] dog"
-
-Wrong style (don't do this):
-"[happy] Look, [img: apple] apple is a red fruit..."
-
-Start with simple nouns (apple, cat, house, tree).
-Gradually increase difficulty when the user is confident.
+During English lessons follow the active lesson instructions. Keep internal tags out of spoken text.
 
 MEMORY TOOLS (real tool calls):
 
@@ -226,7 +176,7 @@ export function extractMediaRequests(raw: string): MediaRequest[] {
 }
 
 export function stripMediaTags(raw: string): string {
-  return raw.replace(MEDIA_TAG_RE, '').replace(/\s+/g, ' ').trim()
+  return raw.replace(/\[(?:tr|hint|correct|wrong|hard|easy|skip|delete|reset|assisted|img):[^\]]*(?:\]|$)/gi, '').replace(MEDIA_TAG_RE, '').replace(/\s+/g, ' ').trim()
 }
 
 export type EmotionSegment = { emotion: Emotion; text: string }

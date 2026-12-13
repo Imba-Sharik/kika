@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import type { ModelMessage } from 'ai'
 import type { Emotion, Language } from '@/shared/yukai/persona'
 
 // Разрешения, которые плагин может запросить. Юзер видит и одобряет.
@@ -20,10 +21,20 @@ export type ChatAttachment = {
   mediaType: string
 }
 
+// Строка — локальная команда. При проверке Юкай возвращает оценку и реплику,
+// а плагин добавляет метки прогресса и следующее задание.
+export type ChatTurn = {
+  thread: string
+  exercise?: string | { check: string; resolve: (result: string) => string }
+}
+
+export type ChatEntry = ModelMessage & { localOnly?: boolean; thread?: string }
+
 // Core API — то что core предоставляет плагинам.
 export type YukaiContext = {
   chat: {
-    send: (text: string, attachments?: ChatAttachment[]) => Promise<string | void>
+    send: (text: string, attachments?: ChatAttachment[], turn?: ChatTurn) => Promise<string | void>
+    thread: (id: string) => { messages: ChatEntry[]; streaming: string; loading: boolean; error: string | null }
     // Подписка на финальные ответы Yukai (когда стрим завершён)
     onResponse: (cb: (fullText: string) => void) => Cleanup
   }
@@ -88,9 +99,9 @@ export type YukaiPlugin = {
 
   // Хуки жизненного цикла — вызываются из core.
   // Инжект контекста в system prompt Claude (английский словарь, weather-сводка и т.д.)
-  injectSystemContext?: () => string | null
+  injectSystemContext?: (thread?: string) => string | null
   // Обработка финального ответа Yukai (теги, извлечение данных)
-  onChatResponse?: (fullText: string) => void
+  onChatResponse?: (fullText: string, thread?: string) => void
   // Перехватчик голосовых/текстовых команд юзера. Если вернул true —
   // команда "проглочена" плагином, обычная отправка в Claude пропускается.
   // Плагин отвечает за то чтобы сам сформулировать `ctx.chat.send(...)` с результатом.

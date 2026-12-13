@@ -1,7 +1,7 @@
 'use client'
 
 import { useRef, useState } from 'react'
-import type { ModelMessage } from 'ai'
+import { historyFor } from './thread'
 import {
   buildSystemPrompt,
   LANG_NAME,
@@ -11,7 +11,7 @@ import {
 import { fetchTts, playViaBlob, playViaStream, type TtsVoice } from '@/features/tts/audio'
 import { extractSentences } from '@/features/tts/sentenceStream'
 import { executeMemoryTool } from '@/features/memory/executeMemoryTool'
-import type { YukaiPlugin, ChatAttachment } from '@/features/plugin-system/types'
+import type { YukaiPlugin, ChatAttachment, ChatEntry, ChatTurn } from '@/features/plugin-system/types'
 import { aiFetch } from '@/shared/api/aiFetch'
 
 // Триггер-слова, при которых разрешаем tool_use. В обычном разговоре tools выключены —
@@ -39,7 +39,13 @@ type UseChatOptions = {
 // Главный чат-пайплайн: Claude streaming + TTS очередь + tool execution.
 // Вызывающий рендерит streaming/loading/speaking — хук держит их в своём state.
 export function useChat(opts: UseChatOptions) {
-  const [messages, setMessages] = useState<(ModelMessage & { localOnly?: boolean })[]>([])
+  const [messages, renderMessages] = useState<ChatEntry[]>([])
+  const history = useRef<ChatEntry[]>([])
+  const [activeThread, setActiveThread] = useState<string>()
+  function setMessages(update: (previous: ChatEntry[]) => ChatEntry[]) {
+    history.current = update(history.current)
+    renderMessages(history.current)
+  }
   function localMessage(role: 'user' | 'assistant', content: string) {
     setMessages(prev => [...prev, { role, content, localOnly: true }])
   }
@@ -57,6 +63,7 @@ export function useChat(opts: UseChatOptions) {
   const interruptedRef = useRef(false)
 
   function interrupt() {
+    setStreaming('')
     interruptedRef.current = true
     abortRef.current?.abort()
     if (currentQueueRef.current) currentQueueRef.current.length = 0
@@ -73,7 +80,7 @@ export function useChat(opts: UseChatOptions) {
     console.log('[chat] interrupt()')
   }
 
-  async function send(userText: string, attachments?: ChatAttachment[]) {
+  async function send(userText: string, attachments?: ChatAttachment[], turn?: ChatTurn) {
     const userMsg = userText.trim()
     if (!userMsg && (!attachments || attachments.length === 0)) return
     // Если уже идёт активный send — прерываем его ПОЛНОСТЬЮ (abort fetch +
@@ -85,6 +92,9 @@ export function useChat(opts: UseChatOptions) {
     const abortController = new AbortController()
     abortRef.current = abortController
     interruptedRef.current = false
+    const thread = turn?.thread
+    const exercise = turn?.exercise
+    setActiveThread(thread)
     setLoading(true)
     opts.onEmotion('thinking')
     setError(null)
@@ -104,11 +114,11 @@ export function useChat(opts: UseChatOptions) {
         ]
       : userMsg
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const next: typeof messages = [...messages, { role: 'user', content: userContent as any }]
-    setMessages(next)
+    const next: ChatEntry[] = [...history.current, { role: 'user', content: userContent as any, thread }]
+    setMessages(() => next)
 
-    const needsTools = TOOLS_TRIGGER_RE.test(userMsg)
-    const playMusic = process.env.NODE_ENV === 'development' &&
+    const needsTools = !thread && TOOLS_TRIGGER_RE.test(userMsg)
+    const playMusic = !thread && process.env.NODE_ENV === 'development' &&
       isMusicRequest(userMsg, messages)
       ? opts.plugins.find(plugin => plugin.playMusic)?.playMusic : undefined
     let musicAttempted = false
@@ -120,7 +130,7 @@ export function useChat(opts: UseChatOptions) {
     let playbackPromise: Promise<void> | null = null
 
     function enqueueSentence(text: string, em: Emotion) {
-      if (text.length < 3) return
+      if (!text.trim() || (!thread && text.length < 3)) return
       const resolved = opts.resolveTts?.(text)
       const v = resolved?.voice ?? opts.voice
       const spd = resolved?.speed
@@ -171,35 +181,64 @@ export function useChat(opts: UseChatOptions) {
     try {
       // Собираем system prompt: персона + profile + инъекции плагинов
       // (каждый плагин может добавить свою "память" типа английского словаря)
-      let systemPrompt = buildSystemPrompt(opts.persona, opts.language)
+      let systemPrompt = thread ? opts.persona : buildSystemPrompt(opts.persona, opts.language)
       // Memory + plugin инъекции могут содержать факты на любом языке (русское
       // имя в profile.md, английский словарь в English-плагине). Sandwich-prompt:
       // напоминаем Claude перед инжектом и после — отвечать ТОЛЬКО на UI-locale,
       // независимо от языка фактов. Это фиксит code-switching на mixed-context.
       const langName = LANG_NAME[opts.language] ?? opts.language
       const memoryGuard = `\n\n---\nIMPORTANT: The following memory blocks may contain facts in any language (Russian names, English vocabulary, etc.). Use facts as data, but YOUR REPLY MUST BE IN ${langName} ONLY. Do not echo or quote in the source language. Translate names if needed.`
-      if (opts.profileMd && opts.profileMd.trim()) {
+      if (!thread && opts.profileMd && opts.profileMd.trim()) {
         systemPrompt += memoryGuard
         systemPrompt += '\n\n[MEMORY: profile.md]\n' + opts.profileMd
       }
+      let lessonActive = false
       for (const plugin of opts.plugins) {
-        const injection = plugin.injectSystemContext?.()
+        const injection = plugin.injectSystemContext?.(thread)
         if (injection && injection.trim()) {
-          if (!opts.profileMd?.trim()) systemPrompt += memoryGuard
+          if (plugin.id === 'english') lessonActive = true
+          if (!thread && !opts.profileMd?.trim()) systemPrompt += memoryGuard
           systemPrompt += '\n\n' + injection
         }
       }
       // Финальный reminder в самом конце system prompt — последнее что Claude
       // прочитает перед user message. Помогает на длинных prompt'ах.
-      systemPrompt += `\n\n---\nFINAL REMINDER: Reply in ${langName}. Never code-switch.`
+      if (lessonActive) systemPrompt += `\nLearner interface language: ${langName}. Follow the teacher instructions above.`
+      else systemPrompt += `\n\n---\nFINAL REMINDER: Reply in ${langName}. Never code-switch.`
 
       // Multi-step loop: пока Claude зовёт tools — выполняем локально, продолжаем.
       // eslint-disable-next-line @typescript-eslint/no-explicit-any
-      const conversationMessages: any[] = next.filter(m => !m.localOnly)
+      const conversationMessages: any[] = historyFor(next, thread)
       let stepCount = 0
       const MAX_STEPS = 5
 
-      while (stepCount++ < MAX_STEPS) {
+      if (exercise) {
+        if (typeof exercise === 'string') full = exercise
+        else {
+          // Одна проверка и короткая реплика преподавателя без общего чата и инструментов.
+          const res = await aiFetch('/chat', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              englishFeedback: true,
+              system: exercise.check,
+              messages: [{ role: 'user', content: userMsg }],
+              tools: false,
+            }),
+            signal: abortController.signal,
+          })
+          // Сбой проверки оставляет текущую карточку без оценки. Платёжные и
+          // прочие ошибки обрабатываются как в обычном чате.
+          if (!res.ok && res.status !== 502 && res.status !== 504) throw new Error(await res.text())
+          full = exercise.resolve(res.ok ? await res.text() : '')
+        }
+        if (abortController.signal.aborted) return
+        // Отдельные предложения дают английскому слову его собственный голос.
+        ;({ remainder: streamBuf, emotion: streamEmotion } = extractSentences(
+          full.replace(/___/g, '…'), streamEmotion, enqueueSentence,
+        ))
+      }
+      while (!exercise && stepCount++ < MAX_STEPS) {
         const offerMusic = !!playMusic && stepCount === 1
         const res = await aiFetch('/chat', {
           method: 'POST',
@@ -310,7 +349,7 @@ export function useChat(opts: UseChatOptions) {
         conversationMessages.push({ role: 'tool', content: toolResults })
       }
 
-      if (!interruptedRef.current && streamBuf.trim()) {
+      if (!abortController.signal.aborted && !interruptedRef.current && streamBuf.trim()) {
         const clean = streamBuf.replace(/\[[^\]]*\]/g, '').replace(/\s+/g, ' ').trim()
         enqueueSentence(clean, streamEmotion)
       }
@@ -318,14 +357,14 @@ export function useChat(opts: UseChatOptions) {
       if (abortController.signal.aborted) return
 
       // При прерывании сохраняем частичную реплику Yukai в истории.
-      if (full) setMessages(prev => [...prev, { role: 'assistant', content: full }])
+      if (full) setMessages(prev => [...prev, { role: 'assistant', content: full, thread }])
       setStreaming('')
 
       if (!interruptedRef.current) {
         // Плагины обрабатывают финальный ответ (теги, извлечение слов и т.п.)
         for (const plugin of opts.plugins) {
           try {
-            plugin.onChatResponse?.(full)
+            plugin.onChatResponse?.(full, thread)
           } catch (err) {
             console.error(`[chat] plugin ${plugin.id} onChatResponse failed:`, err)
           }
@@ -336,7 +375,7 @@ export function useChat(opts: UseChatOptions) {
       if (playbackPromise) await playbackPromise
     } catch (e) {
       // AbortError от interrupt() — не ошибка, просто выходим молча.
-      if (e instanceof DOMException && e.name === 'AbortError') {
+      if (abortController.signal.aborted || (e instanceof DOMException && e.name === 'AbortError')) {
         streamDone = true
       } else if (interruptedRef.current) {
         streamDone = true
@@ -357,6 +396,12 @@ export function useChat(opts: UseChatOptions) {
 
   return {
     messages,
+    thread: (id: string) => ({
+      messages: messages.filter(m => m.thread === id),
+      streaming: activeThread === id ? streaming : '',
+      loading: activeThread === id && loading,
+      error: activeThread === id ? error : null,
+    }),
     localMessage,
     setMessages,
     streaming,

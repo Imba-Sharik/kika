@@ -34,3 +34,12 @@ Thumbs.db
 # Local-only debug/test scripts (могут содержать секреты, локальные конфиги)
 scripts/test-*.mjs
 
+# Временные файлы генератора английских карточек
+/.english-images/
+!scripts/english-images.md
+/english-*.html
+/english-*.webp
+/english-*.png
+
+# В курсе есть слово build. Его иллюстрация тоже нужна в чистой сборке.
+!/apps/frontend/public/english/build/

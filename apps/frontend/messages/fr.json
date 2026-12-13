@@ -74,7 +74,28 @@
     "empty": "Rien ici pour l'instant."
   },
   "english": {
-    "stats": "total · {known} connus · {learning} en cours · {newish} nouveaux",
+    "adaptive": {
+      "known": "Je sais",
+      "review": "Réviser",
+      "reviewHelp": "Ajouter aux révisions",
+      "queued": "À réviser",
+      "harder": "Plus difficile",
+      "easier": "Plus facile",
+      "start": "Tester mon vocabulaire",
+      "skip": "Passer le test",
+      "level": "Mots {level}",
+      "test": "Test"
+    },
+    "modes": {"ask": "ASK", "pictures": "Images", "dialogue": "Dialogue", "listening": "Écoute", "grammar": "Grammaire", "auto": "Au choix"},
+    "chat": "Chat",
+    "vocabulary": "Vocabulaire",
+    "hint": "Indice",
+    "finish": "Terminer",
+    "latest": "Dernier message",
+    "failed": "Impossible de recevoir la réponse. Réessaie.",
+    "start": "Nouvelle leçon",
+    "choose": "Choisis un exercice",
+    "intro": "En mode ASK, écoute le mot anglais et traduis-le en français. Demande un indice si besoin. En mode Images, tu vois le dessin tout de suite.",
     "tab": {
       "all": "Tous",
       "new": "Nouveau",
@@ -82,10 +103,17 @@
       "known": "Connus"
     },
     "empty": {
-      "hint": "Dis à Yukai: \"étudions l'anglais\" ou \"pratiquons\" — les mots appris apparaîtront ici"
+      "hint": "Les mots de tes leçons apparaîtront ici. Ouvre le chat pour commencer."
     },
     "bottom": {
-      "hint": "Dis \"pratiquons\" — Yukai montrera de nouveaux mots en mode devinette"
+      "hint": "Réponds à voix haute. Yukai ajoutera les mots à ton vocabulaire."
+    },
+    "progress": {
+      "title": "Progrès",
+      "sessions": "Leçons {count}",
+      "reviews": "Révisions {count}",
+      "accuracy": "Réussite {percent} %",
+      "details": "Nouveaux {added} · Révisions {reviewed}"
     }
   },
   "plugin": {
@@ -126,9 +154,9 @@
       "transcribing": "TRANSCRIPTION"
     },
     "english": {
-      "title": "Historique d'anglais",
+      "title": "Cours d’anglais",
       "name": "Apprentissage de l'anglais",
-      "desc": "Cartes avec répétition espacée SRS. [img: word] → image + Yukai demande."
+      "desc": "Entraîne-toi avec Yukai, demande des indices en images et révise tes mots."
     },
     "screenshot": {
       "title": "Captures + vision",

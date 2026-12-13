@@ -74,7 +74,28 @@
     "empty": "まだ何もありません。"
   },
   "english": {
-    "stats": "合計 · {known} 既知 · {learning} 学習中 · {newish} 新規",
+    "adaptive": {
+      "known": "知ってる",
+      "review": "復習する",
+      "reviewHelp": "復習リストに追加",
+      "queued": "復習リストに追加済み",
+      "harder": "難しくする",
+      "easier": "易しくする",
+      "start": "語彙力をチェック",
+      "skip": "テストをスキップ",
+      "level": "{level}の単語",
+      "test": "テスト"
+    },
+    "modes": {"ask": "ASK", "pictures": "絵カード", "dialogue": "会話", "listening": "聞き取り", "grammar": "文法", "auto": "おまかせ"},
+    "chat": "チャット",
+    "vocabulary": "単語帳",
+    "hint": "ヒント",
+    "finish": "終了",
+    "latest": "最新のメッセージへ",
+    "failed": "返事を受け取れませんでした。もう一度お試しください。",
+    "start": "新しいレッスン",
+    "choose": "練習方法を選ぼう",
+    "intro": "ASKでは、英単語を聞いて日本語で意味を答えます。わからないときはヒントを頼めます。絵カードでは最初から絵が表示されます。",
     "tab": {
       "all": "全て",
       "new": "新規",
@@ -82,10 +103,17 @@
       "known": "既知"
     },
     "empty": {
-      "hint": "Yukaiに「英語を勉強しよう」と言ってください — 学習した単語がここに表示されます"
+      "hint": "レッスンで学んだ単語がここに表示されます。チャットを開いて始めましょう。"
     },
     "bottom": {
-      "hint": "「練習しよう」と言ってください — Yukaiが当てっこモードで新しい単語を表示します"
+      "hint": "声に出して答えてみよう。Yukaiが学んだ単語を単語帳に追加します。"
+    },
+    "progress": {
+      "title": "進み具合",
+      "sessions": "レッスン{count}回",
+      "reviews": "復習{count}回",
+      "accuracy": "正答率{percent}%",
+      "details": "新出{added}語 · 復習{reviewed}語"
     }
   },
   "plugin": {
@@ -126,9 +154,9 @@
       "transcribing": "文字起こし中"
     },
     "english": {
-      "title": "英語学習履歴",
+      "title": "英語レッスン",
       "name": "英語学習",
-      "desc": "SRSスペース反復のフラッシュカード。[img: word] → 画像 + Yukaiが質問。"
+      "desc": "Yukaiと英語を練習。絵のヒントを使ったり、単語を復習したりできます。"
     },
     "screenshot": {
       "title": "スクリーンショット + 視覚",
