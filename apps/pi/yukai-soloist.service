@@ -1,0 +1,17 @@
+[Unit]
+Description=Yukai Spotify Connect
+After=pipewire-pulse.service
+Wants=pipewire-pulse.service
+
+[Service]
+Environment=SOLOIST_DEVICE_NAME=Yukai
+EnvironmentFile=-%h/.config/yukai/soloist.env
+UnsetEnvironment=SOLOIST_API_KEY
+UMask=0077
+ExecStart=%h/.local/bin/soloist --device-name ${SOLOIST_DEVICE_NAME} --data-dir %h/.local/share/soloist --cache-size 100
+Restart=on-failure
+RestartPreventExitStatus=10
+RestartSec=15
+
+[Install]
+WantedBy=default.target

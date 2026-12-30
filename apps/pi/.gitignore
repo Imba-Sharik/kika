@@ -1,0 +1,10 @@
+/dist/
+/experimental/dist/
+__pycache__/
+soloist.env
+.env
+*.pem
+*.key
+/ota/*.private
+/ota/stable.json
+!README.md

@@ -1,6 +1,6 @@
 """Yukai на Pi Zero 2W: тонкий клиент к api.yukai.app, как Electron-десктоп.
 
-«Юкай» (sherpa-onnx KWS, офлайн) → пишем фразу до паузы → /stt → /chat → /tts → mpg123 → aplay.
+Fish Voice Agent через LiveKit после локального пробуждения. Режим legacy использует /stt, /chat и /tts.
 После ответа FOLLOWUP_WINDOW сек слушает без «Юкай» — можно продолжать диалог.
 Кнопка ReSpeaker: короткое нажатие = «Юкай», держать SHUTDOWN_HOLD сек = выключение.
 На экране Waveshare 2.8" (ST7789) — арт Yukai по [emotion]-тегу из ответа,
@@ -20,6 +20,7 @@ import re
 import subprocess
 import threading
 import time
+import asyncio
 import urllib.error
 import urllib.request
 import uuid
@@ -31,10 +32,11 @@ from pathlib import Path
 import board
 import digitalio
 import sherpa_onnx
-from PIL import Image, ImageChops, ImageDraw
+from PIL import Image, ImageChops, ImageDraw, ImageFont
 from adafruit_rgb_display import st7789
 
-HERE = Path(__file__).resolve().parent
+# Код OTA запускается из /run, модели и картинки остаются на SD-карте.
+HERE = Path(os.environ.get("YUKAI_HOME") or Path(__file__).resolve().parent)
 
 API = os.environ.get("YUKAI_API", "https://api.yukai.app/api")
 EMAIL = os.environ["YUKAI_EMAIL"]
@@ -59,6 +61,7 @@ SHUTDOWN_HOLD = 3.0
 # Микрофон и границы фразы
 MIC_RATE = 16000
 MIC_FRAME = 512  # 32 мс
+MIC_FRAME_TIMEOUT = 3.0  # За время проверки OTA успеваем заметить остановку arecord.
 WAKE_SEED_FRAMES = 16  # KWS ловит слово с задержкой ~0.4 с — эти фреймы отдаём в фразу
 # На Pi поток KWS через минуты работы перестаёт срабатывать (на ПК — нет):
 # «Юкай» ловился только в первые секунды после старта службы. Пересоздаём
@@ -111,17 +114,15 @@ def ensure_login():
             _jwt = f.read().strip() or None
     except FileNotFoundError:
         pass
-    # Сеть после загрузки поднимается не сразу — ретраим
-    while _jwt is None:
-        try:
-            login()
-        except urllib.error.URLError as e:
-            print("Нет сети, жду:", e)
-            time.sleep(5)
+    if _jwt is None:
+        login()
 
 
 def api(path, data, content_type, retry=True):
     """POST с JWT. Протухший токен → перелогин и один повтор."""
+    # Инициализация микрофона и проверка OTA работают даже без сети.
+    if _jwt is None:
+        ensure_login()
     req = urllib.request.Request(
         f"{API}{path}",
         data,
@@ -304,7 +305,13 @@ class Mic:
 
     def frame(self):
         """Следующий фрейм: (int16 для wav, float для моделей, идёт ли речь)."""
-        f = self.q.get()
+        try:
+            f = self.q.get(timeout=MIC_FRAME_TIMEOUT)
+        except queue.Empty:
+            code = self.proc.poll()
+            if code is not None:
+                raise RuntimeError(f"Захват микрофона остановлен, arecord завершился с кодом {code}") from None
+            raise TimeoutError(f"Микрофон не передаёт аудио уже {MIC_FRAME_TIMEOUT:g} с") from None
         floats = [s / 32768 for s in f]
         self.vad.accept_waveform(floats)
         while not self.vad.empty():
@@ -356,6 +363,7 @@ def wait_wake(mic, kws, btn):
     recent = deque(maxlen=KWS_WARMUP_FRAMES)  # (int16, float) — и для разгона, и для seed
     stream, age = None, 0
     pressed_at = None
+    ready_fd = os.environ.pop("YUKAI_READY_FD", None)
     while True:
         f, floats, speech = mic.frame()
         recent.append((f, floats))
@@ -367,6 +375,11 @@ def wait_wake(mic, kws, btn):
         else:
             stream.accept_waveform(MIC_RATE, floats)
         age += 1
+        if ready_fd is not None:
+            # Микрофон уже дал звук, распознаватель принял первый кадр.
+            with os.fdopen(int(ready_fd), "wb") as ready:
+                ready.write(b"1")
+            ready_fd = None
         while kws.is_ready(stream):
             kws.decode_stream(stream)
             if kws.get_result(stream):
@@ -433,6 +446,7 @@ class Face:
         self.frames = {p.stem: Image.open(p).convert("RGB") for p in EMOTIONS_DIR.glob("*.png")}
         self.emotion = "happy"
         self.amplitude = 0.0  # 0..1, пишет speak()
+        self.overlay = None
         threading.Thread(target=self._loop, daemon=True).start()
 
     def set(self, emotion):
@@ -457,9 +471,24 @@ class Face:
         ImageDraw.Draw(layer).ellipse((cx - w, cy - h, cx + w, cy + h), fill=MOUTH_COLOR)
         return Image.blend(patch, ImageChops.multiply(patch, layer), 0.7)
 
+    def caption(self, text):
+        import textwrap
+        image = Image.new("RGB", (W, H), "black")
+        font = ImageFont.truetype("DejaVuSans.ttf", 15)
+        lines = textwrap.wrap(text, width=22)[:13]
+        ImageDraw.Draw(image).multiline_text((8, 16), "\n".join(lines), font=font, fill="white")
+        self.overlay = (image, time.monotonic() + 5)
+
     def _loop(self):
         shown, mouth_level = None, 0
         while True:
+            overlay = self.overlay
+            if overlay and time.monotonic() < overlay[1]:
+                if shown is not overlay:
+                    self._show(overlay[0])
+                    shown = overlay
+                time.sleep(0.05)
+                continue
             if self.emotion != shown:
                 shown, mouth_level = self.emotion, 0
                 self._show(self.frames[shown])
@@ -503,7 +532,6 @@ def turn(face, history, wav, mic, kws, btn):
 
 def main():
     face = Face()
-    ensure_login()
 
     kws = create_kws()
     mic = Mic(MIC_FRAME)
@@ -511,6 +539,14 @@ def main():
     # Кнопка ReSpeaker 2-Mic — GPIO17, нажата = 0
     btn = digitalio.DigitalInOut(board.D17)
     btn.switch_to_input(pull=digitalio.Pull.UP)
+
+    if os.getenv("YUKAI_VOICE_MODE", "fish") == "fish":
+        from fish_voice import run
+        if asyncio.run(run(api, face, mic, kws, btn, wait_wake)) == "shutdown":
+            face.set("sleeping")
+            time.sleep(1)
+            subprocess.run(["sudo", "shutdown", "-h", "now"])
+        return
 
     history = []
     # wake — ждём «Юкай»; followup — после ответа слушаем без «Юкай»;

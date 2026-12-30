@@ -1,0 +1,111 @@
+name: Publish Yukai Pi update
+
+on:
+  push:
+    tags:
+      - 'pi-v*'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: yukai-pi-stable
+  cancel-in-progress: false
+
+jobs:
+  build:
+    if: github.event.deleted == false && github.ref_type == 'tag'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check tag and main ancestry
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$GITHUB_REF_NAME" =~ ^pi-v(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})\.(0|[1-9][0-9]{0,5})$ ]]
+          [[ "$GITHUB_REF_NAME" != pi-v0.0.0 ]]
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          test -s apps/pi/ota/signing.pub
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: '3.12'
+      - name: Test and build without signing credentials
+        run: |
+          python3 -m pip install --only-binary=:all: cryptography -r apps/pi/requirements-voice.txt
+          node apps/pi/build.mjs
+          bash -n apps/pi/dist/ota/install.sh
+          node --test apps/pi/ota/*.test.mjs
+          python3 -m unittest discover -s apps/pi/ota -p 'test_*.py'
+          python3 -m unittest discover -s apps/pi -p 'test_voice.py'
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: pi-runtime
+          retention-days: 1
+          if-no-files-found: error
+          path: |
+            apps/pi/dist/yukai_pi.py
+            apps/pi/dist/fish_voice.py
+            apps/pi/dist/requirements-voice.txt
+
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    environment: pi-ota
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+          package-manager-cache: false
+      - name: Read the previous signed update
+        id: channel
+        shell: bash
+        run: |
+          set -euo pipefail
+          git merge-base --is-ancestor HEAD refs/remotes/origin/main
+          if git show-ref --verify --quiet refs/remotes/origin/pi-updates; then
+            parent=$(git rev-parse refs/remotes/origin/pi-updates)
+            git show "$parent:stable.json" > "$RUNNER_TEMP/previous.json"
+            echo "parent=$parent" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: pi-runtime
+          path: apps/pi/dist
+      - name: Sign update and enforce increasing versions
+        env:
+          YUKAI_PI_SIGNING_KEY: ${{ secrets.YUKAI_PI_SIGNING_KEY }}
+          PARENT: ${{ steps.channel.outputs.parent }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          previous=()
+          if [[ -n "$PARENT" ]]; then previous=("$RUNNER_TEMP/previous.json"); fi
+          node apps/pi/ota/package.mjs "${GITHUB_REF_NAME#pi-v}" "${previous[@]}"
+      # Ветка данных содержит только stable.json. Выход из гонки публикаций — отказ push.
+      - name: Publish stable.json without touching main or desktop Releases
+        env:
+          PARENT: ${{ steps.channel.outputs.parent }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          blob=$(git hash-object -w --no-filters apps/pi/dist/stable.json)
+          tree=$(printf '100644 blob %s\tstable.json\n' "$blob" | git mktree)
+          parents=()
+          if [[ -n "$PARENT" ]]; then parents=(-p "$PARENT"); fi
+          commit=$(git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit-tree "$tree" "${parents[@]}" -m "Yukai $GITHUB_REF_NAME [skip ci]")
+          git push origin "$commit:refs/heads/pi-updates"
