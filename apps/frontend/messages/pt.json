@@ -217,7 +217,9 @@
     "noAccount": "Sem conta?",
     "noAccountCta": "Cadastre-se",
     "error": {
-      "invalid": "Email ou senha inválidos"
+      "invalid": "Email ou senha inválidos",
+      "unavailable": "O login está indisponível no momento. Tente novamente mais tarde.",
+      "rateLimited": "Muitas tentativas. Aguarde alguns minutos e tente novamente."
     }
   },
   "register": {

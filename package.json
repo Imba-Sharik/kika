@@ -21,6 +21,7 @@
     "english:test": "node --test scripts/english-feedback.test.mjs scripts/english-prompts.test.mjs scripts/english-images.test.mjs scripts/english-r2.test.mjs apps/frontend/src/features/english-images/imageSource.test.mjs apps/frontend/src/features/english/*.test.mjs",
     "frontend": "npm run dev --workspace=apps/frontend",
     "backend": "npm run develop --workspace=apps/backend",
-    "desktop": "npm run dev --workspace=apps/desktop"
+    "desktop": "npm run dev --workspace=apps/desktop",
+    "auth:test": "node --test apps/frontend/src/features/auth/login.test.mjs apps/frontend/src/features/billing/quota.test.mjs && node scripts/test-strapi-auth.cjs"
   }
 }

@@ -213,7 +213,7 @@ function OverlayPage({ onLocaleChange }: { onLocaleChange: (l: string) => void }
 
   // Trial / subscription статус. isBlocked = trial истёк или подписка просрочена —
   // блокируем мик и chat-input. Баббл рядом с персонажем объяснит юзеру почему.
-  const trial = useTrialStatus()
+  const trial = useTrialStatus(sessionStatus === 'authenticated' ? session?.strapiJwt : undefined)
   // localStorage ключ для dismiss warning'а — уникальный per-day чтобы он
   // не назойничал в течение одного дня но возвращался следующим утром.
   const dismissKey = `yukai:trial-dismissed:${new Date().toISOString().slice(0, 10)}`

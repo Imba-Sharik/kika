@@ -1,11 +1,7 @@
-import NextAuth from 'next-auth'
+import NextAuth, { CredentialsSignin } from 'next-auth'
 import Credentials from 'next-auth/providers/credentials'
 import { STRAPI_API_URL } from '@/shared/api/strapi'
-import type { PostAuthLocalMutationResponse } from '@/shared/api/generated/types/PostAuthLocal'
-import type { GetUsersMeQueryResponse } from '@/shared/api/generated/types/GetUsersMe'
-
-// Strapi не включает role в OpenAPI схему — расширяем тип вручную
-type UserWithRole = GetUsersMeQueryResponse & { role?: { type?: string } }
+import { authorizeWithStrapi } from '@/features/auth/model/authorizeWithStrapi'
 
 export const { handlers, signIn, signOut, auth } = NextAuth({
   providers: [
@@ -16,34 +12,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: { label: 'Password', type: 'password' },
       },
       async authorize(credentials) {
-        const res = await fetch(`${STRAPI_API_URL}/auth/local`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            identifier: credentials.identifier,
-            password: credentials.password,
-          }),
-        })
+        const result = await authorizeWithStrapi(STRAPI_API_URL, credentials)
+        if (typeof result !== 'string') return result
 
-        if (!res.ok) return null
-
-        const data: PostAuthLocalMutationResponse = await res.json()
-        if (!data.jwt || !data.user) return null
-
-        // role не приходит в auth/local даже с populate — нужен отдельный запрос
-        const meRes = await fetch(`${STRAPI_API_URL}/users/me?populate=role`, {
-          headers: { Authorization: `Bearer ${data.jwt}` },
-        })
-        if (!meRes.ok) return null
-        const me: UserWithRole = await meRes.json()
-
-        return {
-          id: String(data.user.id),
-          name: data.user.username,
-          email: data.user.email,
-          strapiJwt: data.jwt,
-          role: me.role?.type ?? 'authenticated',
-        }
+        // Auth.js передаёт code в URL. Не включаем в него ответ Strapi или данные пользователя.
+        const error = new CredentialsSignin()
+        error.code = result
+        throw error
       },
     }),
   ],

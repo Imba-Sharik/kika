@@ -217,7 +217,9 @@
     "noAccount": "没有账户?",
     "noAccountCta": "注册",
     "error": {
-      "invalid": "邮箱或密码无效"
+      "invalid": "邮箱或密码无效",
+      "unavailable": "暂时无法登录，请稍后重试。",
+      "rateLimited": "尝试次数过多，请几分钟后再试。"
     }
   },
   "register": {

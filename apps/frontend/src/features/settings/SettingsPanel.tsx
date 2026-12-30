@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import { signOut, useSession } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
 import { BUILTIN_VOICES, findVoice, getVoiceSampleText } from '@/shared/yukai/voices'
@@ -8,7 +8,7 @@ import { fetchTts, playViaBlob } from '@/features/tts/audio'
 import { BUILTIN_PLUGINS } from '@/features/plugin-system/registry'
 import { PluginsSettingsSection } from '@/features/plugin-system/PluginsSettingsSection'
 import type { Language } from '@/shared/yukai/persona'
-import { aiFetch } from '@/shared/api/aiFetch'
+import { useTrialStatus, type QuotaResponse } from '@/features/billing/useTrialStatus'
 import { LocalePicker } from '@/widgets/header/ui/LocalePicker'
 import {
   Select,
@@ -382,22 +382,6 @@ export function SettingsPanel({
   )
 }
 
-/**
- * Секция аккаунта — статус сессии, имя юзера, кнопка выхода.
- * Если не залогинен — подсказка что без auth Yukai не может отвечать
- * (AI-эндпоинты на бэке требуют JWT).
- */
-type Quota = {
-  spent: number
-  limit: number
-  remaining: number
-  percentage: number
-  resetsAt: string
-  tier: 'trial' | 'free' | 'paid'
-  trialDaysLeft: number | null
-  subscriptionUntil: string | null
-}
-
 const BILLING_URL = 'https://yukai.app/billing'
 
 function openBilling() {
@@ -561,18 +545,8 @@ function AccountSection({ language }: { language: Language }) {
   const t = useTranslations()
   void language
   const { data: session, status } = useSession()
-  const [quota, setQuota] = useState<Quota | null>(null)
-
-  // Подгружаем квоту когда юзер залогинен. Без polling — обновится на следующем
-  // открытии Settings. Этого достаточно: юзер видит свежие цифры на каждом
-  // открытии панели.
-  useEffect(() => {
-    if (status !== 'authenticated') return
-    aiFetch('/me/quota')
-      .then((r) => (r.ok ? r.json() : null))
-      .then((q: Quota | null) => setQuota(q))
-      .catch(() => setQuota(null))
-  }, [status])
+  // В настройках хватает одного запроса при открытии или смене сессии.
+  const { quota } = useTrialStatus(status === 'authenticated' ? session?.strapiJwt : undefined, { poll: false })
 
   // Loading — невидимый placeholder, чтобы не дёргать layout
   if (status === 'loading') {
@@ -672,7 +646,7 @@ function AccountSection({ language }: { language: Language }) {
   )
 }
 
-function QuotaWidget({ quota, language }: { quota: Quota; language: Language }) {
+function QuotaWidget({ quota, language }: { quota: QuotaResponse; language: Language }) {
   const t = useTranslations()
   void language
   const tierLabel = {

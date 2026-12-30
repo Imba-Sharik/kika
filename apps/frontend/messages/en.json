@@ -217,7 +217,9 @@
     "noAccount": "No account?",
     "noAccountCta": "Sign up",
     "error": {
-      "invalid": "Invalid email or password"
+      "invalid": "Invalid email or password",
+      "unavailable": "Sign-in is temporarily unavailable. Please try again later.",
+      "rateLimited": "Too many attempts. Wait a few minutes and try again."
     }
   },
   "register": {

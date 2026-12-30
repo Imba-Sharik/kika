@@ -1,18 +1,10 @@
 'use client'
 
-import { useCallback, useEffect, useState } from 'react'
-import { aiFetch } from '@/shared/api/aiFetch'
+import { useMemo, useSyncExternalStore } from 'react'
+import { STRAPI_API_URL } from '@/shared/api/strapi'
+import { createQuotaStore, type QuotaResponse } from './quota'
 
-export type QuotaResponse = {
-  spent: number
-  limit: number
-  remaining: number
-  percentage: number
-  resetsAt: string
-  tier: 'trial' | 'free' | 'paid'
-  trialDaysLeft: number | null
-  subscriptionUntil: string | null
-}
+export type { QuotaResponse } from './quota'
 
 /**
  * Стейт subscription/trial для UI:
@@ -45,53 +37,15 @@ function computeStatus(q: QuotaResponse | null, hadExpired402: boolean): TrialSt
   return 'ok'
 }
 
-export function useTrialStatus() {
-  const [data, setData] = useState<QuotaResponse | null>(null)
-  const [hadExpired402, setHadExpired402] = useState(false)
-
-  const refresh = useCallback(async () => {
-    try {
-      const res = await aiFetch('/me/quota')
-      if (res.ok) {
-        const json = (await res.json()) as QuotaResponse
-        setData(json)
-        // Если бэк подтвердил что подписка активна — сбрасываем 402-флаг
-        // (юзер только что оплатил)
-        if (json.tier === 'paid' && json.subscriptionUntil &&
-            new Date(json.subscriptionUntil).getTime() > Date.now()) {
-          setHadExpired402(false)
-        }
-        if (json.tier === 'trial' && (json.trialDaysLeft ?? 0) > 0) {
-          setHadExpired402(false)
-        }
-      }
-    } catch {
-      // Сеть отвалилась — не дёргаем UI
-    }
-  }, [])
-
-  useEffect(() => {
-    refresh()
-    // Раз в минуту обновляем — для случаев когда trial истёк за сессию
-    const interval = setInterval(refresh, 60_000)
-    // 402 от любого AI-эндпоинта → принудительно ставим expired + рефреш
-    const onExpire = () => {
-      setHadExpired402(true)
-      refresh()
-    }
-    window.addEventListener('billing:expired', onExpire)
-    return () => {
-      clearInterval(interval)
-      window.removeEventListener('billing:expired', onExpire)
-    }
-  }, [refresh])
-
-  const status = computeStatus(data, hadExpired402)
+export function useTrialStatus(jwt: string | undefined, { poll = true } = {}) {
+  const store = useMemo(() => createQuotaStore(jwt, poll, STRAPI_API_URL), [jwt, poll])
+  const { quota, hadExpired402 } = useSyncExternalStore(store.subscribe, store.getSnapshot, store.getSnapshot)
+  const status = computeStatus(quota, hadExpired402)
 
   return {
-    quota: data,
+    quota,
     status,
-    refresh,
+    refresh: store.refresh,
     isBlocked: status === 'expired' || status === 'paid-expired',
   }
 }

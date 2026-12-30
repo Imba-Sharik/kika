@@ -217,7 +217,9 @@
     "noAccount": "Kein Konto?",
     "noAccountCta": "Registrieren",
     "error": {
-      "invalid": "Ungültige E-Mail oder Passwort"
+      "invalid": "Ungültige E-Mail oder Passwort",
+      "unavailable": "Die Anmeldung ist derzeit nicht möglich. Versuche es später erneut.",
+      "rateLimited": "Zu viele Versuche. Versuche es in ein paar Minuten erneut."
     }
   },
   "register": {

@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl'
 import { STRAPI_API_URL } from '@/shared/api/strapi'
 import { isNetworkError } from '@/shared/api/networkError'
 import { LocalePicker } from '@/widgets/header/ui/LocalePicker'
+import { loginErrorKey } from '../model/loginErrorKey'
 
 type Mode = 'signup' | 'signin'
 
@@ -30,19 +31,6 @@ export function AuthGateBubble() {
   const [error, setError] = useState<string | null>(null)
   const [pending, setPending] = useState(false)
 
-  async function doSignIn(email: string, password: string): Promise<boolean> {
-    const result = await signIn('credentials', {
-      identifier: email,
-      password,
-      redirect: false,
-    })
-    if (!result || result.error) {
-      setError(tLogin('error.invalid'))
-      return false
-    }
-    return true
-  }
-
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault()
     if (pending) return
@@ -52,9 +40,9 @@ export function AuthGateBubble() {
     const password = fd.get('password') as string
     const username = fd.get('username') as string
 
+    let accountCreated = false
     setPending(true)
     try {
-      let ok = false
       if (mode === 'signup') {
         const res = await fetch(`${STRAPI_API_URL}/auth/local/register`, {
           method: 'POST',
@@ -66,21 +54,20 @@ export function AuthGateBubble() {
           setError(data?.error?.message ?? tRegister('error.failed'))
           return
         }
+        accountCreated = true
         setMode('signin')
-        ok = await doSignIn(email, password).catch(err => {
-          if (isNetworkError(err)) throw err
-          return false
-        })
-        if (!ok) setError(tRegister('error.loginAfter'))
-      } else {
-        ok = await doSignIn(email, password)
       }
-      if (ok) {
-        router.refresh()
+      const result = await signIn('credentials', { identifier: email, password, redirect: false })
+      const key = loginErrorKey(result)
+      if (key) {
+        setError(accountCreated ? tRegister('error.loginAfter') : tLogin(key))
+        return
       }
+      router.refresh()
     } catch (err) {
-      setError(isNetworkError(err) ? tCommon('networkError')
-        : mode === 'signup' ? tRegister('error.failed') : tLogin('error.invalid'))
+      if (accountCreated) setError(tRegister('error.loginAfter'))
+      else if (isNetworkError(err)) setError(tCommon('networkError'))
+      else setError(mode === 'signup' ? tRegister('error.failed') : tLogin('error.unavailable'))
     } finally {
       setPending(false)
     }

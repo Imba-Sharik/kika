@@ -8,6 +8,7 @@ import { Link } from "@/i18n/navigation"
 
 import { cn } from "@/shared/lib/utils"
 import { isNetworkError } from "@/shared/api/networkError"
+import { loginErrorKey } from "../model/loginErrorKey"
 import {
   Field,
   FieldDescription,
@@ -39,14 +40,15 @@ export function LoginForm({
         password: fd.get("password") as string,
         redirect: false,
       })
-      if (!result || result.error) {
-        setError(t('error.invalid'))
+      const key = loginErrorKey(result)
+      if (key) {
+        setError(t(key))
         return
       }
       router.refresh()
       router.push("/")
     } catch (err) {
-      setError(isNetworkError(err) ? tCommon('networkError') : t('error.invalid'))
+      setError(isNetworkError(err) ? tCommon('networkError') : t('error.unavailable'))
     } finally {
       setPending(false)
     }

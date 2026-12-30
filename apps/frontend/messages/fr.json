@@ -217,7 +217,9 @@
     "noAccount": "Pas de compte?",
     "noAccountCta": "S'inscrire",
     "error": {
-      "invalid": "Email ou mot de passe invalide"
+      "invalid": "Email ou mot de passe invalide",
+      "unavailable": "La connexion est temporairement indisponible. Réessaie plus tard.",
+      "rateLimited": "Trop de tentatives. Réessaie dans quelques minutes."
     }
   },
   "register": {
