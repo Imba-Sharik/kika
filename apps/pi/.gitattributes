@@ -1,3 +1,7 @@
 ota/*.sh text eol=lf
+spotify/*.sh text eol=lf
+spotify/*.conf text eol=lf
+experimental/*.conf text eol=lf
+spotify/*.env text eol=lf
 *.service text eol=lf
 ota/*.mount text eol=lf

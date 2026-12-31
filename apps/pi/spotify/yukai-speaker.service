@@ -1,0 +1,16 @@
+[Unit]
+Description=Yukai shared ReSpeaker output
+After=sound.target
+Wants=sound.target
+
+[Service]
+User=igor
+RuntimeDirectory=yukai-speaker
+RuntimeDirectoryMode=0700
+UMask=0077
+Environment=PULSE_COOKIE=/run/yukai-speaker/cookie
+ExecStart=/bin/bash /home/igor/.local/opt/yukai-spotify/speaker.sh
+ExecStartPost=/bin/bash -c 'for i in {1..50}; do if test -S /run/yukai-speaker/native; then exit 0; fi; sleep 0.1; done; exit 1'
+NoNewPrivileges=yes
+Restart=on-failure
+RestartSec=3

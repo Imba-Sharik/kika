@@ -2,9 +2,16 @@
 /experimental/dist/
 __pycache__/
 soloist.env
+/spotify/profile/
+/spotify/cache/
+/spotify/pulse/
+/spotify/soloist
+/spotify/*.deb
+/spotify/*.tar.gz
 .env
 *.pem
 *.key
 /ota/*.private
 /ota/stable.json
 !README.md
+!experimental/VOICE-PI.md

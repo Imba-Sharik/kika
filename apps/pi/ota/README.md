@@ -31,7 +31,40 @@ findmnt -T /var/lib/yukaiota
 journalctl -u yukai -n 40 --no-pager
 ```
 
-Если до установки использовалась Overlay FS, верните её через `sudo raspi-config nonint do_overlayfs 0` и выполните `sudo reboot`. Повторно проверьте mount и журнал. При недоступном разделе или временной файловой системе запускается базовый клиент из `~/yukai`.
+Если до установки использовалась Overlay FS, верните её перед перезагрузкой. На Raspberry Pi OS Trixie команда `do_overlayfs 0` может одновременно запретить запись в `/boot/firmware`. Для `--boot-cache` разрешите запись **после** включения Overlay FS, пока корень ещё смонтирован как ext4. Команда `disable_bootro` меняет параметры следующей загрузки. Если она недоступна, в интерактивном `sudo raspi-config` включите Overlay FS и откажитесь от защиты загрузочного раздела.
+
+```sh
+# Только для --boot-cache при возврате Overlay FS
+sudo raspi-config nonint do_overlayfs 0 &&
+sudo raspi-config nonint disable_bootro &&
+test "$(sudo raspi-config nonint get_bootro_conf)" = 1 &&
+sudo reboot
+```
+
+Для `--data` с отдельным постоянным разделом достаточно `sudo raspi-config nonint do_overlayfs 0 && sudo reboot`. После загрузки проверьте хранилище и выбранную версию.
+
+```sh
+findmnt -no TARGET,FSTYPE,OPTIONS -T /
+findmnt -no TARGET,FSTYPE,OPTIONS -M /boot/firmware
+findmnt -no TARGET,FSTYPE,OPTIONS -M /var/lib/yukaiota
+journalctl -b -u yukai -o cat --no-pager | grep -F '[ota]'
+```
+
+Для `--boot-cache` ожидаются `overlay` на корне, `vfat` с параметром `rw` на загрузочном разделе и отдельное монтирование `ext4` в `/var/lib/yukaiota`. Если хранилище недоступно, сервис может работать с базовым клиентом из `~/yukai`. Убедитесь, что в журнале есть строка с номером запущенной версии.
+
+### Проверка подписанной сборки на одной Pi
+
+При отдельном хранилище ext4 можно проверить новый подписанный пакет до публикации. Скопируйте `apps/pi/ota/install_local.py` и JSON из сборки в личный каталог пользователя `igor`. Из этого каталога выполните команды ниже. Скрипт использует системный загрузчик и установленный публичный ключ. Закрытый ключ остаётся на ПК.
+
+```sh
+sudo systemctl stop yukai && (
+    trap 'sudo systemctl start yukai' EXIT
+    /usr/bin/python3 -IB ./install_local.py ./voice.json
+)
+journalctl -u yukai -b -o cat --no-pager | grep -F '[ota]'
+```
+
+Проверьте номер активной версии после старта. Предыдущая рабочая версия сохраняется для отката. Загрузчик продолжает проверять общий канал и принимает только более высокие номера. Например, после локальной установки 0.1.1 для другой сборки потребуется как минимум 0.1.2.
 
 ## 3. Публикация
 

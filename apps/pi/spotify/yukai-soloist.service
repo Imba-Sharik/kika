@@ -1,0 +1,22 @@
+[Unit]
+Description=Yukai Spotify Connect
+After=network-online.target yukai-speaker.service
+Wants=network-online.target yukai-speaker.service
+
+[Service]
+User=igor
+UMask=0077
+Environment=PULSE_SERVER=unix:/run/yukai-speaker/native
+Environment=PULSE_COOKIE=/run/yukai-speaker/cookie
+UnsetEnvironment=SOLOIST_API_KEY
+ExecStart=/home/igor/.local/opt/yukai-spotify/soloist --device-name Yukai --data-dir /home/igor/.local/opt/yukai-spotify/profile --cache-size 100
+NoNewPrivileges=yes
+LimitCORE=0
+StandardOutput=null
+StandardError=null
+Restart=on-failure
+RestartPreventExitStatus=10
+RestartSec=15
+
+[Install]
+WantedBy=multi-user.target

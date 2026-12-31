@@ -9,7 +9,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock, patch
+from unittest.mock import AsyncMock, MagicMock, patch
 
 from release import verified_release
 
@@ -17,21 +17,64 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 class PiClientTests(unittest.TestCase):
-    def test_ready_after_audio_before_network(self):
+    def load_client(self):
         modules = {k: MagicMock() for k in ("board", "digitalio", "sherpa_onnx", "PIL", "adafruit_rgb_display")}
-        with tempfile.TemporaryDirectory() as home, patch.dict(sys.modules, modules), \
-                patch.dict(os.environ, YUKAI_EMAIL="test", YUKAI_PASSWORD="test", YUKAI_HOME=home,
-                           YUKAI_VOICE_MODE="legacy"):
+        with patch.dict(sys.modules, modules), patch.dict(os.environ, YUKAI_EMAIL="test", YUKAI_PASSWORD="test"):
             spec = importlib.util.spec_from_file_location("yukai_pi", ROOT / "yukai_pi.py")
             client = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(client)
-            self.assertEqual(client.KWS_DIR, Path(home) / "kws")
-            self.assertEqual(client.EMOTIONS_DIR, Path(home) / "emotions")
             client.Face = MagicMock()
             client.Mic = MagicMock()
-            client.Mic.return_value.frame.return_value = (b"frame", [0.0], False)
             client.create_kws = MagicMock()
             client.ensure_login = MagicMock(side_effect=AssertionError("Сеть при старте"))
+            return client
+
+    def test_fish_skips_kws_only_when_handsfree_enabled(self):
+        for flag in (None, "name", "always", "unknown"):
+            with self.subTest(flag=flag), patch.dict(os.environ):
+                os.environ.pop("YUKAI_VOICE_MODE", None)
+                os.environ["YUKAI_FISH_HANDSFREE"] = "1"  # Остался на реальной Pi с 0.1.1.
+                os.environ.pop("YUKAI_FISH_ACTIVATION", None)
+                if flag is not None:
+                    os.environ["YUKAI_FISH_ACTIVATION"] = flag
+                client = self.load_client()
+                run = AsyncMock(return_value=None)
+                with patch.dict(sys.modules, fish_voice=MagicMock(run=run)):
+                    client.main()
+                handsfree = flag == "always"
+                client.Mic.assert_called_once_with(realtime=True)
+                face, mic = client.Face.return_value, client.Mic.return_value
+                btn = client.digitalio.DigitalInOut.return_value
+                if handsfree:
+                    client.create_kws.assert_not_called()
+                    run.assert_awaited_once_with(client.api, face, mic, None, btn, client.wait_wake, handsfree=True)
+                else:
+                    client.create_kws.assert_called_once_with()
+                    run.assert_awaited_once_with(client.api, face, mic, client.create_kws.return_value, btn,
+                                                 client.wait_wake)
+
+    def test_fish_waits_offline_and_keeps_last_half_second_of_wake(self):
+        client = self.load_client()
+        mic, kws = client.Mic.return_value, client.create_kws.return_value
+        mic.frame_sec = 0.020
+        mic.frame.side_effect = [(i, [0.0] * 320, False) for i in range(55)]
+        kws.is_ready.side_effect = [False] * 54 + [True]
+        kws.get_result.return_value = "YUKAI"
+        with tempfile.TemporaryFile() as pipe, patch.dict(os.environ, YUKAI_READY_FD=str(os.dup(pipe.fileno()))):
+            event, seed = client.wait_wake(mic, kws, MagicMock(value=True))
+            self.assertEqual((event, seed), ("wake", list(range(30, 55))))
+            pipe.seek(0)
+            self.assertEqual(pipe.read(), b"1")
+            client.ensure_login.assert_not_called()
+
+    def test_ready_after_audio_before_network(self):
+        with tempfile.TemporaryDirectory() as home, patch.dict(os.environ, YUKAI_HOME=home,
+                YUKAI_VOICE_MODE="legacy", YUKAI_FISH_ACTIVATION="always"):
+            client = self.load_client()
+            self.assertEqual(client.KWS_DIR, Path(home) / "kws")
+            self.assertEqual(client.EMOTIONS_DIR, Path(home) / "emotions")
+            client.Mic.return_value.frame_sec = 512 / 16000
+            client.Mic.return_value.frame.return_value = (b"frame", [0.0], False)
             with tempfile.TemporaryFile() as pipe:
                 os.environ["YUKAI_READY_FD"] = str(os.dup(pipe.fileno()))
                 kws = client.create_kws.return_value
@@ -40,6 +83,7 @@ class PiClientTests(unittest.TestCase):
                 kws.is_ready.side_effect = StopIteration
                 with self.assertRaises(StopIteration):
                     client.main()
+                client.Mic.assert_called_once_with(realtime=False)
                 stream.accept_waveform.assert_called_once_with(16000, [0.0])
                 self.assertNotIn("YUKAI_READY_FD", os.environ)
                 pipe.seek(0)
